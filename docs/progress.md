@@ -89,3 +89,56 @@ Next, P5 can begin source normalization and calibration. The small synthetic wee
 Reproduce the [annual trial](data-calibration.md#annual-results) or [rebuild February](history-data.md). Workspace checks passed, including 39 Rust tests. Independent DuckDB audits checked capacity, rotations, 10,341 connections and ledger totals. The resource interruption tests resumed under larger limits. Serial and two-worker years matched. [Decision](decisions/0005-dtw-history.md).
 
 The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Next, reserve independent market observations before revising the model. Controlled studies can proceed independently. Keep annual policy claims blocked.
+
+## P9.2 · One local Studio session
+
+Starting at PR #12 head `21cde11`, [Studio Stream](studio-stream.md) now
+connects the existing v3 Swift adapter to a SwiftUI menu, a local signaling
+service and a browser. The debug simulator launch path acknowledges a story
+revision. No Rust, connected host, workflow or public booking contract changed.
+See [decision 0008](decisions/0008-studio-stream.md).
+
+**Demo** — Pair locally and choose **Restore · recover**. The controller
+starts a disposable stock simulator and the observer can watch. The script
+buys 12A with a lost reply, terminates and resumes. A mismatched helper digest
+keeps the scripted controls available in Screenshot mode. After idle release,
+select a saved image and focus it to restore the checkpoint. This is the Mac
+acceptance procedure. The Linux test pattern does not establish an iOS result.
+
+**Recovery and limits** — A new display handshake invalidates the old peer.
+The browser checks the launch revision and decoded size. A fresh attachment
+rejects queued input. Client and world SQLite files stay outside Git under a
+build/runtime/device/environment/story/revision key. Roll back by stopping
+the service and using the adapter alone. No booking schema migration is
+required. Observer labels, device, mode and per-process usage are local.
+No credentials, SDP, raw input or images belong in logs. Performance and
+stock/slim overhead are unmeasured.
+
+**Linux checks** — From `tools/studio-stream`, `swift test` passed four
+adapter tests and `swift build -c release` passed with Swift 6.1.2. Only
+the non-macOS entry point and the real bridge compiled on Linux. Swift
+frontend parsing of the macOS menu and debug simulator app passed. From
+`host`, `node --check studio.js` passed.
+`python -m unittest -v` passed seven synthetic tests on Python 3.12. The
+aiortc receiver decoded 320×640 H.264 through the Swift bridge before and
+after killing the child, hiding all viewers and reconnecting. Tests also
+covered replay, stale input, key and gesture mapping, rotation, Stop during
+boot, cache restoration and cleanup ownership. Chromium verified a second
+read-only viewer, reload and [screenshot controls](studio-fallback.png)
+using an FFmpeg pattern.
+
+From the root, `bash scripts/check.sh` exited 0. Seat 12A fixtures,
+package boundaries, formatting, Clippy, 56 Rust tests, WebAssembly and
+54 restores plus fork, tamper, immutability and timing checks passed.
+`SQLITE_PREFIX=/workspace/sqlite/usr bash clients/apple/test-host.sh`
+exited 0 with matching Swift/Rust traces, SQLite interruption recovery
+and expected rejection of a new unhandled stage. The prefix points to a
+local extraction of Debian's SQLite development package.
+
+**Missing evidence** — `python probe_browser.py` exited 1 waiting for Live
+after 30 seconds. Managed Chromium disables non-proxied UDP and yielded
+no ICE candidates. No protection was changed. Next for P9.2, run the
+browser probe and [Mac matrix](studio-stream.md#required-mac-verification)
+on a trusted host. Menu startup, Xcode capture and HID, actual frame timing,
+checkpoint restore and simulator deletion still need Mac evidence. P9.1
+measurements and P9.3 parity remain separate.

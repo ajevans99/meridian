@@ -7,6 +7,8 @@ let package = Package(
     products: [.library(name: "StudioStream", targets: ["StudioStream"])],
     targets: [
         .target(name: "StudioStream"),
+        .executableTarget(name: "CaptureBridge", dependencies: ["StudioStream"]),
+        .executableTarget(name: "StudioMenu"),
         .testTarget(name: "StudioStreamTests", dependencies: ["StudioStream"]),
     ]
 )

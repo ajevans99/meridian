@@ -120,6 +120,24 @@ struct BookingView: View {
         }
         .task {
             await store.send(.send(.resume)).finish()
+            #if targetEnvironment(simulator) && DEBUG
+            // Local Studio launches only. A fresh nonce distinguishes a
+            // settled restore from a marker left by an earlier process.
+            if let index = arguments.firstIndex(of: "--studio"),
+               let id = arguments.dropFirst(index + 1).first.flatMap(UUID.init(uuidString:)) {
+                if arguments.contains("--studio-select") {
+                    await store.send(.send(.select)).finish()
+                }
+                if arguments.contains("--studio-lost"), store.screen?.stage == .selected {
+                    await store.send(.send(.buy, loseReply: true)).finish()
+                }
+                if let stage = store.screen?.stage, !store.error {
+                    let marker = URL.documentsDirectory.appendingPathComponent("studio-ready")
+                    try? "\(id.uuidString) \(stage.rawValue)".write(
+                        to: marker, atomically: true, encoding: .utf8)
+                }
+            }
+            #endif
             if arguments.contains("--lose-reply") {
                 try? await Task.sleep(for: .seconds(1))
                 await store.send(.send(.select)).finish()
