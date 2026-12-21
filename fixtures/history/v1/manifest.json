@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "terms": "synthetic-only, redistribution permitted",
+  "geography": "US DTW SEA MSP JFK",
+  "vintage": "2023-2024 synthetic",
+  "retrieved_utc": "2025-06-01T00:00:00Z",
+  "sources": {
+    "performance.jsonl": {
+      "rows": 7,
+      "accepted": 5,
+      "sha256": "66c89359f9a9f85a46a5b1b0b01e318b892069867c31ec03e3d2948b1c8c7110",
+      "transform": "MN service day to UTC minute, 2024 US DST v1"
+    },
+    "t100.jsonl": {
+      "rows": 80,
+      "accepted": 80,
+      "sha256": "109fa1bb480fad472efde05ff8bde9c2ea514cb89ac0b90e5544533d8b36811f",
+      "transform": "performed segment seat ratio v1"
+    },
+    "db1b.jsonl": {
+      "rows": 5,
+      "accepted": 5,
+      "sha256": "e783342edc4603a5abc87c2e4f4e0685d78be91e6ded87329d8a26efb04d05db",
+      "transform": "weighted direct USD cents v1"
+    },
+    "noaa.jsonl": {
+      "rows": 4,
+      "accepted": 3,
+      "sha256": "c549f7df6787b468e829d16fb06fb93d1d6b60e26d12690d22a61e29dccfc4a1",
+      "transform": "station and availability UTC minutes v1"
+    },
+    "census.jsonl": {
+      "rows": 4,
+      "accepted": 4,
+      "sha256": "b52e61cc8585d5962901a7bb58b16dce08a1f5d965e11b3383b7b87b02e093f5",
+      "transform": "exclusive county catchments v1"
+    }
+  }
+}

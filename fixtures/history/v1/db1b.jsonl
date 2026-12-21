@@ -1,0 +1,5 @@
+{"id":1,"year":2023,"quarter":1,"path":["DTW","SEA"],"fare_cents":20000,"weight":10}
+{"id":2,"year":2023,"quarter":2,"path":["MSP","DTW"],"fare_cents":17000,"weight":20}
+{"id":3,"year":2023,"quarter":3,"path":["SEA","DTW","MSP"],"fare_cents":26500,"weight":10}
+{"id":4,"year":2023,"quarter":3,"path":["DTW","JFK"],"fare_cents":19500,"weight":10}
+{"id":5,"year":2024,"quarter":1,"path":["DTW","SEA"],"fare_cents":22000,"weight":10}

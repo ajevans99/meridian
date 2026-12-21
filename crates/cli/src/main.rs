@@ -1,4 +1,5 @@
 //! Immutable local run directories and replay verification.
+mod history;
 mod host;
 mod week_host;
 
@@ -20,6 +21,9 @@ struct Args {
 }
 #[derive(Subcommand)]
 enum Op {
+    /// Build an exploratory DTW history or regenerate a checkpoint segment.
+    #[command(subcommand)]
+    History(history::Command),
     /// Run, resume or inspect a synthetic week.
     #[command(subcommand)]
     Week(week_host::Command),
@@ -181,6 +185,7 @@ impl Run {
 }
 fn main() -> Result<()> {
     match Args::parse().op {
+        Op::History(cmd) => cmd.run()?,
         Op::Week(cmd) => cmd.run()?,
         Op::Experiment(cmd) => cmd.run()?,
         Op::Recovery { dir } => host::demo(&dir)?,

@@ -1,4 +1,6 @@
 //! Virtual-time driver for a single-seat competition. No I/O or external dispatch.
+pub mod calibration;
+pub mod history;
 pub mod network;
 pub mod week;
 

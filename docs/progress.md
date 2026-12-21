@@ -73,3 +73,9 @@ The Linux release CLI took 0.732 s for the storm run including export. Peak resi
 All 24 Rust tests passed, including price sensitivity, restart and compensation paths. The full check script also passed Clippy, WASM compilation and 54 P1 restores. The crash tests now exclude process creation while sibling tests reopen a journal. With DuckDB enabled, scripts/week.py reproduced the manifest, resumed from the checkpoint to identical partitions, checked hashes, compared the control and reconciled ledger totals using the exported files. P3 Explorer displayed the same 15 events for the lead and companion with their respective individual boarding records.
 
 Next, P5 can begin source normalization and calibration. The small synthetic week alone cannot support annual forecasts.
+
+## P5 · DTW history
+
+Reproduce the [annual trial](data-calibration.md#annual-results) or [rebuild February](history-data.md). Workspace checks passed, including 39 Rust tests. Independent DuckDB audits checked capacity, rotations, 10,341 connections and ledger totals. The resource interruption tests resumed under larger limits. Serial and two-worker years matched. [Decision](decisions/0005-dtw-history.md).
+
+Next, diagnose the 21 failed cells and reserve a fresh evaluation set. Controlled studies can proceed independently. Keep annual policy claims blocked.

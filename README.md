@@ -41,6 +41,10 @@ The first command sends 10,000 requests for 20 places on two legs. The second bo
 
 [Follow a Detroit storm](docs/week.md) from advance sales to missed connections, recovery and a reconciled Parquet export. Start with `cargo run --locked --release -p meridian-cli -- week run --out runs/storm`.
 
+## Reproduce the DTW flagship year
+
+Start with the [history guide](docs/history-data.md). The [2024 report](docs/data-calibration.md#annual-results) covers Detroit, Seattle, Minneapolis and New York JFK. Its synthetic demand remains exploratory.
+
 ## Documentation
 
 [Architecture](ARCHITECTURE.md) · [Implementation plan](IMPLEMENTATION_PLAN.md) · [Progress and limits](docs/progress.md) · [Blueprint PDF](docs/Meridian-Blueprint.pdf)

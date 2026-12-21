@@ -1,0 +1,7 @@
+{"id":1,"carrier":"MN","from":"DTW","to":"SEA","day":70,"minute":119,"offset":-300,"landing":"SEA"}
+{"id":2,"carrier":"MN","from":"DTW","to":"SEA","day":70,"minute":180,"offset":-240,"landing":"MSP"}
+{"id":3,"carrier":"MN","from":"DTW","to":"JFK","day":308,"minute":90,"offset":-240,"landing":"JFK"}
+{"id":4,"carrier":"MN","from":"DTW","to":"JFK","day":308,"minute":90,"offset":-300,"landing":null}
+{"id":5,"carrier":"MN","from":"SEA","to":"DTW","day":366,"minute":1430,"offset":-480,"landing":"DTW"}
+{"id":6,"carrier":"MN","from":"DTW","to":"SEA","day":70,"minute":140,"offset":-300,"landing":"SEA"}
+{"id":5,"carrier":"MN","from":"SEA","to":"DTW","day":366,"minute":1430,"offset":-480,"landing":"DTW"}
