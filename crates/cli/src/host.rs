@@ -221,6 +221,9 @@ pub fn demo(dir: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Between fork and exec a child may briefly inherit another test's
+    // journal descriptor, keeping its lock alive after the host drops it.
+    static SPAWN: std::sync::RwLock<()> = std::sync::RwLock::new(());
     fn dir(name: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!("meridian-p2-{}-{name}", std::process::id()));
         fs::create_dir(&dir).unwrap();
@@ -228,6 +231,7 @@ mod tests {
     }
     #[test]
     fn every_prefix_reopens_and_retries_without_another_capture() -> Result<()> {
+        let _guard = SPAWN.read().unwrap();
         let path = dir("baseline");
         let mut full = Host::open(&path)?;
         resume(&mut full)?;
@@ -268,6 +272,7 @@ mod tests {
     }
     #[test]
     fn exit_after_sync_before_install() -> Result<()> {
+        let _guard = SPAWN.write().unwrap();
         if let Some(path) = std::env::var_os("MERIDIAN_CRASH_DIR") {
             resume(&mut Host::open(Path::new(&path))?)?;
             panic!("crash point missed")
@@ -292,6 +297,7 @@ mod tests {
     }
     #[test]
     fn torn_tail_and_corruption() -> Result<()> {
+        let _guard = SPAWN.read().unwrap();
         let p = dir("damage");
         let file = p.join("simulation.ndjson");
         let mut h = Host::open(&p)?;

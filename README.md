@@ -29,6 +29,10 @@ cargo bench --locked -p meridian-world --bench booking
 
 The first command sends 10,000 requests for 20 places on two legs. The second books DTW–SEA–HND for two, loses the capture reply and shows the order in payment review at expiry. It reopens the journal and queries the synthetic bank. Repeat with the same directory to inspect the recovered confirmation. See the [journal decision](docs/decisions/0002-itinerary-journal.md) for guarantees and limits.
 
+## Operate a synthetic week
+
+[Follow a Detroit storm](docs/week.md) from advance sales to missed connections, recovery and a reconciled Parquet export. Start with `cargo run --locked --release -p meridian-cli -- week run --out runs/storm`.
+
 ## Documentation
 
 [Architecture](ARCHITECTURE.md) · [Implementation plan](IMPLEMENTATION_PLAN.md) · [Progress and limits](docs/progress.md) · [Blueprint PDF](docs/Meridian-Blueprint.pdf)
