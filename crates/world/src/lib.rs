@@ -1,4 +1,6 @@
 //! Virtual-time driver for a single-seat competition. No I/O or external dispatch.
+pub mod network;
+pub mod week;
 use anyhow::{Result, ensure};
 use meridian_airline::Airline;
 use meridian_core::{Action, Session};

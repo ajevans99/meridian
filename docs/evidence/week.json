@@ -1,0 +1,56 @@
+{
+  "config": {
+    "agents": 10000,
+    "price_bps": 10000,
+    "seed": 42,
+    "storm": true
+  },
+  "storm": {
+    "bytes_by_family": {
+      "demand": 1568111,
+      "operations": 189615,
+      "outcomes": 242344,
+      "recovery": 14424,
+      "sales": 288642
+    },
+    "facts_sha256": "ff48613cc64c4c6cca980db0028755f41839985d9e31446bd7e38cc88674ca54",
+    "rows": 72016,
+    "totals": {
+      "boardings": 6876,
+      "fares": 106908000,
+      "hotel": 1224000,
+      "loyalty": 687600,
+      "rebooked": 140,
+      "refunds": 0,
+      "service": 425000,
+      "supply": 9074,
+      "unresolved": 30
+    }
+  },
+  "control": {
+    "bytes_by_family": {
+      "demand": 1568111,
+      "operations": 183722,
+      "outcomes": 242074,
+      "sales": 288674
+    },
+    "facts_sha256": "150a852b16bc8d15e3c20aec8a1828caf01215042ec64c1ce9ef49205cf41c17",
+    "rows": 71436,
+    "totals": {
+      "boardings": 6906,
+      "fares": 106908000,
+      "hotel": 0,
+      "loyalty": 690600,
+      "rebooked": 0,
+      "refunds": 0,
+      "service": 0,
+      "supply": 9226,
+      "unresolved": 0
+    }
+  },
+  "wall_seconds": 0.732,
+  "peak_rss_bytes": 42180608,
+  "checkpoint_bytes": 11439640,
+  "parquet_files": 30,
+  "sql_verified": true
+}

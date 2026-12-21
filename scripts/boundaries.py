@@ -10,7 +10,7 @@ allowed = {
     "lab": {"meridian-core", "meridian-world", "serde_json", "wasm-bindgen", "uniffi"},
     "airline": {"meridian-domain"},
     "world": {"meridian-domain", "meridian-core", "meridian-airline", "sha2", "serde_json", "anyhow"},
-    "cli": {"meridian-world", "serde_json", "anyhow", "sha2", "clap"},
+    "cli": {"meridian-world", "serde_json", "anyhow", "sha2", "clap", "parquet", "arrow-array"},
 }
 
 

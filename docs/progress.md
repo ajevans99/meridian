@@ -43,3 +43,27 @@ Run `cargo bench --locked -p meridian-world --bench booking`. Ten samples per wo
 Untested failure modes include host power loss, filesystem or controller failure, missing complete suffixes, independent bank outages, split brain and distributed failover. No live payments, mobile builds or browser runtime tests. See [decision 0002](decisions/0002-itinerary-journal.md).
 
 Next, P3 can bind the shared reducer to native and browser clients. P4 can independently build the synthetic network week and disruption policy.
+
+## P4 · A synthetic operating week
+
+[Follow a connection](week.md) and inspect [the measurement](evidence/week.json). Seed 42 produced 10,000 persistent travelers across 8,021 household opportunities. They made 10,624 searches, 4,011 purchases and 4,010 missed opportunities. The 60-departure schedule includes a date-line crossing, an overnight flight and the November clock change. Search matched exhaustive enumeration across 420 queries.
+
+| Metric | No storm | DTW closure |
+|---|---:|---:|
+| Managed seat supply | 9,226 | 9,074 |
+| Boardings | 6,906 | 6,876 |
+| Fare receipts | $1,069,080 | $1,069,080 |
+| Refunds | $0 | $0 |
+| Loyalty points | 690,600 | 687,600 |
+| Rebooked travelers | 0 | 140 |
+| Unresolved travelers | 0 | 30 |
+| Hotels and service | $0 | $16,490 |
+| Fact rows | 71,436 | 72,016 |
+
+The storm follows advance sales. All 81 travelers in 64 parties on cancelled departures were rebooked. The 30 unresolved travelers had already started journeys and missed connections. Traveler 1’s party takes flight 3701. Traveler 3’s party stays overnight and takes 4302. Both parties stay together. These are synthetic model outcomes, with [assumptions documented here](decisions/0004-network-week.md).
+
+The Linux release CLI took 0.732 s for the storm run including export. Peak resident memory was 42,180,608 bytes. The mid-storm checkpoint used 11,439,640 bytes. Thirty Parquet files comprised demand (1,568,111 bytes), operations (189,615), outcomes (242,344), recovery (14,424) and sales (288,642). This is one measurement on a shared host.
+
+All 24 Rust tests passed, including price sensitivity, restart and compensation paths. The full check script also passed Clippy, WASM compilation and 54 P1 restores. The crash tests now exclude process creation while sibling tests reopen a journal. With DuckDB enabled, scripts/week.py reproduced the manifest, resumed from the checkpoint to identical partitions, checked hashes, compared the control and reconciled ledger totals using the exported files. P3 Explorer displayed the same 15 events for the lead and companion with their respective individual boarding records.
+
+Next, P5 can begin source normalization and calibration. The small synthetic week alone cannot support annual forecasts.
