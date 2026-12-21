@@ -1,23 +1,49 @@
-name: Apple booking lab
+name: Meridian self-hosted checks
 on:
   pull_request:
-    paths:
-      - "clients/apple/**"
-      - "crates/**"
-      - "Cargo.*"
-      - ".github/workflows/apple.yml"
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: meridian-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
+  rust:
+    if: >-
+      github.repository == 'ajevans99/meridian' &&
+      github.actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login == github.repository_owner))
+    runs-on: meridian-argo
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh scripts/check.sh
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/meridian-venv"
+          . "$RUNNER_TEMP/meridian-venv/bin/activate"
+          python -m pip install jsonschema 'websockets>=15' PyYAML promql-parser
+          python scripts/connected_contract.py
+          cargo build --locked -p meridian-runtime
+          python scripts/connected.py --ops
   simulator:
-    runs-on: macos-15
+    if: >-
+      github.repository == 'ajevans99/meridian' &&
+      github.actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login == github.repository_owner))
+    runs-on: [self-hosted, macOS, ARM64, meridian-ithaca]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: brew install xcodegen
+      - run: xcodegen --version
+      - run: swift test --package-path clients/apple/Connected
       - run: clients/apple/simulator.sh
       - uses: actions/upload-artifact@v4
         if: always()
