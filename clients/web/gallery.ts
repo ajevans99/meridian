@@ -95,7 +95,9 @@ function explorer(){
       if(data.schema_version!==1 || !Number.isSafeInteger(data.day) || !Number.isSafeInteger(data.traveler)
           || !Array.isArray(data.events))throw Error();
       const items=data.events.map((e:Record<string,unknown>)=>{
-        if(e["traveler"]!==data.traveler || typeof e["kind"]!=="string" || typeof e["detail"]!=="string"
+        // Party decisions are logged once under the lead traveler.
+        const shared=e["traveler"]===e["opportunity"] && e["kind"]!=="boarding" && e["kind"]!=="loyalty";
+        if((e["traveler"]!==data.traveler && !shared) || e["day"]!==data.day || typeof e["kind"]!=="string" || typeof e["detail"]!=="string"
           || typeof e["cents"]!=="number" || typeof e["points"]!=="number")throw Error();
         const li=document.createElement("li"),title=document.createElement("strong"),p=document.createElement("p");
         title.textContent=String(e["seq"])+" · "+e["kind"].replaceAll("_"," ")+(e["flight"]?" · Flight "+String(e["flight"]):"");
