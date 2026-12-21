@@ -2,6 +2,10 @@
 
 A fictional airline built in Rust. Meridian World runs a shared booking reducer and a single-writer booking authority under virtual time. Reproduce a sale, restore an interrupted checkout, or branch the hold policy and see who gets seat 12A.
 
+## Policy Lab
+
+[Compare three Detroit policies](docs/experiments.md) and follow an individual party through the storm recovery decision. Run the same experiment in a browser or with native Rust workers.
+
 ## Booking Lab
 
 [Watch the lost-response checkout](docs/evidence/checkout.mp4) or run the [development clients](docs/booking-lab.md). The browser gallery includes the five-step seat race, recovery after reload and a local traveler-day viewer.

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "dataset_id": "dtw-synthetic-pricing-v1",
+  "study": "Pricing",
+  "mode": "Behavioral simulation",
+  "fork_minute": 0,
+  "horizon_minute": 5400,
+  "hypothesis": "Protecting seats for late demand increases DTW–SEA revenue.",
+  "population": "24 DTW–SEA opportunities, including eight late shoppers",
+  "pool": {
+    "travelers": [
+      {"id": 1, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 2, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 3, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 4, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 5, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 6, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 7, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 8, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 9, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 10, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 11, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 12, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 13, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 14, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 15, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 16, "route": "DTW-SEA", "cabin": "economy", "cohort": "early", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 17, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 18, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 19, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 20, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 21, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 22, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 23, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 24, "route": "DTW-SEA", "cabin": "economy", "cohort": "late", "party": 1, "tenure": 0, "spend": 0, "activity": 0}
+    ],
+    "seat_budget": 12
+  },
+  "cohort_fields": [
+    "route",
+    "cabin",
+    "cohort"
+  ],
+  "tie_break": "Ascending traveler ID",
+  "policy_version": 1,
+  "baseline": {
+    "Pricing": {
+      "protected_seats": 0
+    }
+  },
+  "candidate": {
+    "Pricing": {
+      "protected_seats": 4
+    }
+  },
+  "baseline_protected_seats": 0,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "replication_unit": "One paired world seed",
+  "stopping_rule": "All declared seeds once per sensitivity",
+  "sensitivities": [
+    80,
+    100,
+    120
+  ],
+  "sensitivity_unit": "Percent of reference willingness to pay",
+  "metric_definitions": {
+    "revenue_cents": "Ticket revenue in USD cents",
+    "competitor_spill": "Travelers buying from a competitor",
+    "filled_seats": "Meridian seats sold",
+    "load_bp": "Load factor in basis points",
+    "conversion_bp": "Meridian conversion in basis points",
+    "yield_microdollars": "Micro USD per revenue passenger mile",
+    "rasm_microdollars": "Micro USD per available seat mile",
+    "late_sales": "Late Meridian sales",
+    "waits": "Wait decisions",
+    "no_purchase": "Travelers buying no ticket"
+  },
+  "primary_outcome": "revenue_cents",
+  "guardrails": [
+    {
+      "metric": "competitor_spill",
+      "min_difference": -24,
+      "max_difference": 1
+    },
+    {
+      "metric": "filled_seats",
+      "min_difference": -1,
+      "max_difference": 12
+    }
+  ],
+  "limits": {
+    "max_seeds": 1024,
+    "max_workers": 8
+  },
+  "evidence": [
+    "decisions",
+    "metrics",
+    "paired differences"
+  ],
+  "provenance": "Synthetic inputs and simulated outcomes. Policy effects are hypotheses."
+}

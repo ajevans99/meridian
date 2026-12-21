@@ -8,7 +8,7 @@ const el = (id:string) => document.getElementById(id)!;
 const button = (id:string) => el(id) as HTMLButtonElement;
 const url = new URL(location.href);
 const view = url.searchParams.get("view");
-const current = view === "checkout" || view === "explorer" ? view : "seat";
+const current = view === "studies" || view === "checkout" || view === "explorer" ? view : "seat";
 const seatLabels = {held:"Held for Maya",open:"Available",maya:"Booked by Maya",leo:"Booked by Leo"};
 const titles = new Map([["Select","Maya selects 12A"],["Pay","Maya starts checkout"],
   ["Expiry","Hold deadline"],["Reply","Bank replies"],["Compete","Leo requests 12A"]]);
@@ -115,6 +115,7 @@ async function start(){
   el(current).hidden=false;
   if(current==="checkout")await mountBooking(el("booking"));
   else if(current==="explorer") explorer();
+  else if(current==="studies") (await import("./studies.js")).mountStudies();
   else scenario();
   el("loading").hidden=true;
   performance.mark("lab-ready");

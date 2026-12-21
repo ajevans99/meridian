@@ -1,0 +1,51 @@
+#studies{font-variant-numeric:tabular-nums;padding-bottom:50px}
+#studies h1{margin:12px 0 20px}#studies .top{flex-wrap:wrap}#studies .top button,.upload{font-size:14px;background:transparent;border:none;padding:6px;color:var(--teal);font-weight:680;cursor:pointer}
+.upload{position:relative;display:inline-flex;align-items:center;min-height:44px}.upload input{position:absolute;inset:0;margin:0;opacity:0}.upload:focus-within{outline:3px solid #ca5900}
+#studies-menu{display:inline-flex;background:#dfe8f0;gap:2px;padding:4px;border-radius:13px}
+#studies-menu button{border:0;background:transparent;color:#40546c;font-size:14px}
+#studies-menu button[aria-pressed=true]{color:#102940;background:white;box-shadow:0 1px 4px #11334d1c}
+#studies .run{margin-top:16px;gap:30px}.run button{flex-shrink:0}
+#studies p{font-size:15px;max-width:80ch;line-height:1.6}
+#studies .headline{background:#102c45;color:white;border:0;padding:26px 32px}
+#studies .headline .eyebrow{color:#8eebdf}
+#studies .stamp{font-size:13px;color:#ccdae8}
+.comparison{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:22px 0}
+.comparison div{border-left:1px solid #426078;padding-left:24px}
+.comparison div:first-child{border:none;padding:0}
+.comparison span{display:block;color:#d6e3f1;font-size:14px}
+.comparison strong{display:block;font-size:clamp(24px,3.6vw,41px);letter-spacing:-1px}
+.comparison div:last-child strong{color:#8eebdf}
+#uncertainty{padding-top:15px;border-top:1px solid #426078;color:#d0deed;font-size:14px}
+.table-wrap{overflow:auto}#studies table{width:100%;border-collapse:collapse;margin-top:18px;white-space:nowrap;font-size:15px;text-align:right}
+#studies th{font-size:13px;color:#536880}#studies td,#studies th{padding:9px 12px;border-bottom:1px solid var(--line)}
+#studies td:first-child,#studies th:first-child{text-align:left}
+#studies td button{font-weight:600;background:transparent;padding:0;border:0;min-height:36px}
+#studies tr:has([aria-pressed=true]){background:#e5f6f3}#studies td button:hover{text-decoration:underline}
+#estimate{margin:15px 0;color:#40576f;font-size:14px}
+#studies details{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}#studies summary{color:var(--teal);font-size:14px}
+#studies pre{padding:16px;background:#eff4f7;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+#studies .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+#studies .filters select{width:100%;min-width:0}
+.passenger-grid{display:grid;grid-template-columns:32% minmax(0,1fr);gap:24px;margin-top:20px}
+#travelers{display:flex;flex-direction:column;gap:6px;max-height:385px;overflow:auto;padding:4px}
+#travelers button{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;font-size:14px}
+#travelers [aria-pressed=true],#sensitivities [aria-pressed=true]{background:#e5f6f3;border-color:var(--teal)}
+#travelers small{font-size:13px;color:#50677c}#travelers .gain{color:#016c63}#travelers .loss{color:#9b471e}
+#studies h3{margin:0 0 12px;font-size:18px}
+#journey section{border-left:3px solid #819ab3;padding:8px 14px;margin-bottom:14px}
+#journey section+section{border-color:var(--teal)}#journey small{display:block;color:#4d6479;overflow-wrap:anywhere}
+#journey p{margin:5px 0;overflow-wrap:anywhere}
+#studies .error{color:#913100}#sensitivities{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:780px){#studies .headline{padding:18px}#studies .filters{grid-template-columns:1fr 1fr}
+.comparison{gap:10px;grid-template-columns:1fr 1fr}.comparison div:last-child{grid-column:1/-1;border:none;padding:0}
+.comparison div{padding-left:10px}.passenger-grid{grid-template-columns:1fr}#travelers{max-height:175px}
+#studies .row{flex-wrap:wrap;gap:8px}#studies-menu button{padding:4px 9px;font-size:13px}
+.bar{justify-content:center}.bar nav{flex-wrap:wrap;justify-content:center}.bar nav a{font-size:13px;padding-inline:5px}}
+#studies .run label{flex:0 0 210px}
+#studies .run p{flex:1;min-width:230px}
+#studies #limits{margin-top:10px}
+#studies .warning{color:#953916;font-weight:700}
+.spark{display:flex;height:46px;gap:4px;align-items:center;margin:12px 0;background:linear-gradient(transparent 49%,#d2dee8 49% 51%,transparent 51%)}
+.spark div{flex:1;position:relative;height:100%}.spark i{position:absolute;width:100%;background:#168678;border-radius:3px}.spark i.negative{background:#536da0}
+#studies .bars{padding-top:6px}
+@media(max-width:500px){#studies .run label{flex:1}#studies .run p{flex-basis:100%}#studies .run button{margin-top:26px}}

@@ -4,12 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Booking Lab · Meridian Air</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="studies.css">
 <script type="module" src="dist/gallery.js"></script>
 </head>
 <body>
 <header><div class="bar">
 <div class="brand"><svg viewBox="0 0 40 34" width="38" aria-hidden="true"><path fill="#56dfcd" d="M0 30 13 4l7 14L27 4l13 26h-9l-4-10-7 14-7-14-4 10Z"/></svg>Meridian <span>Air</span></div>
-<nav aria-label="Scenarios"><a href="?view=seat" id="seat-link">Seat race</a><a href="?view=checkout" id="checkout-link">Checkout</a><a href="?view=explorer" id="explorer-link">Explorer</a></nav>
+<nav aria-label="Scenarios"><a href="?view=seat" id="seat-link">Seat race</a><a href="?view=checkout" id="checkout-link">Checkout</a><a href="?view=explorer" id="explorer-link">Explorer</a><a href="?view=studies" id="studies-link">Policy lab</a></nav>
 <span class="tag">Synthetic data</span></div></header>
 <main>
 <p id="loading" role="status">Loading the simulation…</p>
@@ -50,8 +51,43 @@
 <div class="eyebrow">Meridian World &nbsp; / &nbsp; 03</div>
 <h1>What changed on travel day?</h1>
 <p>Open a synthetic day exported by the week simulator. The file stays on this device.</p>
+<p><a href="?view=studies">Compare policies at the Detroit hub →</a></p>
 <article><label>Traveler day · JSON <input type="file" id="day" accept=".json"></label>
 <h2 id="summary" role="status"></h2><ol id="events"></ol></article>
 </section>
+<section hidden id="studies">
+<div class="row top"><div class="eyebrow">Policy lab &nbsp; / &nbsp; DTW flagship hub</div>
+<div class="row"><label class="upload">Open batch<input type="file" accept=".json" id="open-study"></label><button id="export-study">Save results ↓</button></div></div>
+<h1 id="question">Compare two policies</h1>
+<div id="studies-menu" role="group" aria-label="Study">
+<button data-study="rebooking">Storm recovery</button><button data-study="upgrades">Upgrades</button><button data-study="pricing">Pricing</button>
+</div>
+<p class="error" id="study-error" role="alert"></p>
+<div id="report" hidden>
+<div class="row run"><p id="hypothesis"></p><label>Candidate<select id="policy"></select></label><button class="primary" id="repeat">Run locally ↻</button></div>
+<article class="headline">
+<div class="row"><span class="eyebrow" id="primary-name"></span><span class="stamp" id="provenance"></span></div>
+<div class="comparison" id="numbers" aria-live="polite"></div>
+<div id="uncertainty"></div>
+</article>
+<article id="sensitivity-panel" hidden><h2>Demand sensitivity</h2><p>Compare the same seeds under each assumption. Select a row to update the study.</p><div id="sensitivities"></div></article>
+<article><div class="row"><h2>What changed?</h2><span id="pairs"></span></div>
+<p>Choose a measure to inspect its variation across paired runs.</p>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Baseline</th><th>Candidate</th><th>Change</th><th>Std. error</th></tr></thead><tbody id="measures"></tbody></table></div>
+<div id="estimate"></div>
+<details><summary>Assumptions, guardrails and source</summary><p id="limits"></p><pre id="study-source"></pre></details>
+</article>
+<article>
+<div class="row"><h2>Follow a traveler</h2><span>One paired run</span></div>
+<div class="filters">
+<label>Seed<select id="seed"></select></label><label>Route<select id="route"></select></label>
+<label>Cabin<select id="cabin"></select></label><label>Group<select id="cohort"></select></label>
+</div>
+<p id="subset" role="status"></p>
+<div class="passenger-grid"><div id="travelers" role="group" aria-label="Traveler decisions"></div>
+<div><h3 id="who"></h3><div id="journey"></div>
+<details id="raw"><summary>Inspect source records</summary><pre id="records"></pre></details></div></div>
+</article>
+</div></section>
 </main>
 </body></html>
