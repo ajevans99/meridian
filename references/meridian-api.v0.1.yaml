@@ -1,0 +1,418 @@
+openapi: 3.1.0
+info:
+  title: Meridian Air | Shopping and booking
+  version: 0.1.0
+  description: |
+    Design contract for a fictional airline. All examples are synthetic. The server is a placeholder.
+    A search covers a one-way trip on Meridian-operated flights with at most one connection.
+    Each quote covers the entire party, including taxes, in USD cents. A seat assignment is optional.
+    Passenger indexes are zero-based. No passenger names, card data or live tokens belong in this mock.
+
+    Every authenticated operation is scoped to its caller. Retry an uncertain hold or checkout with
+    the original key and body. Fetch the resource by ID to see its current state. A hold is valid
+    while database time is strictly earlier than expiresAt and the hold is HELD or AUTHORIZING.
+servers:
+  - url: https://api.meridian.example
+security:
+  - bearerAuth: []
+
+paths:
+  /v1/searches:
+    post:
+      operationId: searchFlights
+      summary: Find indicative offers for the whole journey
+      security: []
+      description: |
+        Search is read-only. Use the origin airport's local departure date. An empty list is a successful result.
+        Search creates no reservation. The service rechecks availability and price at hold time.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Search' }
+            example: { origin: DTW, destination: HND, departureDate: '2027-06-08', passengers: 2, cabin: ECONOMY }
+      responses:
+        '200':
+          description: Offers ordered by total price, then journey time.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [offers]
+                properties:
+                  offers:
+                    type: array
+                    items: { $ref: '#/components/schemas/Offer' }
+              example:
+                offers:
+                  - offerToken: offer_demo_01
+                    total: { amountMinor: 185000, currency: USD }
+                    legs:
+                      - legId: leg_405
+                        origin: DTW
+                        destination: SEA
+                        departsAt: '2027-06-08T08:00:00-04:00'
+                        arrivesAt: '2027-06-08T09:45:00-07:00'
+                      - legId: leg_818
+                        origin: SEA
+                        destination: HND
+                        departsAt: '2027-06-08T12:20:00-07:00'
+                        arrivesAt: '2027-06-09T14:00:00+09:00'
+        '400': { $ref: '#/components/responses/Invalid' }
+        '429': { $ref: '#/components/responses/Throttled' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /v1/holds:
+    post:
+      operationId: createHold
+      summary: Reserve all passengers across every leg for five minutes
+      description: |
+        Recheck the complete itinerary, fare and inventory. Commit every requested seat
+        and all capacity together or reject the entire request. A successful hold fixes the
+        quoted total until expiresAt. A changed price requires a fresh offer and consent.
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [offerToken]
+              properties:
+                offerToken: { $ref: '#/components/schemas/OfferToken' }
+                seats: { $ref: '#/components/schemas/Seats' }
+            example:
+              offerToken: offer_demo_01
+              seats:
+                - { legId: leg_405, passengerIndex: 0, seat: 12A }
+                - { legId: leg_405, passengerIndex: 1, seat: 12B }
+      responses:
+        '201':
+          description: The party has a hold. The server controls its deadline.
+          headers:
+            Location: { schema: { type: string, format: uri-reference }, example: /v1/holds/hld_01 }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Hold' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: SOLD_OUT, SEAT_UNAVAILABLE, PRICE_CHANGED, OFFER_CHANGED or IDEMPOTENCY_MISMATCH.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: SOLD_OUT, message: The second leg has insufficient capacity for two passengers. }
+        '429': { $ref: '#/components/responses/Throttled' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /v1/holds/{holdId}:
+    parameters:
+      - name: holdId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/Id' }
+    get:
+      operationId: getHold
+      summary: Read the latest hold state and deadline
+      description: |
+        HELD can become RELEASED before checkout. Checkout moves it to AUTHORIZING.
+        Timely authorization moves it to CONSUMED, while a decline releases it. Both
+        HELD and AUTHORIZING expire at the same fixed deadline if still unconsumed.
+      responses:
+        '200':
+          description: Current hold, including completed or expired holds.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Hold' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/Missing' }
+        '429': { $ref: '#/components/responses/Throttled' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    delete:
+      operationId: releaseHold
+      summary: Release an unconverted hold before checkout
+      description: Only HELD is releasable. AUTHORIZING and CONSUMED return 409.
+      responses:
+        '204':
+          description: Released, previously released or expired. Capacity is restored at most once.
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/Missing' }
+        '409': { $ref: '#/components/responses/HoldConflict' }
+        '429': { $ref: '#/components/responses/Throttled' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /v1/orders:
+    post:
+      operationId: createOrder
+      summary: Start asynchronous checkout for a live hold
+      description: |
+        Atomically link one order to the hold and enqueue authorization. Starting checkout
+        leaves the original deadline in force. If expiry wins the race, void any late
+        authorization and cancel the order. Follow Location until the outcome is known.
+      parameters:
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [holdId, paymentMethodToken]
+              properties:
+                holdId: { $ref: '#/components/schemas/Id' }
+                paymentMethodToken: { type: string, pattern: '^pm_demo_[a-z0-9_]+$' }
+            example: { holdId: hld_01, paymentMethodToken: pm_demo_approved }
+      responses:
+        '202':
+          description: The server has accepted checkout. Payment and confirmation are pending.
+          headers:
+            Location: { schema: { type: string, format: uri-reference }, example: /v1/orders/ord_01 }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+              example:
+                orderId: ord_01
+                holdId: hld_01
+                status: PENDING_AUTH
+                total: { amountMinor: 185000, currency: USD }
+                passengers: 2
+                cabin: ECONOMY
+                legs:
+                  - legId: leg_405
+                    origin: DTW
+                    destination: SEA
+                    departsAt: '2027-06-08T08:00:00-04:00'
+                    arrivesAt: '2027-06-08T09:45:00-07:00'
+                  - legId: leg_818
+                    origin: SEA
+                    destination: HND
+                    departsAt: '2027-06-08T12:20:00-07:00'
+                    arrivesAt: '2027-06-09T14:00:00+09:00'
+                seats:
+                  - { legId: leg_405, passengerIndex: 0, seat: 12A }
+                  - { legId: leg_405, passengerIndex: 1, seat: 12B }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/Missing' }
+        '409': { $ref: '#/components/responses/HoldConflict' }
+        '429': { $ref: '#/components/responses/Throttled' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /v1/orders/{orderId}:
+    get:
+      operationId: getOrder
+      summary: Read the latest checkout outcome
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200':
+          description: Only CONFIRMED means the booking has succeeded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/Missing' }
+        '429': { $ref: '#/components/responses/Throttled' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: |
+        Use a fresh key per intent. Scope is caller plus operation. During the 24-hour replay
+        window, the same key and equivalent JSON replay the recorded result, including the
+        original deadline. A different body yields 409 IDEMPOTENCY_MISMATCH. Concurrent
+        duplicates share a single decision. Throttling and transient errors permit retry.
+      schema: { type: string, minLength: 12, maxLength: 128 }
+      example: intent_927e2c3a77c9
+  schemas:
+    Id: { type: string, minLength: 1, maxLength: 128 }
+    Airport: { type: string, pattern: '^[A-Z]{3}$' }
+    Search:
+      type: object
+      additionalProperties: false
+      required: [origin, destination, departureDate, passengers, cabin]
+      properties:
+        origin: { $ref: '#/components/schemas/Airport' }
+        destination: { $ref: '#/components/schemas/Airport' }
+        departureDate: { type: string, format: date }
+        passengers: { $ref: '#/components/schemas/PartySize' }
+        cabin: { $ref: '#/components/schemas/Cabin' }
+    Cabin: { type: string, enum: [ECONOMY, PREMIUM_ECONOMY, BUSINESS, FIRST] }
+    PartySize: { type: integer, minimum: 1, maximum: 9 }
+    Money:
+      type: object
+      required: [amountMinor, currency]
+      properties:
+        amountMinor: { type: integer, format: int64, minimum: 0 }
+        currency: { type: string, enum: [USD] }
+    OfferToken:
+      type: string
+      minLength: 1
+      description: |
+        Opaque, tamper-evident, stateless reference binding the itinerary, cabin, party size,
+        price, fare version and validity window. Contains no passenger data.
+    Offer:
+      type: object
+      required: [offerToken, legs, total]
+      properties:
+        offerToken: { $ref: '#/components/schemas/OfferToken' }
+        legs: { $ref: '#/components/schemas/JourneyLegs' }
+        total: { $ref: '#/components/schemas/Money' }
+    JourneyLegs:
+      type: array
+      minItems: 1
+      maxItems: 2
+      items:
+        type: object
+        required: [legId, origin, destination, departsAt, arrivesAt]
+        properties:
+          legId: { $ref: '#/components/schemas/Id' }
+          origin: { $ref: '#/components/schemas/Airport' }
+          destination: { $ref: '#/components/schemas/Airport' }
+          departsAt: { type: string, format: date-time }
+          arrivesAt: { type: string, format: date-time }
+    Seats:
+      type: array
+      maxItems: 18
+      uniqueItems: true
+      description: |
+        Each leg must belong to this offer. Each passenger index must be within the party.
+        On each leg a passenger can select one seat and each seat can have one passenger.
+      items:
+        type: object
+        additionalProperties: false
+        required: [legId, passengerIndex, seat]
+        properties:
+          legId: { $ref: '#/components/schemas/Id' }
+          passengerIndex: { type: integer, minimum: 0, maximum: 8 }
+          seat: { type: string, pattern: '^[1-9][0-9]{0,2}[A-Z]$' }
+    Hold:
+      type: object
+      required: [holdId, status, createdAt, expiresAt, total, seats, legs, cabin, passengers]
+      properties:
+        legs: { $ref: '#/components/schemas/JourneyLegs' }
+        passengers: { $ref: '#/components/schemas/PartySize' }
+        cabin: { $ref: '#/components/schemas/Cabin' }
+        holdId: { $ref: '#/components/schemas/Id' }
+        status: { type: string, enum: [HELD, AUTHORIZING, CONSUMED, RELEASED, EXPIRED] }
+        createdAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        total: { $ref: '#/components/schemas/Money' }
+        seats: { $ref: '#/components/schemas/Seats' }
+        orderId: { $ref: '#/components/schemas/Id' }
+      examples:
+        - holdId: hld_01
+          status: HELD
+          passengers: 2
+          cabin: ECONOMY
+          legs:
+            - legId: leg_405
+              origin: DTW
+              destination: SEA
+              departsAt: '2027-06-08T08:00:00-04:00'
+              arrivesAt: '2027-06-08T09:45:00-07:00'
+            - legId: leg_818
+              origin: SEA
+              destination: HND
+              departsAt: '2027-06-08T12:20:00-07:00'
+              arrivesAt: '2027-06-09T14:00:00+09:00'
+          createdAt: '2027-03-15T14:00:00Z'
+          expiresAt: '2027-03-15T14:05:00Z'
+          total: { amountMinor: 185000, currency: USD }
+          seats:
+            - { legId: leg_405, passengerIndex: 0, seat: 12A }
+            - { legId: leg_405, passengerIndex: 1, seat: 12B }
+    Order:
+      type: object
+      description: |
+        A timely authorization consumes the hold and commits capacity before capture.
+        Successful capture confirms the order. Definitive payment failure cancels the order
+        and returns capacity. Reconcile uncertain payment outcomes in PAYMENT_REVIEW
+        before retrying a charge. An unconsumed hold still expires on schedule.
+      required: [orderId, holdId, status, total, legs, cabin, passengers, seats]
+      properties:
+        legs: { $ref: '#/components/schemas/JourneyLegs' }
+        passengers: { $ref: '#/components/schemas/PartySize' }
+        cabin: { $ref: '#/components/schemas/Cabin' }
+        seats: { $ref: '#/components/schemas/Seats' }
+        orderId: { $ref: '#/components/schemas/Id' }
+        holdId: { $ref: '#/components/schemas/Id' }
+        status: { type: string, enum: [PENDING_AUTH, PENDING_CAPTURE, CONFIRMED, CANCELLED, PAYMENT_REVIEW] }
+        total: { $ref: '#/components/schemas/Money' }
+      examples:
+        - orderId: ord_01
+          holdId: hld_01
+          status: CONFIRMED
+          total: { amountMinor: 185000, currency: USD }
+          passengers: 2
+          cabin: ECONOMY
+          legs:
+            - legId: leg_405
+              origin: DTW
+              destination: SEA
+              departsAt: '2027-06-08T08:00:00-04:00'
+              arrivesAt: '2027-06-08T09:45:00-07:00'
+            - legId: leg_818
+              origin: SEA
+              destination: HND
+              departsAt: '2027-06-08T12:20:00-07:00'
+              arrivesAt: '2027-06-09T14:00:00+09:00'
+          seats:
+            - { legId: leg_405, passengerIndex: 0, seat: 12A }
+            - { legId: leg_405, passengerIndex: 1, seat: 12B }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [INVALID_REQUEST, UNAUTHORIZED, NOT_FOUND, SOLD_OUT, SEAT_UNAVAILABLE, PRICE_CHANGED,
+                 OFFER_CHANGED, HOLD_UNAVAILABLE, IDEMPOTENCY_MISMATCH, RATE_LIMITED, UNAVAILABLE]
+        message: { type: string }
+  responses:
+    Invalid:
+      description: INVALID_REQUEST. Check the request fields and required headers.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: UNAUTHORIZED. Provide a valid bearer token.
+      headers:
+        WWW-Authenticate: { schema: { type: string }, example: Bearer }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Missing:
+      description: NOT_FOUND. The caller has no matching resource.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    HoldConflict:
+      description: HOLD_UNAVAILABLE for the requested action, or IDEMPOTENCY_MISMATCH on checkout.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Throttled:
+      description: RATE_LIMITED. Retry after the indicated number of seconds.
+      headers:
+        Retry-After: { schema: { type: integer, minimum: 1 }, example: 2 }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unavailable:
+      description: UNAVAILABLE. Back off and retry with the same key if one was supplied.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }

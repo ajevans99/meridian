@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scenario_id": "seat-12a",
+  "default_case": "h300-r330",
+  "inputs": {
+    "t0": "2024-06-08T14:00:00-04:00",
+    "time_zone": "America/Detroit",
+    "flight": {
+      "number": "MA405",
+      "from": "DTW",
+      "to": "SEA",
+      "departs_at": "2024-06-08T19:00:00-04:00",
+      "cabin": "ECONOMY",
+      "seat": "12A",
+      "initial_capacity": { "free": 1, "held": 0, "committed": 0 }
+    },
+    "maya_hold_s": 0,
+    "maya_checkout_s": 120,
+    "leo_attempt_s": 310,
+    "leo_retries": 0,
+    "deadline_rule": "reply_s < hold_s",
+    "tie_order": ["EXPIRE", "AUTHORIZE"],
+    "payments": "simulated_immediate_capture_if_accepted"
+  },
+  "cases": [
+    {
+      "id": "h180-r270", "hold_s": 180, "reply_s": 270,
+      "expected_frames": [[0,"hold"], [120,"pay"], [180,"expire"], [270,"void"], [310,"leo_books"]],
+      "expected_final": "leo"
+    },
+    {
+      "id": "h180-r300", "hold_s": 180, "reply_s": 300,
+      "expected_frames": [[0,"hold"], [120,"pay"], [180,"expire"], [300,"void"], [310,"leo_books"]],
+      "expected_final": "leo"
+    },
+    {
+      "id": "h180-r330", "hold_s": 180, "reply_s": 330,
+      "expected_frames": [[0,"hold"], [120,"pay"], [180,"expire"], [310,"leo_books"], [330,"void_after_leo"]],
+      "expected_final": "leo"
+    },
+    {
+      "id": "h300-r270", "hold_s": 300, "reply_s": 270,
+      "expected_frames": [[0,"hold"], [120,"pay"], [270,"capture"], [300,"timer_noop"], [310,"leo_blocked_by_booking"]],
+      "expected_final": "maya"
+    },
+    {
+      "id": "h300-r300", "hold_s": 300, "reply_s": 300,
+      "expected_frames": [[0,"hold"], [120,"pay"], [300,"expire"], [300,"void"], [310,"leo_books"]],
+      "expected_final": "leo"
+    },
+    {
+      "id": "h300-r330", "hold_s": 300, "reply_s": 330,
+      "expected_frames": [[0,"hold"], [120,"pay"], [300,"expire"], [310,"leo_books"], [330,"void_after_leo"]],
+      "expected_final": "leo"
+    },
+    {
+      "id": "h420-r270", "hold_s": 420, "reply_s": 270,
+      "expected_frames": [[0,"hold"], [120,"pay"], [270,"capture"], [310,"leo_blocked_by_booking"], [420,"timer_noop"]],
+      "expected_final": "maya"
+    },
+    {
+      "id": "h420-r300", "hold_s": 420, "reply_s": 300,
+      "expected_frames": [[0,"hold"], [120,"pay"], [300,"capture"], [310,"leo_blocked_by_booking"], [420,"timer_noop"]],
+      "expected_final": "maya"
+    },
+    {
+      "id": "h420-r330", "hold_s": 420, "reply_s": 330,
+      "expected_frames": [[0,"hold"], [120,"pay"], [310,"leo_blocked_by_hold"], [330,"capture"], [420,"timer_noop"]],
+      "expected_final": "maya"
+    }
+  ],
+  "frames": {
+    "hold": {
+      "seat": "held", "maya_hold": "HELD", "maya_order": null, "leo_order": null, "effects": []
+    },
+    "pay": {
+      "seat": "held", "maya_hold": "AUTHORIZING", "maya_order": "PENDING_AUTH", "leo_order": null, "effects": []
+    },
+    "expire": {
+      "seat": "open", "maya_hold": "EXPIRED", "maya_order": "CANCELLED", "leo_order": null, "effects": []
+    },
+    "capture": {
+      "seat": "maya", "maya_hold": "CONSUMED", "maya_order": "CONFIRMED", "leo_order": null, "effects": ["capture_maya"]
+    },
+    "timer_noop": {
+      "seat": "maya", "maya_hold": "CONSUMED", "maya_order": "CONFIRMED", "leo_order": null, "effects": []
+    },
+    "void": {
+      "seat": "open", "maya_hold": "EXPIRED", "maya_order": "CANCELLED", "leo_order": null, "effects": ["void_maya"]
+    },
+    "void_after_leo": {
+      "seat": "leo", "maya_hold": "EXPIRED", "maya_order": "CANCELLED", "leo_order": "CONFIRMED", "effects": ["void_maya"]
+    },
+    "leo_books": {
+      "seat": "leo", "maya_hold": "EXPIRED", "maya_order": "CANCELLED", "leo_order": "CONFIRMED", "effects": ["capture_leo"]
+    },
+    "leo_blocked_by_hold": {
+      "seat": "held", "maya_hold": "AUTHORIZING", "maya_order": "PENDING_AUTH", "leo_order": null, "effects": []
+    },
+    "leo_blocked_by_booking": {
+      "seat": "maya", "maya_hold": "CONSUMED", "maya_order": "CONFIRMED", "leo_order": null, "effects": []
+    }
+  },
+  "finals": {
+    "maya": {
+      "seat": "maya", "maya_hold": "CONSUMED", "maya_order": "CONFIRMED", "leo_order": null,
+      "capacity": { "free": 0, "held": 0, "committed": 1 },
+      "captures": ["maya"], "voids": []
+    },
+    "leo": {
+      "seat": "leo", "maya_hold": "EXPIRED", "maya_order": "CANCELLED", "leo_order": "CONFIRMED",
+      "capacity": { "free": 0, "held": 0, "committed": 1 },
+      "captures": ["leo"], "voids": ["maya"]
+    }
+  }
+}
