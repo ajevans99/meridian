@@ -1,5 +1,11 @@
 # Meridian progress · 2026-12-21
 
+## P7 · Connected checkout
+
+[Reproduce a lost checkout](connected.md) using the [single writer](decisions/0007-connected.md) and a fresh Swift session. The Linux run passed 54 Rust tests, 54 restores, four Swift tests and the connected fault suite. The separate [index swap measurement](search-index.md) peaked at 2,916 KiB. We checked dashboard queries against a live scrape without launching Grafana. The connected Swift package ran on Linux. The iOS simulator workflow covers the separate Booking Lab app.
+
+Next, measure P8 writer, search and simulation workloads independently. Include queue pressure, journal growth and cold replay before distributing writes.
+
 ## P6 · Policy Lab
 
 [Follow the displaced party](experiments.md) and compare three synthetic policy pairs. Workspace checks passed with 39 Rust tests. Chromium matched native reports, imported 64 pricing seeds and passed the existing gallery checks. The upgrade and pricing candidates missed guardrails. [Decision](decisions/0006-paired-experiments.md).

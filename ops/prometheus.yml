@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+rule_files:
+  - alerts.yml
+scrape_configs:
+  - job_name: meridian-local
+    authorization:
+      type: Bearer
+      credentials: demo-ops
+    static_configs:
+      - targets: ["127.0.0.1:8080"]

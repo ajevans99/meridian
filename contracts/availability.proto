@@ -1,0 +1,12 @@
+syntax = "proto3";
+package meridian.availability.v2;
+
+// One binary WebSocket message holds one envelope, without an outer length.
+message Availability {
+  uint32 version = 1;       // Always 2 for this protocol.
+  string key = 2;
+  uint64 epoch = 3;
+  uint64 base = 4;          // Prior cursor for deltas. Zero for snapshots.
+  uint64 revision = 5;      // Final cursor, including any coalesced changes.
+  bytes payload = 6;        // UTF-8 JSON, same shape as the HTTP feed.
+}
