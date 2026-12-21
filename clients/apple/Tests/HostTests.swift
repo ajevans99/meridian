@@ -2,10 +2,44 @@ import Foundation
 
 @main
 struct HostTests {
+    // Test executable only. No inspector endpoint is linked into the app.
+    struct Step: Decodable {
+        let intent: Intent
+        let dropReply: Bool
+        let restart: Bool
+    }
+
+    static func inspect(in base: URL) async throws {
+        let steps = try JSONDecoder().decode([Step].self, from: FileHandle.standardInput.readDataToEndOfFile())
+        let local = SnapshotStore(url: base.appendingPathComponent("client"))
+        let world = SnapshotStore(url: base.appendingPathComponent("world"))
+        func launch() -> SessionHost {
+            SessionHost(store: local, transport: WorldTransport(server: world)) { screen in
+                // Screen contains only generated Codable fields, including string IDs.
+                struct Frame: Encodable {
+                    let screen: Screen
+                    let primary: Intent?
+                }
+                let frame = Frame(screen: screen, primary: screen.stage.primary?.intent)
+                do { print(try json(frame)) } catch { fatalError("Cannot encode inspection frame") }
+            }
+        }
+        var host = launch()
+        for step in steps {
+            if step.restart { host = launch() }
+            _ = try await host.send(step.intent, loseReply: step.dropReply)
+        }
+    }
+
     static func main() async throws {
         let base = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: base) }
+
+        if CommandLine.arguments.dropFirst() == ["--studio"] {
+            try await inspect(in: base)
+            return
+        }
 
         // Compare the full ordered state/effect trace, including the moment
         // after the remote commit but before the simulated lost response.

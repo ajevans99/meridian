@@ -2,7 +2,7 @@ import { BookingStore, WorldTransport, describe } from "./booking.js";
 import type { Boundary, Transport } from "./booking.js";
 import { IndexedJournal } from "./journal.js";
 import { decodeRequest } from "./contract.js";
-import type { Request, Reply, Screen } from "./contract.js";
+import type { Intent, Request, Reply, Screen } from "./contract.js";
 
 function assert(value: unknown, message: string): asserts value {
   if (!value) throw new Error(message);
@@ -122,6 +122,37 @@ export async function runTests() {
     assert((await guarded.send("resume")).draft === "12A", "lost draft after reconnect");
     for (const s of trace) assert(describe(s.stage)[0], "missing accessible status");
     return { trace, cuts: cuts.length, localLoss: true, remoteSale: true, unsafe: true };
+  } finally {
+    await remove(name);
+    await remove(name + "-world");
+  }
+}
+
+// Same story input as the native host. Collect committed transitions independently
+// of the UI's choice to render intermediate states or only the final result.
+export async function inspectStory(steps: readonly {
+  intent: Intent;
+  dropReply: boolean;
+  restart: boolean;
+}[]) {
+  const name = "studio-" + crypto.randomUUID();
+  const frames: { screen: Screen; primary: string | null }[] = [];
+  const launch = () => new BookingStore(
+    new IndexedJournal(name),
+    new WorldTransport(new IndexedJournal(name + "-world")),
+    { screen(screen) {
+      const primary = describe(screen.stage)[2].find(([, action]) =>
+        action !== "drop" && action !== "localLoss" && action !== "reset");
+      frames.push({ screen, primary: primary?.[1] ?? null });
+    } },
+  );
+  try {
+    let store = launch();
+    for (const step of steps) {
+      if (step.restart) store = launch();
+      await store.send(step.intent, step.dropReply);
+    }
+    return frames;
   } finally {
     await remove(name);
     await remove(name + "-world");

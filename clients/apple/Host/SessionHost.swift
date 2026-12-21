@@ -32,9 +32,14 @@ actor SessionHost {
     let store: SnapshotStore
     let transport: any BookingTransport
 
-    init(store: SnapshotStore, transport: any BookingTransport) {
+    // Observe committed transitions, including intermediate pending screens.
+    private let onPersist: (@Sendable (Screen) -> Void)?
+
+    init(store: SnapshotStore, transport: any BookingTransport,
+         onPersist: (@Sendable (Screen) -> Void)? = nil) {
         self.store = store
         self.transport = transport
+        self.onPersist = onPersist
     }
 
     func send(_ intent: Intent, loseReply: Bool = false, interrupt: Checkpoint? = nil) throws -> Screen {
@@ -49,6 +54,7 @@ actor SessionHost {
         // An incompatible future snapshot must survive an attempted restore.
         guard screen.stage != .unsupported else { return screen }
         try store.save(screen.snapshot)
+        onPersist?(screen)
         try stop(.persisted)
         for _ in 0..<3 {
             guard let request = screen.effect else { return screen }
@@ -64,6 +70,7 @@ actor SessionHost {
             guard screen.stage != .unsupported else { return screen }
             try stop(.beforeReplyPersist)
             try store.save(screen.snapshot)
+            onPersist?(screen)
             try stop(.saved)
             if loseReply { return screen }
         }
