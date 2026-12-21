@@ -98,3 +98,122 @@ final class BenchmarkTests: XCTestCase {
         XCTAssertNil(deviceName)
     }
 }
+
+private final class FakeProbe: Probe {
+    let folder: URL
+    let stream: Bool
+    let fault: String?
+    var phases = [String]()
+    var closed = false
+
+    init(_ folder: URL, _ stream: Bool, _ fault: String?) {
+        self.folder = folder
+        self.stream = stream
+        self.fault = fault
+    }
+
+    func send(_ phase: String) throws {
+        phases.append(phase)
+        if phase == fault { throw Failure("Probe failed") }
+        guard phase == "finish" else { return }
+        let state: [String: Any] = ["snapshot": "fixture", "actions": ["check"], "accessibility": "fixture"]
+        var evidence: [String: Any] = ["unknown": state, "confirmed": state, "restored": state,
+                                       "warmMs": Array(repeating: 2.5, count: 10), "stream": stream]
+        evidence["resources"] = ["samples": 80, "peakBytes": 200, "peakHelperBytes": 60, "swapDeltaBytes": -2]
+        if stream {
+            evidence["firstUsableMs"] = 10
+            let interval = ["ms": 60001, "frames": 10, "bytes": 100, "bps": 13, "dropped": 1]
+            if fault != "idle" { evidence["idle"] = interval }
+            evidence["active"] = interval
+            evidence["inputToVisible"] = ["count": 10, "p50": 45, "p95": 99]
+        }
+        for key in ["keyboard", "background", "terminated", "resumed", "recovered"] {
+            evidence[key] = fault != key
+        }
+        if fault == "snapshot" {
+            evidence["unknown"] = state.merging(["snapshot": "different"]) { _, new in new }
+        }
+        try JSONSerialization.data(withJSONObject: evidence).write(to: folder.appendingPathComponent("evidence.json"))
+    }
+
+    func close() { closed = true }
+}
+
+extension BenchmarkTests {
+    private func config(verified: String? = nil) throws -> Configuration {
+        let profile = root.appendingPathComponent("slim.json")
+        try Data("{}".utf8).write(to: profile)
+        return Configuration(version: 1, runtime: runtime, verifiedRuntime: verified ?? runtime, app: root.path,
+                             simslim: "/slim", python: "/python", probe: "/probe", profile: profile.path,
+                             repetitions: 2, ciOverlap: "none", network: "loopback")
+    }
+
+    func testCounterbalancedMatrixAndProbeLifecycle() throws {
+        var probes = [FakeProbe]()
+        let matrix = Matrix(job: job) { trial, device, path, _ in
+            XCTAssertEqual(device, self.id)
+            let probe = FakeProbe(path, trial.stream == "on", nil)
+            probes.append(probe)
+            return probe
+        }
+        try matrix.run(config())
+        XCTAssertEqual(probes.map { $0.folder.lastPathComponent }, [
+            "1-stock-off", "1-stock-on", "1-slim-off", "1-slim-on",
+            "2-slim-on", "2-slim-off", "2-stock-on", "2-stock-off"
+        ])
+        for probe in probes {
+            XCTAssertTrue(probe.closed)
+            XCTAssertEqual(probe.phases, ["ready", "launch-unknown", "marker-unknown", "unknown", "terminated",
+                                          "launch-confirmed", "marker-confirmed", "confirmed", "finish"])
+        }
+        XCTAssertEqual(Set(calls.filter { $0.starts(with: ["simctl", "create"]) }.map { $0[2] }).count, 8)
+        XCTAssertEqual(calls.filter { $0 == ["simctl", "delete", id] }.count, 8)
+        for action in ["on", "verify"] {
+            let expected = [action, id, "--profile", folder.appendingPathComponent("profile.json").path]
+            XCTAssertEqual(calls.filter { $0 == expected }.count, 4)
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: folder.appendingPathComponent("COMPLETE").path))
+    }
+
+    func testUnverifiedRuntimeRejectedBeforeDeviceCreation() throws {
+        XCTAssertThrowsError(try Matrix(job: job).run(config(verified: "another-runtime")))
+        XCTAssertTrue(calls.isEmpty)
+    }
+
+    func testSlimDriftDisablesFurtherRuns() throws {
+        let matrix = Matrix(job: job) { trial, _, path, _ in
+            FakeProbe(path, trial.stream == "on", trial.profile == "slim" ? "snapshot" : nil)
+        }
+        XCTAssertThrowsError(try matrix.run(config()))
+        let report = try String(contentsOf: folder.appendingPathComponent("matrix.json"), encoding: .utf8)
+        XCTAssertTrue(report.contains("unknown.snapshot"))
+        XCTAssertEqual(calls.filter { $0 == ["simctl", "delete", id] }.count, 3)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: folder.appendingPathComponent("COMPLETE").path))
+    }
+
+    func testMissingBrowserEvidenceStopsMatrix() throws {
+        let matrix = Matrix(job: job) { trial, _, path, _ in FakeProbe(path, trial.stream == "on", "idle") }
+        XCTAssertThrowsError(try matrix.run(config()))
+        XCTAssertNil(deviceName)
+        XCTAssertEqual(calls.filter { $0 == ["simctl", "delete", id] }.count, 2)
+    }
+
+    func testKeyboardFailureCannotBeBaseline() throws {
+        let matrix = Matrix(job: job) { _, _, path, _ in FakeProbe(path, false, "keyboard") }
+        XCTAssertThrowsError(try matrix.run(config()))
+        XCTAssertNil(deviceName)
+        XCTAssertEqual(calls.filter { $0 == ["simctl", "delete", id] }.count, 1)
+    }
+
+    func testProbeFailureClosesBeforeReleasing() throws {
+        var probe: FakeProbe?
+        let matrix = Matrix(job: job) { _, _, path, _ in
+            let failing = FakeProbe(path, false, "unknown")
+            probe = failing
+            return failing
+        }
+        XCTAssertThrowsError(try matrix.run(config()))
+        XCTAssertTrue(try XCTUnwrap(probe).closed)
+        XCTAssertNil(deviceName)
+    }
+}

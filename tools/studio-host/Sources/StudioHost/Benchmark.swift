@@ -78,7 +78,7 @@ struct Benchmark {
         let CFBundleSupportedPlatforms: [String]
     }
 
-    func run(runtime: String, app: URL, meter: String?) throws {
+    func run(runtime: String, app: URL, meter: String?, trial: Trial? = nil) throws {
         let data = try Data(contentsOf: app.appendingPathComponent("Info.plist"))
         let info = try PropertyListDecoder().decode(BundleInfo.self, from: data)
         guard runtime.hasPrefix("com.apple.CoreSimulator.SimRuntime.iOS-"),
@@ -99,10 +99,11 @@ struct Benchmark {
             let report: [String: String]
             do {
                 try encoder.encode(lease).write(to: leaseFile, options: .atomic)
-                guard try inventory().contains(where: { $0.udid == device && $0.name == lease.name }) else {
+                let matches = try inventory().filter { $0.udid == device || $0.name == lease.name }
+                guard matches.count == 1, matches[0].udid == device, matches[0].name == lease.name else {
                     throw Failure("Created simulator did not match lease")
                 }
-                report = try measure(device.uuidString, runtime, app, meter)
+                report = try measure(device.uuidString, runtime, app, meter, trial)
             } catch {
                 do { try release(lease) }
                 catch let cleanup { throw Failure("\(error). Cleanup also failed: \(cleanup)") }
@@ -113,19 +114,30 @@ struct Benchmark {
         }
     }
 
-    private func measure(_ id: String, _ runtime: String, _ app: URL, _ meter: String?) throws -> [String: String] {
+    private func measure(_ id: String, _ runtime: String, _ app: URL, _ meter: String?, _ trial: Trial?) throws -> [String: String] {
         var report = [
-            "profile": "stock", "stream": "off", "runtime": runtime, "model": model,
+            "udid": id, "profile": trial?.profile ?? "stock", "stream": trial?.stream ?? "off", "runtime": runtime, "model": model,
             "xcode": try execute("/usr/bin/xcodebuild", ["-version"]),
             "swapBeforeBoot": try execute("/usr/sbin/sysctl", ["vm.swapusage"]),
         ]
         let boot = ContinuousClock.now
+        if let trial, trial.profile == "slim" {
+            _ = try execute(trial.config.simslim, ["on", id, "--profile", trial.profileFile.path])
+        }
         try sim("bootstatus", id, "-b")
         report["bootDuration"] = boot.duration(to: .now).description
+        if let trial, trial.profile == "slim" {
+            _ = try execute(trial.config.simslim, ["verify", id, "--profile", trial.profileFile.path])
+        }
         try sim("install", id, app.path)
         let container = try sim("get_app_container", id, bundle, "data")
+        guard container.hasPrefix("/") else { throw Failure("Invalid simulator container") }
         let marker = URL(fileURLWithPath: container).appendingPathComponent("Documents/lab-stage.txt")
+        let probe = try trial?.open(id, folder, container)
+        defer { probe?.close() }
+        try probe?.send("ready")
         for stage in ["unknown", "confirmed"] {
+            try probe?.send("launch-" + stage)
             let start = ContinuousClock.now
             if stage == "unknown" {
                 try sim("launch", id, bundle, "--record", "--lose-reply")
@@ -137,6 +149,7 @@ struct Benchmark {
                 sleep(0.25)
             }
             report[stage + "TimeToMarker"] = start.duration(to: .now).description
+            try probe?.send("marker-" + stage)
             sleep(2)
             guard try String(contentsOf: marker, encoding: .utf8) == stage else {
                 throw Failure("Missing stable stage " + stage)
@@ -146,12 +159,17 @@ struct Benchmark {
             guard try Data(contentsOf: frame).starts(with: [137, 80, 78, 71, 13, 10, 26, 10]) else {
                 throw Failure("Missing PNG capture")
             }
+            try probe?.send(stage)
             if let meter {
                 report[stage + "FootprintRaw"] = try execute(meter, ["measure", id])
             }
             report[stage + "Swap"] = try execute("/usr/sbin/sysctl", ["vm.swapusage"])
-            if stage == "unknown" { try sim("terminate", id, bundle) }
+            if stage == "unknown" {
+                try sim("terminate", id, bundle)
+                try probe?.send("terminated")
+            }
         }
+        try probe?.send("finish")
         return report
     }
 }
