@@ -1,0 +1,48 @@
+{
+  "acknowledged": 9,
+  "double_claims": 0,
+  "duplicate_captures": 0,
+  "lost": 0,
+  "new_write_us": 17919,
+  "reconciled_us": 39102,
+  "snapshot_bytes": 1189,
+  "snapshot_restart_us": 7866,
+  "timeline": [
+    {
+      "event": "capture persisted, callback lost",
+      "us": 45116
+    },
+    {
+      "event": "B committed a new two-leg hold",
+      "us": 63040
+    },
+    {
+      "event": "B quorum refused duplicate seat on both legs",
+      "us": 77780
+    },
+    {
+      "event": "capture reconciled and duplicate callback replayed",
+      "us": 90031
+    },
+    {
+      "event": "old ballot fenced and minority read/write stopped",
+      "us": 100552
+    },
+    {
+      "event": "A exited midway through staging, recovered prior image",
+      "us": 108410
+    },
+    {
+      "event": "A restored from full prefix and restarted",
+      "us": 116286
+    },
+    {
+      "event": "ENOSPC and interrupted election recovered, minority suffix replaced",
+      "us": 154989
+    },
+    {
+      "event": "all three restarted, both itineraries and one confirmation recovered",
+      "us": 208494
+    }
+  ]
+}

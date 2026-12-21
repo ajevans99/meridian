@@ -1,5 +1,6 @@
 [package]
 name = "meridian-runtime"
+default-run = "meridian-runtime"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
