@@ -10,6 +10,6 @@ This compiles both UniFFI bindings and the Swift session host. The runner compar
 
 ## Simulator
 
-On an Apple Silicon Mac with Xcode, a recent iOS simulator runtime and XcodeGen, run `clients/apple/simulator.sh`. It runs the host tests, builds Rust archives for iOS devices and the simulator, creates Swift package XCFrameworks, generates the Xcode project and launches a temporary iPhone simulator. The script records a lost purchase response, terminates the app, relaunches, waits for confirmation and saves `target/apple/recovery.mp4`. No device signing is required. The simulator is deleted on exit.
+On an Apple Silicon Mac with Xcode, a recent iOS simulator runtime and XcodeGen, run `clients/apple/simulator.sh`. It runs the host tests, builds Rust archives for iOS devices and the simulator, links the matching static libraries and named UniFFI module maps, generates the Xcode project and launches a temporary iPhone simulator. The script records a lost purchase response, terminates the app, relaunches, waits for confirmation and saves `target/apple/recovery.mp4`. No device signing is required. The simulator is deleted on exit.
 
 For manual inspection open the generated MeridianBooking project. Select 12A, choose the lost-reply simulation and use Check order. The local-loss control exercises account recovery. SwiftUI previews cover all twelve public stages. Generated modules, SQLite databases, build products and recordings stay outside Git.

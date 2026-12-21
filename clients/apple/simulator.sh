@@ -8,20 +8,15 @@ out="$PWD/target/apple"
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
 export IPHONEOS_DEPLOYMENT_TARGET=17.0
 for target in aarch64-apple-ios aarch64-apple-ios-sim; do
-    cargo build --locked --release --lib --target "$target" -p meridian-client -p meridian-lab
+    for package in meridian-client meridian-lab; do
+        cargo rustc --locked --release --lib --target "$target" -p "$package" --crate-type staticlib
+    done
 done
+# Xcode flattens static XCFramework headers into one include directory.
+# Use each generated module map by its original name, as in the host tests.
+mkdir -p "$apple/Bindings/Sources"
 for lib in meridian_client meridian_lab; do
-    if [[ "$lib" == meridian_client ]]; then module=MeridianClient; else module=MeridianLab; fi
-    mkdir -p "$out/$lib" "$apple/Bindings/Sources/$module"
-    cp "$out/$lib.swift" "$apple/Bindings/Sources/$module/"
-    cp "$out/${lib}FFI.h" "$out/$lib/"
-    cp "$out/${lib}FFI.modulemap" "$out/$lib/module.modulemap"
-    framework="$apple/Bindings/${lib}FFI.xcframework"
-    rm -rf "$framework"
-    xcodebuild -create-xcframework \
-        -library "$PWD/target/aarch64-apple-ios/release/lib$lib.a" -headers "$out/$lib" \
-        -library "$PWD/target/aarch64-apple-ios-sim/release/lib$lib.a" -headers "$out/$lib" \
-        -output "$framework"
+    cp "$out/$lib.swift" "$apple/Bindings/Sources/"
 done
 cd "$apple"
 xcodegen generate

@@ -1,7 +1,5 @@
 name: MeridianBooking
 packages:
-  Bindings:
-    path: Bindings
   ComposableArchitecture:
     url: https://github.com/pointfreeco/swift-composable-architecture.git
     exactVersion: 1.22.3
@@ -14,16 +12,20 @@ targets:
       - App
       - Host
       - Contract.swift
+      - Bindings/Sources
     dependencies:
-      - package: Bindings
-        product: MeridianClient
-      - package: Bindings
-        product: MeridianLab
       - package: ComposableArchitecture
         product: ComposableArchitecture
       - sdk: libsqlite3.tbd
     settings:
       base:
+        OTHER_SWIFT_FLAGS: >-
+          $(inherited)
+          -Xcc -fmodule-map-file="$(SRCROOT)/../../target/apple/meridian_clientFFI.modulemap"
+          -Xcc -fmodule-map-file="$(SRCROOT)/../../target/apple/meridian_labFFI.modulemap"
+        OTHER_LDFLAGS: "$(inherited) -lmeridian_client -lmeridian_lab"
+        "LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]": "$(inherited) $(SRCROOT)/../../target/aarch64-apple-ios-sim/release"
+        "LIBRARY_SEARCH_PATHS[sdk=iphoneos*]": "$(inherited) $(SRCROOT)/../../target/aarch64-apple-ios/release"
         PRODUCT_BUNDLE_IDENTIFIER: org.meridianair.BookingLab
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
