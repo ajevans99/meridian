@@ -1,6 +1,6 @@
 # Meridian Air
 
-A fictional airline built in Rust. Meridian World runs a shared booking reducer and a single seat authority under virtual time. Reproduce a sale, restore an interrupted checkout, or branch the hold policy and see who gets seat 12A.
+A fictional airline built in Rust. Meridian World runs a shared booking reducer and a single-writer booking authority under virtual time. Reproduce a sale, restore an interrupted checkout, or branch the hold policy and see who gets seat 12A.
 
 ## Run locally
 
@@ -18,6 +18,16 @@ M=./target/debug/meridian
 ```
 
 The five-minute policy gives Leo the seat. A seven-minute hold lets Maya complete payment. All payments are simulated.
+
+## Connecting trips and crash recovery
+
+```sh
+"$M" contention
+"$M" recovery --dir runs/connecting
+cargo bench --locked -p meridian-world --bench booking
+```
+
+The first command sends 10,000 requests for 20 places on two legs. The second books DTW–SEA–HND for two, loses the capture reply and shows the order in payment review at expiry. It reopens the journal and queries the synthetic bank. Repeat with the same directory to inspect the recovered confirmation. See the [journal decision](docs/decisions/0002-itinerary-journal.md) for guarantees and limits.
 
 ## Documentation
 

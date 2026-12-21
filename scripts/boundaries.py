@@ -20,7 +20,11 @@ assert violations("core", ["meridian-airline", "tokio"]) == {"meridian-airline",
 meta = json.loads(subprocess.check_output(["cargo", "metadata", "--no-deps", "--locked", "--format-version", "1"]))
 for package in meta["packages"]:
     name = package["name"].removeprefix("meridian-")
-    bad = violations(name, [d["name"] for d in package["dependencies"]])
+    dev = {"criterion", "proptest"} if name == "world" else set()
+    bad = violations(name, [
+        d["name"] for d in package["dependencies"]
+        if d["kind"] != "dev" or d["name"] not in dev
+    ])
     if bad:
         raise SystemExit(f"{name}: forbidden dependencies {bad}")
     if name != "cli":
