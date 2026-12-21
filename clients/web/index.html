@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking Lab · Meridian Air</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="dist/gallery.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 40 34" width="38" aria-hidden="true"><path fill="#56dfcd" d="M0 30 13 4l7 14L27 4l13 26h-9l-4-10-7 14-7-14-4 10Z"/></svg>Meridian <span>Air</span></div>
+<nav aria-label="Scenarios"><a href="?view=seat" id="seat-link">Seat race</a><a href="?view=checkout" id="checkout-link">Checkout</a><a href="?view=explorer" id="explorer-link">Explorer</a></nav>
+<span class="tag">Synthetic data</span></div></header>
+<main>
+<p id="loading" role="status">Loading the simulation…</p>
+<section id="seat" hidden>
+<div class="eyebrow">Booking Lab &nbsp; / &nbsp; 01</div>
+<h1>Who gets the last seat?</h1>
+<p>Two travelers want seat 12A. Change the hold or the bank’s response time to see who flies.</p>
+<div class="grid">
+<article class="timeline">
+<div class="row"><h2>Flight timeline</h2><a id="share" href="?view=seat">Scenario link ↗</a></div>
+<ol id="steps" aria-label="Select a frame"></ol>
+<div class="controls">
+<button id="rewind">↤ Start</button><button id="back">Back</button>
+<button class="primary" id="play">Play</button><button id="next">Step →</button>
+</div>
+</article>
+<article class="cabin">
+<div class="row"><strong>DTW &nbsp; ✈ &nbsp; SEA</strong><span>MA 405 · Economy</span></div>
+<div class="plane" role="img" aria-labelledby="assignment"><div class="seats" id="map" aria-hidden="true"></div></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="assignment"></h2><p id="reason"></p></div>
+</article>
+</div>
+<article class="policy">
+<div class="row"><h2>Compare a policy</h2><a id="diff" href="#comparison">Branch link ↗</a></div>
+<div class="settings">
+<label>Hold duration<select id="hold"><option value="180">3 minutes</option><option value="300" selected>5 minutes</option><option value="420">7 minutes</option></select></label>
+<label>Bank response<select id="reply"><option value="270">4 min 30 sec</option><option value="300">5 min</option><option value="330" selected>5 min 30 sec</option></select></label>
+<p id="comparison" aria-live="polite"></p>
+</div></article>
+</section>
+<section hidden id="checkout">
+<div class="eyebrow">Booking Lab &nbsp; / &nbsp; 02</div>
+<h1>Did my purchase go through?</h1>
+<p>Simulate losing the reply after payment. Reload to check the airline’s record.</p>
+<article><div class="row"><strong>DTW &nbsp; ✈ &nbsp; SEA</strong><span>Seat 12A</span></div><div id="booking" aria-live="polite"></div></article>
+</section>
+<section hidden id="explorer">
+<div class="eyebrow">Meridian World &nbsp; / &nbsp; 03</div>
+<h1>What changed on travel day?</h1>
+<p>Open a synthetic day exported by the week simulator. The file stays on this device.</p>
+<article><label>Traveler day · JSON <input type="file" id="day" accept=".json"></label>
+<h2 id="summary" role="status"></h2><ol id="events"></ol></article>
+</section>
+</main>
+</body></html>

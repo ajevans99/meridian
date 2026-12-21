@@ -1,0 +1,14 @@
+{
+  "browsing": "restore",
+  "selected": "restore",
+  "pending": "query",
+  "unknown": "query",
+  "confirmed": "query",
+  "offline": "resume prior flow",
+  "expired": "restore",
+  "declined": "restore",
+  "stale": "restore",
+  "conflict": "restore",
+  "unsupported": "block",
+  "reauthenticate": "require sign in"
+}

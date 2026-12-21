@@ -43,3 +43,5 @@ impl Session {
         self.in_flight
     }
 }
+
+pub mod booking;

@@ -1,0 +1,14 @@
+{
+  "browsing": ["announce available seat", "new session"],
+  "selected": ["announce selected 12A", "select"],
+  "pending": ["announce submitting", "buy"],
+  "unknown": ["announce unresolved payment", "lost reply"],
+  "confirmed": ["announce confirmed seat", "purchase resolved"],
+  "offline": ["announce offline status", "network unavailable"],
+  "expired": ["announce hold expiry", "checkout after deadline"],
+  "declined": ["announce payment rejection", "authorization declined"],
+  "stale": ["announce changed fare", "fare repriced"],
+  "conflict": ["announce seat unavailability", "remote sale"],
+  "unsupported": ["announce incompatible version", "future response"],
+  "reauthenticate": ["announce data loss and sign in", "local loss"]
+}
