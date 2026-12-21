@@ -1,0 +1,51 @@
+{
+  "order": [
+    "v1",
+    "peak_ceiling_only",
+    "v2"
+  ],
+  "paired": [
+    {
+      "seed": 42,
+      "control_digest": "eea762efd77633f3c99c43c14c77e52c657dcb571967e7f8d1057abd3510f3cb",
+      "mae_bps": [
+        726,
+        605,
+        582
+      ],
+      "misses": [
+        21,
+        14,
+        14
+      ]
+    },
+    {
+      "seed": 143,
+      "control_digest": "73138e41ac887314e0561301a8572bc980aef5700b6e7ff8b87caef1bce01317",
+      "mae_bps": [
+        755,
+        696,
+        688
+      ],
+      "misses": [
+        22,
+        22,
+        18
+      ]
+    },
+    {
+      "seed": 271,
+      "control_digest": "586cc148f8e97efb6cb8765bd4c5f8f0c6ecd980dceb4d112421e244132337f8",
+      "mae_bps": [
+        796,
+        736,
+        672
+      ],
+      "misses": [
+        25,
+        21,
+        18
+      ]
+    }
+  ]
+}

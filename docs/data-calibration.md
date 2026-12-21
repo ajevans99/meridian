@@ -105,3 +105,15 @@ Two additional seeds reran both models with the same initial population within e
 | 271 | 796 | 672 | 25 | 18 |
 
 Fresh seeds test population sensitivity only. These runs share the synthetic reference data and we saw the 2024 errors before developing V2. New observations are needed for a blind evaluation. The [refit evidence](evidence/refit.json) retains the fit, all original-seed cells, replication summaries, event digests and config from the generated evidence file.
+
+### Separate peak demand from destination choice
+
+Run `python3 scripts/peak_control.py` after building the release CLI. This keeps V2's peak ceiling and restores equal destination weights for the same three annual runs. The [paired results](evidence/peak-control.json) show mean absolute error in basis points.
+
+| Seed | V1 | Ceiling only | Ceiling and fitted weights |
+|---|---:|---:|---:|
+| 42 | 726 | 605 | 582 |
+| 143 | 755 | 696 | 688 |
+| 271 | 796 | 736 | 672 |
+
+For seed 42, lowering the holiday ceiling alone accounts for 121 of the 144 basis points of improvement. Destination weighting adds 23 basis points of improvement with that ceiling in place. The split changes materially with seed. In particular, the ceiling alone still trails the reference for seed 271. The largest apparent gain in the original population therefore depends on an unmeasured holiday assumption. Prioritize independent peak-period observations before adopting a default. These runs do not isolate interactions with the original, higher ceiling.

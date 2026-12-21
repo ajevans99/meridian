@@ -1,6 +1,6 @@
 # P5 follow-up · Fit destination choice on training markets
 
-Keep the original model as the default. An optional V2 profile changes two assumptions together. A trip away from home considers the other three airports with unequal destination weights. During holiday peaks, the intensity ceiling is the existing summer value of 135. There are no training observations for the holidays. The ceiling is a sensitivity assumption prompted by earlier errors. Its effect cannot be separated from the market adjustment in this comparison.
+Keep the original model as the default. An optional V2 profile changes two assumptions together. A trip away from home considers the other three airports with unequal destination weights. During holiday peaks, the intensity ceiling is the existing summer value of 135. There are no training observations for the holidays. The ceiling is a sensitivity assumption prompted by earlier errors. The paired ceiling-only control in the report measures the additional effect of weighting under this ceiling.
 
 Use the original fitted opportunity rate and direct fare. Fit only one additional parameter, a shared exponent on two market residuals. Pool both directions because a purchase from home can lead to a later return. A household away from home still returns home. Neither DTW nor the unseen spoke gets a fitted weight. Their relative share can still move when other weights change.
 
