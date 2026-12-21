@@ -1,0 +1,844 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Meridian connected checkout",
+    "version": "2.0.0",
+    "description": "Synthetic loopback host. Authority times use Unix milliseconds. Persist id before sending. Optional Idempotency-Key must equal id. Replay by caller and canonical typed body for 24h. Immutable intent and decision retained for journal lifetime. Reconcile current booking separately. Only CONFIRMED is final purchase success. Reauthenticate each subscription. Resume using epoch and after, replace on snapshot."
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Command": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "version": {
+                "const": 2
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "kind": {
+                "const": "reserve"
+              },
+              "key": {
+                "enum": [
+                  "DTW-SEA",
+                  "DTW-MSP"
+                ]
+              },
+              "seat": {
+                "type": "string",
+                "pattern": "^[0-9]{2}[A-Z]$"
+              },
+              "price_version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              }
+            },
+            "required": [
+              "version",
+              "id",
+              "kind",
+              "key",
+              "seat",
+              "price_version",
+              "cents"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "version": {
+                "const": 2
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "kind": {
+                "const": "checkout"
+              },
+              "booking": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              }
+            },
+            "required": [
+              "version",
+              "id",
+              "kind",
+              "booking"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "version": {
+                "const": 2
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "kind": {
+                "const": "release"
+              },
+              "booking": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              }
+            },
+            "required": [
+              "version",
+              "id",
+              "kind",
+              "booking"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "examples": [
+          {
+            "version": 2,
+            "id": "hold-1",
+            "kind": "reserve",
+            "key": "DTW-SEA",
+            "seat": "12A",
+            "price_version": 1,
+            "cents": 18000
+          },
+          {
+            "version": 2,
+            "id": "buy-1",
+            "kind": "checkout",
+            "booking": 1
+          },
+          {
+            "version": 2,
+            "id": "return-1",
+            "kind": "release",
+            "booking": 1
+          }
+        ]
+      },
+      "Accepted": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": 2
+          },
+          "booking": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "hold": {
+                "enum": [
+                  "HELD",
+                  "EXPIRED",
+                  "RELEASED",
+                  "CONSUMED",
+                  "AUTHORIZING",
+                  null
+                ]
+              },
+              "order": {
+                "enum": [
+                  "PENDING_AUTH",
+                  "PENDING_CAPTURE",
+                  "PAYMENT_REVIEW",
+                  "CANCELLED",
+                  "CONFIRMED",
+                  null
+                ]
+              },
+              "pending": {
+                "enum": [
+                  "Authorize",
+                  "Capture",
+                  "Void",
+                  null
+                ]
+              }
+            },
+            "required": [
+              "hold",
+              "order",
+              "pending"
+            ],
+            "additionalProperties": false
+          },
+          "until": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "outcome": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "version",
+          "booking",
+          "at",
+          "revision",
+          "status",
+          "until",
+          "id",
+          "outcome"
+        ],
+        "additionalProperties": false
+      },
+      "Rejected": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": 2
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "outcome": {
+            "const": "rejected"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "outcome",
+          "reason",
+          "at",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": 2
+          },
+          "booking": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "hold": {
+                "enum": [
+                  "HELD",
+                  "EXPIRED",
+                  "RELEASED",
+                  "CONSUMED",
+                  "AUTHORIZING",
+                  null
+                ]
+              },
+              "order": {
+                "enum": [
+                  "PENDING_AUTH",
+                  "PENDING_CAPTURE",
+                  "PAYMENT_REVIEW",
+                  "CANCELLED",
+                  "CONFIRMED",
+                  null
+                ]
+              },
+              "pending": {
+                "enum": [
+                  "Authorize",
+                  "Capture",
+                  "Void",
+                  null
+                ]
+              }
+            },
+            "required": [
+              "hold",
+              "order",
+              "pending"
+            ],
+            "additionalProperties": false
+          },
+          "until": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          }
+        },
+        "required": [
+          "version",
+          "booking",
+          "at",
+          "revision",
+          "status",
+          "until"
+        ],
+        "additionalProperties": false
+      },
+      "Feed": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "key": {
+                "enum": [
+                  "DTW-SEA",
+                  "DTW-MSP"
+                ]
+              },
+              "epoch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "price_version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "unit_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "manifest": {
+                "type": "object",
+                "properties": {
+                  "schema": {
+                    "const": 1
+                  },
+                  "watermark": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "floor": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "seat_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  }
+                },
+                "required": [
+                  "schema",
+                  "watermark",
+                  "floor",
+                  "seat_count"
+                ],
+                "additionalProperties": false
+              },
+              "kind": {
+                "const": "snapshot"
+              },
+              "reason": {
+                "enum": [
+                  "initial",
+                  "epoch",
+                  "ahead",
+                  "gap"
+                ]
+              },
+              "available": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "key",
+              "epoch",
+              "revision",
+              "price_version",
+              "unit_cents",
+              "manifest",
+              "kind",
+              "reason",
+              "available"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "key": {
+                "enum": [
+                  "DTW-SEA",
+                  "DTW-MSP"
+                ]
+              },
+              "epoch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "price_version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "unit_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "manifest": {
+                "type": "object",
+                "properties": {
+                  "schema": {
+                    "const": 1
+                  },
+                  "watermark": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "floor": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "seat_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  }
+                },
+                "required": [
+                  "schema",
+                  "watermark",
+                  "floor",
+                  "seat_count"
+                ],
+                "additionalProperties": false
+              },
+              "kind": {
+                "const": "delta"
+              },
+              "reason": {
+                "enum": [
+                  "resume",
+                  "current"
+                ]
+              },
+              "changes": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "base": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "available": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "base",
+                    "revision",
+                    "available"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "epoch",
+              "revision",
+              "price_version",
+              "unit_cents",
+              "manifest",
+              "kind",
+              "reason",
+              "changes"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/v2/commands": {
+      "post": {
+        "operationId": "submit",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "submit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input, version or header mismatch"
+          },
+          "401": {
+            "description": "Missing or invalid bearer"
+          },
+          "403": {
+            "description": "Forbidden scope"
+          },
+          "404": {
+            "description": "Unknown to caller. Reconcile with original ID only"
+          },
+          "409": {
+            "description": "Terminal ID conflict"
+          },
+          "422": {
+            "description": "Durable business rejection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rejected"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Overloaded or unresolved. Look up intent before retrying"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/commands/{id}": {
+      "get": {
+        "operationId": "lookup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "lookup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input, version or header mismatch"
+          },
+          "401": {
+            "description": "Missing or invalid bearer"
+          },
+          "403": {
+            "description": "Forbidden scope"
+          },
+          "404": {
+            "description": "Unknown to caller. Reconcile with original ID only"
+          },
+          "422": {
+            "description": "Durable business rejection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rejected"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Overloaded or unresolved. Look up intent before retrying"
+          }
+        }
+      }
+    },
+    "/v2/bookings/{booking}": {
+      "get": {
+        "operationId": "readBooking",
+        "parameters": [
+          {
+            "name": "booking",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readBooking",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input, version or header mismatch"
+          },
+          "401": {
+            "description": "Missing or invalid bearer"
+          },
+          "403": {
+            "description": "Forbidden scope"
+          },
+          "404": {
+            "description": "Unknown to caller. Reconcile with original ID only"
+          },
+          "503": {
+            "description": "Overloaded or unresolved. Look up intent before retrying"
+          }
+        }
+      }
+    },
+    "/v2/feed/{key}": {
+      "get": {
+        "operationId": "snapshotOrDelta",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "DTW-SEA",
+                "DTW-MSP"
+              ]
+            }
+          },
+          {
+            "name": "epoch",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "snapshotOrDelta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input, version or header mismatch"
+          },
+          "401": {
+            "description": "Missing or invalid bearer"
+          },
+          "403": {
+            "description": "Forbidden scope"
+          },
+          "404": {
+            "description": "Unknown to caller. Reconcile with original ID only"
+          },
+          "503": {
+            "description": "Overloaded or unresolved. Look up intent before retrying"
+          }
+        }
+      }
+    },
+    "/v2/stream/{key}": {
+      "get": {
+        "operationId": "subscribe",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "DTW-SEA",
+                "DTW-MSP"
+              ]
+            }
+          },
+          {
+            "name": "epoch",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "subscribe"
+          },
+          "400": {
+            "description": "Malformed input, version or header mismatch"
+          },
+          "401": {
+            "description": "Missing or invalid bearer"
+          },
+          "403": {
+            "description": "Forbidden scope"
+          },
+          "404": {
+            "description": "Unknown to caller. Reconcile with original ID only"
+          },
+          "503": {
+            "description": "Overloaded or unresolved. Look up intent before retrying"
+          }
+        }
+      }
+    }
+  }
+}

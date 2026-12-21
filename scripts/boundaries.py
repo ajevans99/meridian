@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 
 allowed = {
+    "runtime": {"meridian-airline", "meridian-domain", "sha2", "serde_json", "anyhow", "clap", "tokio", "axum", "prost"},
     "domain": set(),
     "core": {"meridian-domain", "serde_json"},
     "client": {"meridian-core", "serde_json", "wasm-bindgen", "uniffi"},
@@ -29,7 +30,7 @@ for package in meta["packages"]:
     ])
     if bad:
         raise SystemExit(f"{name}: forbidden dependencies {bad}")
-    if name != "cli":
+    if name not in {"cli", "runtime"}:
         for path in (Path(package["manifest_path"]).parent / "src").rglob("*.rs"):
             for symbol in ("SystemTime", "Instant::now", "std::fs", "std::net", "thread_rng"):
                 if symbol in path.read_text():

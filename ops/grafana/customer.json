@@ -1,0 +1,147 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Meridian Prometheus",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "title": "Meridian • Customer experience",
+  "uid": "meridian-customer",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": [
+    "meridian",
+    "synthetic"
+  ],
+  "timezone": "utc",
+  "refresh": "15s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Requests and client interactions",
+      "description": "Server-observed interactions. A client marker is not a measure of UI latency.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_stage_total{stage=~\"client|transport\"}[5m])",
+          "legendFormat": "{{stage}} · {{instance}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Mean transport duration",
+      "description": "Five-minute mean per instrumented transport span. Idle intervals have no value.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_stage_seconds_total{stage=~\"transport\"}[5m]) / (rate(meridian_stage_total{stage=~\"transport\"}[5m]) > 0)",
+          "legendFormat": "Transport · {{instance}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Rejections and unknown outcomes",
+      "description": "An unresolved outcome needs a command lookup before any retry.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_stage_total{stage=~\"rejection|unknown\"}[5m])",
+          "legendFormat": "{{stage}} · {{instance}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Recovery traffic",
+      "description": "Compare lookup and replay activity with unresolved outcomes.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_stage_total{stage=~\"lookup|replay\"}[5m])",
+          "legendFormat": "{{stage}} · {{instance}}",
+          "range": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+groups:
+  - name: meridian-local
+    rules:
+      - alert: CheckoutUnresolved
+        expr: increase(meridian_stage_total{stage="unknown"}[5m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: An uncertain checkout needs a status lookup
+          runbook_url: https://github.com/ajevans99/meridian/blob/main/docs/atlas.md#checkoutunresolved
+      - alert: WriterOverload
+        expr: increase(meridian_stage_total{stage="overload"}[2m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: Writer admission is rejecting work
+          runbook_url: https://github.com/ajevans99/meridian/blob/main/docs/atlas.md#writeroverload
+      - alert: PendingEffects
+        expr: meridian_pending_effects > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Pending work persisted for two minutes
+          runbook_url: https://github.com/ajevans99/meridian/blob/main/docs/atlas.md#pendingeffects
+      - alert: TraceLoss
+        expr: increase(meridian_trace_dropped_total[2m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: The trace exporter lost diagnostics
+          runbook_url: https://github.com/ajevans99/meridian/blob/main/docs/atlas.md#traceloss
+      - alert: WorldMemoryBudget
+        expr: meridian_world_peak_rss_bytes > 512 * 1024 * 1024
+        labels: {severity: warning}
+        annotations:
+          summary: The supplied annual evidence exceeds the example memory ceiling
+          runbook_url: https://github.com/ajevans99/meridian/blob/main/docs/atlas.md#worldmemorybudget

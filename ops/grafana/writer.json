@@ -1,0 +1,153 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Meridian Prometheus",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "title": "Meridian • Writer health",
+  "uid": "meridian-writer",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": [
+    "meridian",
+    "synthetic"
+  ],
+  "timezone": "utc",
+  "refresh": "15s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Admitted and overloaded",
+      "description": "Watch overload independently from business rejections.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_stage_total{stage=~\"admission|overload\"}[5m])",
+          "legendFormat": "{{stage}} · {{instance}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Writer queue depth",
+      "description": "Last observed pending work. Short bursts may finish between scrapes.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "meridian_queue_depth",
+          "legendFormat": "Queued · {{instance}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Mean time per stage",
+      "description": "Five-minute average. Look for a growing queue alongside slow durable writes.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_stage_seconds_total{stage=~\"queue|commit|apply\"}[5m]) / (rate(meridian_stage_total{stage=~\"queue|commit|apply\"}[5m]) > 0)",
+          "legendFormat": "{{stage}} · {{instance}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Trace sink throughput",
+      "description": "When diagnostics fail, committed receipts remain available.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(meridian_trace_exported_total[5m])",
+          "legendFormat": "exported · {{instance}}",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "rate(meridian_trace_dropped_total[5m])",
+          "legendFormat": "dropped · {{instance}}",
+          "range": true
+        }
+      ]
+    }
+  ]
+}
