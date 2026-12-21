@@ -1,0 +1,30 @@
+name: Apple booking lab
+on:
+  pull_request:
+    paths:
+      - "clients/apple/**"
+      - "crates/**"
+      - "Cargo.*"
+      - ".github/workflows/apple.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: brew install xcodegen
+      - run: clients/apple/simulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: booking-lab-ios
+          path: |
+            target/apple/recovery.mp4
+            target/apple/native.json
+            target/apple/swift.json
+            target/apple/mutation.log

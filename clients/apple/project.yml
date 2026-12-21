@@ -1,0 +1,37 @@
+name: MeridianBooking
+packages:
+  Bindings:
+    path: Bindings
+  ComposableArchitecture:
+    url: https://github.com/pointfreeco/swift-composable-architecture.git
+    exactVersion: 1.22.3
+targets:
+  MeridianBooking:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - App
+      - Host
+      - Contract.swift
+    dependencies:
+      - package: Bindings
+        product: MeridianClient
+      - package: Bindings
+        product: MeridianLab
+      - package: ComposableArchitecture
+        product: ComposableArchitecture
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.meridianair.BookingLab
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  MeridianBooking:
+    build:
+      targets:
+        MeridianBooking: all

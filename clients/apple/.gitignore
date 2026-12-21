@@ -1,0 +1,4 @@
+Bindings/*.xcframework/
+Bindings/Sources/
+Bindings/.build/
+*.xcodeproj/
