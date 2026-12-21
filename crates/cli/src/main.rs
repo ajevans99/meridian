@@ -1,6 +1,9 @@
 //! Immutable local run directories and replay verification.
 mod host;
 mod week_host;
+
+mod experiment_host;
+
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};
 use meridian_world::*;
@@ -20,6 +23,8 @@ enum Op {
     /// Run, resume or inspect a synthetic week.
     #[command(subcommand)]
     Week(week_host::Command),
+    /// Compare synthetic policies over paired world seeds.
+    Experiment(experiment_host::Command),
     Recovery {
         #[arg(long)]
         dir: PathBuf,
@@ -177,6 +182,7 @@ impl Run {
 fn main() -> Result<()> {
     match Args::parse().op {
         Op::Week(cmd) => cmd.run()?,
+        Op::Experiment(cmd) => cmd.run()?,
         Op::Recovery { dir } => host::demo(&dir)?,
         Op::Contention => println!("{}", serde_json::to_string(&connecting::contenders())?),
         Op::Run {
