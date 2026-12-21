@@ -1,0 +1,17 @@
+[package]
+name = "meridian-world"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+meridian-domain.workspace = true
+meridian-core.workspace = true
+meridian-airline.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+sha2.workspace = true

@@ -1,22 +1,28 @@
 # Meridian Air
 
-**A simulation-first architecture and an implementation queue for Codex.** This is a planning handoff for a fictional airline. It contains no implementation of the Rust platform. The existing [private Booking Lab](https://meridian-booking-lab-405.ajevans.chatgpt.site) illustrates the first scenario. Running the tests in this handoff does not require access to the site.
+A fictional airline built in Rust. Meridian World runs a shared booking reducer and a single seat authority under virtual time. Reproduce a sale, restore an interrupted checkout, or branch the hold policy and see who gets seat 12A.
 
-## Start here
+## Run locally
 
-1. Unpack this folder as the root of a new checkout. If an existing project already has agent instructions or documentation, preserve them and merge the relevant guidance deliberately.
-2. Read [the architecture](ARCHITECTURE.md) for ownership, state transitions, data, experiments and performance budgets. Use [the plan](IMPLEMENTATION_PLAN.md) for dependencies, acceptance examples and exit gates.
-3. Run `python3 fixtures/seat-12a/check.py`. This standard-library check validates frozen expectations. Use the included verify_run.py later to compare actual CLI output against the fixture.
-4. Give Codex the [first assignment](prompts/01-first-run.md). It covers P0 and P1. A short version follows.
+Install rustup and Python 3. The workspace pins Rust 1.90.0. Run from the repository root with fresh output paths.
 
-> Read AGENTS.md, ARCHITECTURE.md, IMPLEMENTATION_PLAN.md and prompts/01-first-run.md. Implement P0 and P1 end to end in this checkout. Use the frozen Seat 12A expectations only in tests. Run all checks and the demo, record what passed, then summarize the evidence and remaining gaps.
+```sh
+sh scripts/check.sh
+M=./target/debug/meridian
+"$M" run --scenario fixtures/seat-12a/scenario.json --case h300-r330 --out runs/base
+"$M" explain --run runs/base
+"$M" replay --run runs/base --verify
+"$M" resume --run runs/base --after-frame 2 --out runs/resumed
+"$M" fork --run runs/base --before-frame 1 --hold-s 420 --out runs/long
+"$M" compare runs/base runs/long
+```
 
-## What to expect
+The five-minute policy gives Leo the seat. A seven-minute hold lets Maya complete payment. All payments are simulated.
 
-Maya holds the last seat. Leo tries ten seconds after her five-minute deadline. Her bank replies another twenty seconds later. The first run should show Leo winning and Maya’s late authorization being voided. A seven-minute hold changes the winner. An exact-deadline case tests whether the engine resumes correctly between simultaneous inputs.
+## Documentation
 
-Use [the fixture contract](fixtures/seat-12a/README.md) for timestamps and observations. The [original draft API](references/meridian-api.v0.1.yaml) is a frozen input for P7. It still uses database time and lacks command-outcome lookup. Architecture §§04, 06 and 14 govern the revised runtime. Preserve the archived example as a compatibility fixture. Its 2027 two-passenger itinerary is independent of the 2024 Seat 12A scenario.
+[Architecture](ARCHITECTURE.md) · [Implementation plan](IMPLEMENTATION_PLAN.md) · [Progress and limits](docs/progress.md) · [Blueprint PDF](docs/Meridian-Blueprint.pdf)
 
-## Decision priority
+[First assignment](prompts/01-first-run.md) · [Test oracle](fixtures/seat-12a/README.md) · [Workspace decision](docs/decisions/0001-world-and-core.md) · [API draft](references/meridian-api.v0.1.yaml)
 
-The latest explicit project decisions take priority over old examples. This design replaces the prior Java and Spanner-centric reservation proposal. Rust owns all business logic and backend execution. Swift and TypeScript handle presentation and platform integration. World drives real commands with synthetic agents and providers. The initial build requires neither a real airline account nor an infrastructure deployment.
+The [initial proposal](docs/archive/meridian-architecture.pdf) is historical. The Rust architecture supersedes its Java stack.

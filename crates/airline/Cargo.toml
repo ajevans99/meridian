@@ -1,0 +1,12 @@
+[package]
+name = "meridian-airline"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+meridian-domain.workspace = true
+serde.workspace = true
