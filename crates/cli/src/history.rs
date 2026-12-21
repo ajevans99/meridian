@@ -26,6 +26,11 @@ const START: i32 = -365;
 const END: i32 = 366;
 const RECOVERY_RESERVE: u64 = 16 * 1024;
 
+fn profile_v2(s: &str) -> Result<[u16; 2]> {
+    let (sea, msp) = s.split_once(',').context("expected SEA,MSP weights")?;
+    Ok([sea.parse()?, msp.parse()?])
+}
+
 #[derive(Subcommand)]
 pub enum Command {
     /// Warm from 2023-01-01, or use an explicit cold start for scale trials.
@@ -39,6 +44,9 @@ pub enum Command {
         /// Opportunity rate multiplier, in basis points.
         #[arg(long, default_value_t = 10000)]
         demand_bps: u32,
+        /// Bound peaks at summer intensity and set SEA,MSP destination weights in basis points.
+        #[arg(long, value_parser = profile_v2)]
+        profile_v2: Option<[u16; 2]>,
         #[arg(long, default_value_t = 42)]
         seed: u64,
         #[arg(long)]
@@ -160,6 +168,7 @@ impl Command {
                 seed,
                 no_storm,
                 demand_bps,
+                profile_v2,
                 ..
             } => {
                 let first = day_for(start)?;
@@ -169,6 +178,7 @@ impl Command {
                     storm: !*no_storm,
                     fare_cents: refs.fare_cents,
                     demand_bps: *demand_bps,
+                    profile_v2: *profile_v2,
                 };
                 let h = History::cold(config, first)?;
                 (h, first, None)

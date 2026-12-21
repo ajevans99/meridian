@@ -65,3 +65,55 @@ Filter the [Parquet facts](history-data.md) by opportunity and order by sequence
 
 * On January 1 traveler 2324 resumed opportunity 365002324 from the prior year and paid $261 for SEA–JFK. On January 6 they boarded 37106 into Detroit and 37111 onward, earning 200 points. Count one sale and two boardings.
 * On January 7 traveler 275 bought MSP–DTW for $180 under opportunity 372000275. The January 14 disruption on 37908 generated a $180 refund. The sale contributed zero net revenue.
+
+## Market refit
+
+The V2 profile is an opt-in experiment on the existing four-airport network. The original CLI behavior and [P5 measurements](evidence/history.json) remain available. To reproduce the complete comparison, use the release build and Python environment above.
+
+```sh
+python3 scripts/history.py --out runs/refit --refit --annual --replicate
+```
+
+Omit `--replicate` to skip four extra annual runs. Omit both `--annual` and `--replicate` for the staged trials alone. To replay the selected parameters directly, add `--profile-v2 12464,8578` alongside `--demand-bps 6250` in the [annual command](history-data.md#rebuild-a-month-from-a-cold-copy). Resume uses the checkpoint's configuration.
+
+### Training procedure
+
+Keep the first-stage demand multiplier at the optimum from the original grid. For the second stage simulate June and July 2023 using seeds 11, 23 and 37. For each of SEA and MSP, divide the mean July target occupancy by the mean simulated occupancy over those seeds and both directions. Exclude JFK and every 2024 observation. For each common exponent from zero through four, raise both ratios to that power, multiply by 10,000, truncate and bound to [1, 20,000]. Choose the smallest summed absolute error across all twelve seed and route pairs, breaking ties toward lower exponents. DTW and JFK stay at 10,000. The [design decision](decisions/0005b-market-fit.md) explains the separate holiday assumption.
+
+### Evaluation
+
+Seed 42 remains the original reporting population. The table groups its 72 directed route-months by spoke. Absolute errors are truncated to whole basis points after averaging. A miss exceeds 1,000 basis points.
+
+| Spoke | V1 MAE | V2 MAE | V1 misses | V2 misses |
+|---|---:|---:|---:|---:|
+| SEA | 515 | 492 | 3 | 5 |
+| MSP | 902 | 401 | 12 | 0 |
+| JFK | 761 | 852 | 6 | 9 |
+| All | 726 | 582 | 21 | 14 |
+
+V2 improves aggregate error beyond the 700 basis point reference. All of the reduction in critical misses comes from MSP. The number of misses increased at SEA and JFK. JFK is the only spoke absent from fitting. This regression is one reason to retain the default profile and keep both datasets exploratory.
+
+### Replication
+
+The selected exponent was two. On the twelve training comparisons, summed absolute error fell from 8,203 to 3,008 basis points. The warmed V2 reporting year contained 247,716 events with 54,848 boardings and 10,041 connections. The cold February rebuild reproduced all 29 days and the closing checkpoint. Running the default V1 configuration in the new engine also reproduced the original annual canonical digest, monthly summaries and quality scores.
+
+Two additional seeds reran both models with the same initial population within each pair. No settings were changed between seeds.
+
+| Seed | V1 MAE | V2 MAE | V1 misses | V2 misses |
+|---|---:|---:|---:|---:|
+| 143 | 755 | 688 | 22 | 18 |
+| 271 | 796 | 672 | 25 | 18 |
+
+Fresh seeds test population sensitivity only. These runs share the synthetic reference data and we saw the 2024 errors before developing V2. New observations are needed for a blind evaluation. The [refit evidence](evidence/refit.json) retains the fit, all original-seed cells, replication summaries, event digests and config from the generated evidence file.
+
+### Separate peak demand from destination choice
+
+Run `python3 scripts/peak_control.py` after building the release CLI. This keeps V2's peak ceiling and restores equal destination weights for the same three annual runs. The [paired results](evidence/peak-control.json) show mean absolute error in basis points.
+
+| Seed | V1 | Ceiling only | Ceiling and fitted weights |
+|---|---:|---:|---:|
+| 42 | 726 | 605 | 582 |
+| 143 | 755 | 696 | 688 |
+| 271 | 796 | 736 | 672 |
+
+For seed 42, lowering the holiday ceiling alone accounts for 121 of the 144 basis points of improvement. Destination weighting adds 23 basis points of improvement with that ceiling in place. The split changes materially with seed. In particular, the ceiling alone still trails the reference for seed 271. The largest apparent gain in the original population therefore depends on an unmeasured holiday assumption. Prioritize independent peak-period observations before adopting a default. These runs do not isolate interactions with the original, higher ceiling.

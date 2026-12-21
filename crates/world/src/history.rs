@@ -28,6 +28,19 @@ pub struct Config {
     pub storm: bool,
     pub fare_cents: u32,
     pub demand_bps: u32,
+    /// V2 bounds holiday intensity at the summer level and weights SEA and
+    /// MSP as destinations. DTW and the held-out spoke retain weight 10,000.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub profile_v2: Option<[u16; 2]>,
+}
+
+impl Config {
+    fn valid_demand(self) -> bool {
+        (1..=20000).contains(&self.demand_bps)
+            && self
+                .profile_v2
+                .is_none_or(|weights| weights.iter().all(|w| (1..=20000).contains(w)))
+    }
 }
 
 impl Default for Config {
@@ -38,6 +51,7 @@ impl Default for Config {
             storm: true,
             fare_cents: 18000,
             demand_bps: 10000,
+            profile_v2: None,
         }
     }
 }
@@ -142,10 +156,7 @@ impl History {
             (1..=1_000_000).contains(&config.fare_cents),
             "fare outside fixture range"
         );
-        ensure!(
-            (1..=20000).contains(&config.demand_bps),
-            "demand multiplier out of range"
-        );
+        ensure!(config.valid_demand(), "demand multiplier out of range");
         ensure!((START..END).contains(&day), "invalid starting day");
         let mut lead = 1;
         let mut residents = vec![];
@@ -214,7 +225,7 @@ impl History {
         );
         ensure!(
             (1..=250_000).contains(&self.config.agents)
-                && (1..=20000).contains(&self.config.demand_bps)
+                && self.config.valid_demand()
                 && (1..=1_000_000).contains(&self.config.fare_cents),
             "invalid configuration"
         );
@@ -289,6 +300,7 @@ impl History {
             "outside simulated years"
         );
         ensure!((1..=64).contains(&workers), "expected 1..=64 workers");
+        ensure!(self.config.valid_demand(), "invalid demand profile");
         let mut journal = Journal {
             day: self.day,
             seq: self.next_seq,

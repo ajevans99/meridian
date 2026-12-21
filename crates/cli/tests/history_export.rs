@@ -172,3 +172,38 @@ fn budgets_leave_safe_restart_points() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn market_profile_is_validated_pinned_and_restored() -> Result<()> {
+    let lab = Lab::new("profile")?;
+    let original = lab.call("original", &TINY, GENEROUS, true)?;
+    let mut command = TINY.to_vec();
+    command.extend(["--profile-v2", "12000,8500"]);
+    let fitted = lab.call("fit", &command, GENEROUS, true)?;
+    assert_ne!(original["baseline_id"], fitted["baseline_id"]);
+    assert!(original["config"].get("profile_v2").is_none());
+    assert_eq!(
+        fitted["config"]["profile_v2"],
+        serde_json::json!([12000, 8500])
+    );
+    let resumed = lab.call(
+        "resumed",
+        &[
+            "resume",
+            "--checkpoint",
+            "fit/checkpoints/2024-03-01.json",
+            "--end",
+            "2024-03-02",
+        ],
+        GENEROUS,
+        true,
+    )?;
+    assert_eq!(resumed["config"], fitted["config"]);
+    assert_eq!(resumed["days"][0], fitted["days"][2]);
+    for invalid in ["0,9000", "10000,20001", "10000", "1,2,3"] {
+        *command.last_mut().unwrap() = invalid;
+        lab.call("bad", &command, GENEROUS, false)?;
+        assert!(!lab.0.join("bad").exists());
+    }
+    Ok(())
+}

@@ -1,0 +1,1265 @@
+{
+  "profile": "dtw-v2",
+  "markets": {
+    "candidates": [
+      {
+        "power": 0,
+        "weights": [
+          10000,
+          10000
+        ],
+        "samples": {
+          "11": {
+            "2023-07/DTW-SEA": 7025,
+            "2023-07/SEA-DTW": 7069,
+            "2023-07/DTW-MSP": 7632,
+            "2023-07/MSP-DTW": 7030
+          },
+          "23": {
+            "2023-07/DTW-SEA": 6693,
+            "2023-07/SEA-DTW": 6998,
+            "2023-07/DTW-MSP": 8114,
+            "2023-07/MSP-DTW": 7340
+          },
+          "37": {
+            "2023-07/DTW-SEA": 6684,
+            "2023-07/SEA-DTW": 6630,
+            "2023-07/DTW-MSP": 8351,
+            "2023-07/MSP-DTW": 7823
+          }
+        },
+        "total_absolute_error_bps": 8203
+      },
+      {
+        "power": 1,
+        "weights": [
+          11164,
+          9261
+        ],
+        "samples": {
+          "11": {
+            "2023-07/DTW-SEA": 7383,
+            "2023-07/SEA-DTW": 7383,
+            "2023-07/DTW-MSP": 7377,
+            "2023-07/MSP-DTW": 6848
+          },
+          "23": {
+            "2023-07/DTW-SEA": 7222,
+            "2023-07/SEA-DTW": 7428,
+            "2023-07/DTW-MSP": 7659,
+            "2023-07/MSP-DTW": 6958
+          },
+          "37": {
+            "2023-07/DTW-SEA": 7204,
+            "2023-07/SEA-DTW": 7025,
+            "2023-07/DTW-MSP": 7714,
+            "2023-07/MSP-DTW": 7285
+          }
+        },
+        "total_absolute_error_bps": 3588
+      },
+      {
+        "power": 2,
+        "weights": [
+          12464,
+          8578
+        ],
+        "samples": {
+          "11": {
+            "2023-07/DTW-SEA": 7930,
+            "2023-07/SEA-DTW": 7876,
+            "2023-07/DTW-MSP": 6766,
+            "2023-07/MSP-DTW": 6438
+          },
+          "23": {
+            "2023-07/DTW-SEA": 7625,
+            "2023-07/SEA-DTW": 7777,
+            "2023-07/DTW-MSP": 7459,
+            "2023-07/MSP-DTW": 6593
+          },
+          "37": {
+            "2023-07/DTW-SEA": 7652,
+            "2023-07/SEA-DTW": 7320,
+            "2023-07/DTW-MSP": 7349,
+            "2023-07/MSP-DTW": 6985
+          }
+        },
+        "total_absolute_error_bps": 3008
+      },
+      {
+        "power": 3,
+        "weights": [
+          13916,
+          7944
+        ],
+        "samples": {
+          "11": {
+            "2023-07/DTW-SEA": 8306,
+            "2023-07/SEA-DTW": 7992,
+            "2023-07/DTW-MSP": 6193,
+            "2023-07/MSP-DTW": 6092
+          },
+          "23": {
+            "2023-07/DTW-SEA": 8073,
+            "2023-07/SEA-DTW": 7965,
+            "2023-07/DTW-MSP": 6785,
+            "2023-07/MSP-DTW": 6247
+          },
+          "37": {
+            "2023-07/DTW-SEA": 7992,
+            "2023-07/SEA-DTW": 7697,
+            "2023-07/DTW-MSP": 7149,
+            "2023-07/MSP-DTW": 6839
+          }
+        },
+        "total_absolute_error_bps": 5708
+      },
+      {
+        "power": 4,
+        "weights": [
+          15536,
+          7358
+        ],
+        "samples": {
+          "11": {
+            "2023-07/DTW-SEA": 8512,
+            "2023-07/SEA-DTW": 8189,
+            "2023-07/DTW-MSP": 5983,
+            "2023-07/MSP-DTW": 5792
+          },
+          "23": {
+            "2023-07/DTW-SEA": 8225,
+            "2023-07/SEA-DTW": 8019,
+            "2023-07/DTW-MSP": 6539,
+            "2023-07/MSP-DTW": 6065
+          },
+          "37": {
+            "2023-07/DTW-SEA": 8575,
+            "2023-07/SEA-DTW": 8163,
+            "2023-07/DTW-MSP": 6502,
+            "2023-07/MSP-DTW": 6384
+          }
+        },
+        "total_absolute_error_bps": 9406
+      }
+    ],
+    "selected_power": 2,
+    "spoke_order": [
+      "SEA",
+      "MSP"
+    ],
+    "weights": [
+      12464,
+      8578
+    ]
+  },
+  "fit": {
+    "mae_bps_by_multiplier": {
+      "2500": 4628.0,
+      "3750": 2957.5,
+      "5000": 1278.5,
+      "6250": 561.75,
+      "7500": 1132.75,
+      "8750": 1776.5,
+      "10000": 2184.75,
+      "11250": 2382.75,
+      "12500": 2461.5
+    },
+    "selected_bps": 6250,
+    "target_bps": {
+      "2023-07/DTW-SEA": 7795,
+      "2023-07/SEA-DTW": 7500,
+      "2023-07/DTW-MSP": 7293,
+      "2023-07/MSP-DTW": 6998
+    },
+    "training_month": "2023-07"
+  },
+  "annual_audit": {
+    "fares": 865080900,
+    "refunds": 2293200,
+    "points": 5484800,
+    "boardings": 54848,
+    "seats": 78912,
+    "connections": 10041
+  },
+  "replications": [
+    {
+      "seed": 143,
+      "profile_v2": null,
+      "digest": "7c6805c666937f4d2c7aae06b1cdd4be63392cabe672e86193c16a063bff1c4c",
+      "quality": {
+        "beats_or_ties_reference": false,
+        "coverage": {
+          "cancellations": 1,
+          "diversions": 1,
+          "missing_wind": 1,
+          "population": {
+            "DTW": 1500000,
+            "JFK": 2200000,
+            "MSP": 1000000,
+            "SEA": 2100000
+          },
+          "quarantine": {
+            "noaa.jsonl": [
+              "4 stale station"
+            ],
+            "performance.jsonl": [
+              "6 invalid local time",
+              "7 duplicate"
+            ]
+          },
+          "stations": [
+            "KDTW",
+            "KSEA"
+          ],
+          "training_direct_weight": 30,
+          "weighted_coupons": 70,
+          "weighted_journeys": 60
+        },
+        "critical_misses": 22,
+        "exploratory": true,
+        "fare_cents": 18000,
+        "minimum_seats": 100,
+        "missing_or_thin": 0,
+        "protocol": 1,
+        "reference_bps": 6796,
+        "reference_mae_bps": 700,
+        "simulated_mae_bps": 755,
+        "tolerance_bps": 1000,
+        "unsupported": [
+          "international demand",
+          "real airline calibration",
+          "rejected offers and willingness to pay",
+          "weather and population response"
+        ]
+      }
+    },
+    {
+      "seed": 143,
+      "profile_v2": [
+        12464,
+        8578
+      ],
+      "digest": "cb67d2b83da8999d36cce25a91473be69502e3ff8a9592b05f935e5cb39cac83",
+      "quality": {
+        "beats_or_ties_reference": true,
+        "coverage": {
+          "cancellations": 1,
+          "diversions": 1,
+          "missing_wind": 1,
+          "population": {
+            "DTW": 1500000,
+            "JFK": 2200000,
+            "MSP": 1000000,
+            "SEA": 2100000
+          },
+          "quarantine": {
+            "noaa.jsonl": [
+              "4 stale station"
+            ],
+            "performance.jsonl": [
+              "6 invalid local time",
+              "7 duplicate"
+            ]
+          },
+          "stations": [
+            "KDTW",
+            "KSEA"
+          ],
+          "training_direct_weight": 30,
+          "weighted_coupons": 70,
+          "weighted_journeys": 60
+        },
+        "critical_misses": 18,
+        "exploratory": true,
+        "fare_cents": 18000,
+        "minimum_seats": 100,
+        "missing_or_thin": 0,
+        "protocol": 1,
+        "reference_bps": 6796,
+        "reference_mae_bps": 700,
+        "simulated_mae_bps": 688,
+        "tolerance_bps": 1000,
+        "unsupported": [
+          "international demand",
+          "real airline calibration",
+          "rejected offers and willingness to pay",
+          "weather and population response"
+        ]
+      }
+    },
+    {
+      "seed": 271,
+      "profile_v2": null,
+      "digest": "ea54b3672431bd94d5308f22906585490f11deac11fe5a648f302f2e11cfe054",
+      "quality": {
+        "beats_or_ties_reference": false,
+        "coverage": {
+          "cancellations": 1,
+          "diversions": 1,
+          "missing_wind": 1,
+          "population": {
+            "DTW": 1500000,
+            "JFK": 2200000,
+            "MSP": 1000000,
+            "SEA": 2100000
+          },
+          "quarantine": {
+            "noaa.jsonl": [
+              "4 stale station"
+            ],
+            "performance.jsonl": [
+              "6 invalid local time",
+              "7 duplicate"
+            ]
+          },
+          "stations": [
+            "KDTW",
+            "KSEA"
+          ],
+          "training_direct_weight": 30,
+          "weighted_coupons": 70,
+          "weighted_journeys": 60
+        },
+        "critical_misses": 25,
+        "exploratory": true,
+        "fare_cents": 18000,
+        "minimum_seats": 100,
+        "missing_or_thin": 0,
+        "protocol": 1,
+        "reference_bps": 6796,
+        "reference_mae_bps": 700,
+        "simulated_mae_bps": 796,
+        "tolerance_bps": 1000,
+        "unsupported": [
+          "international demand",
+          "real airline calibration",
+          "rejected offers and willingness to pay",
+          "weather and population response"
+        ]
+      }
+    },
+    {
+      "seed": 271,
+      "profile_v2": [
+        12464,
+        8578
+      ],
+      "digest": "839900b1b3d07994ccb62f6f787f10631bb6d55373716db30b95303d434fb0e9",
+      "quality": {
+        "beats_or_ties_reference": true,
+        "coverage": {
+          "cancellations": 1,
+          "diversions": 1,
+          "missing_wind": 1,
+          "population": {
+            "DTW": 1500000,
+            "JFK": 2200000,
+            "MSP": 1000000,
+            "SEA": 2100000
+          },
+          "quarantine": {
+            "noaa.jsonl": [
+              "4 stale station"
+            ],
+            "performance.jsonl": [
+              "6 invalid local time",
+              "7 duplicate"
+            ]
+          },
+          "stations": [
+            "KDTW",
+            "KSEA"
+          ],
+          "training_direct_weight": 30,
+          "weighted_coupons": 70,
+          "weighted_journeys": 60
+        },
+        "critical_misses": 18,
+        "exploratory": true,
+        "fare_cents": 18000,
+        "minimum_seats": 100,
+        "missing_or_thin": 0,
+        "protocol": 1,
+        "reference_bps": 6796,
+        "reference_mae_bps": 700,
+        "simulated_mae_bps": 672,
+        "tolerance_bps": 1000,
+        "unsupported": [
+          "international demand",
+          "real airline calibration",
+          "rejected offers and willingness to pay",
+          "weather and population response"
+        ]
+      }
+    }
+  ],
+  "holiday_intents_per_day": [
+    141.26923076923077,
+    88.2
+  ],
+  "annual": {
+    "engine": "789bb01ab1da89b7eea1d97c616b3447db613a419308834a11e2465f09595de0",
+    "baseline_id": "2e3996abb0e19c3a7a9169ac666b5ab77ad6b9e4ca371878df030b48d9b19a53",
+    "canonical_digest": "5d35b1e21955f2fcd307afdd1b79bf8698bda98ac961e6e256a522d83e7c8347",
+    "config": {
+      "agents": 10000,
+      "demand_bps": 6250,
+      "fare_cents": 18000,
+      "profile_v2": [
+        12464,
+        8578
+      ],
+      "seed": 42,
+      "storm": true
+    },
+    "quality": {
+      "beats_or_ties_reference": true,
+      "cells": [
+        {
+          "absolute_error_bps": 117,
+          "month": 1,
+          "reference_error_bps": 202,
+          "route": "DTW-SEA",
+          "simulated_bps": 6711,
+          "simulated_seats": 1116,
+          "target_bps": 6594,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 519,
+          "month": 1,
+          "reference_error_bps": 497,
+          "route": "SEA-DTW",
+          "simulated_bps": 6818,
+          "simulated_seats": 1116,
+          "target_bps": 6299,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 292,
+          "month": 1,
+          "reference_error_bps": 703,
+          "route": "DTW-MSP",
+          "simulated_bps": 5801,
+          "simulated_seats": 1098,
+          "target_bps": 6093,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 22,
+          "month": 1,
+          "reference_error_bps": 999,
+          "route": "MSP-DTW",
+          "simulated_bps": 5819,
+          "simulated_seats": 1098,
+          "target_bps": 5797,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 242,
+          "month": 1,
+          "reference_error_bps": 901,
+          "route": "DTW-JFK",
+          "simulated_bps": 7455,
+          "simulated_seats": 1116,
+          "target_bps": 7697,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 260,
+          "month": 1,
+          "reference_error_bps": 596,
+          "route": "JFK-DTW",
+          "simulated_bps": 7132,
+          "simulated_seats": 1116,
+          "target_bps": 7392,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 124,
+          "month": 2,
+          "reference_error_bps": 398,
+          "route": "DTW-SEA",
+          "simulated_bps": 6522,
+          "simulated_seats": 1044,
+          "target_bps": 6398,
+          "target_seats": 1044,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 757,
+          "month": 2,
+          "reference_error_bps": 705,
+          "route": "SEA-DTW",
+          "simulated_bps": 6848,
+          "simulated_seats": 1044,
+          "target_bps": 6091,
+          "target_seats": 1044,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 239,
+          "month": 2,
+          "reference_error_bps": 906,
+          "route": "DTW-MSP",
+          "simulated_bps": 5651,
+          "simulated_seats": 1044,
+          "target_bps": 5890,
+          "target_seats": 1044,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 154,
+          "month": 2,
+          "reference_error_bps": 1203,
+          "route": "MSP-DTW",
+          "simulated_bps": 5747,
+          "simulated_seats": 1044,
+          "target_bps": 5593,
+          "target_seats": 1044,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1054,
+          "month": 2,
+          "reference_error_bps": 704,
+          "route": "DTW-JFK",
+          "simulated_bps": 6446,
+          "simulated_seats": 1044,
+          "target_bps": 7500,
+          "target_seats": 1044,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 747,
+          "month": 2,
+          "reference_error_bps": 397,
+          "route": "JFK-DTW",
+          "simulated_bps": 6446,
+          "simulated_seats": 1044,
+          "target_bps": 7193,
+          "target_seats": 1044,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 242,
+          "month": 3,
+          "reference_error_bps": 103,
+          "route": "DTW-SEA",
+          "simulated_bps": 7141,
+          "simulated_seats": 1116,
+          "target_bps": 6899,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 18,
+          "month": 3,
+          "reference_error_bps": 202,
+          "route": "SEA-DTW",
+          "simulated_bps": 6612,
+          "simulated_seats": 1116,
+          "target_bps": 6594,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 519,
+          "month": 3,
+          "reference_error_bps": 399,
+          "route": "DTW-MSP",
+          "simulated_bps": 5878,
+          "simulated_seats": 1116,
+          "target_bps": 6397,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 188,
+          "month": 3,
+          "reference_error_bps": 703,
+          "route": "MSP-DTW",
+          "simulated_bps": 5905,
+          "simulated_seats": 1116,
+          "target_bps": 6093,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1442,
+          "month": 3,
+          "reference_error_bps": 1196,
+          "route": "DTW-JFK",
+          "simulated_bps": 6550,
+          "simulated_seats": 1116,
+          "target_bps": 7992,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 816,
+          "month": 3,
+          "reference_error_bps": 901,
+          "route": "JFK-DTW",
+          "simulated_bps": 6881,
+          "simulated_seats": 1116,
+          "target_bps": 7697,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 259,
+          "month": 4,
+          "reference_error_bps": 0,
+          "route": "DTW-SEA",
+          "simulated_bps": 6537,
+          "simulated_seats": 1080,
+          "target_bps": 6796,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 92,
+          "month": 4,
+          "reference_error_bps": 296,
+          "route": "SEA-DTW",
+          "simulated_bps": 6592,
+          "simulated_seats": 1080,
+          "target_bps": 6500,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 852,
+          "month": 4,
+          "reference_error_bps": 500,
+          "route": "DTW-MSP",
+          "simulated_bps": 5444,
+          "simulated_seats": 1080,
+          "target_bps": 6296,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 538,
+          "month": 4,
+          "reference_error_bps": 796,
+          "route": "MSP-DTW",
+          "simulated_bps": 5462,
+          "simulated_seats": 1080,
+          "target_bps": 6000,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1537,
+          "month": 4,
+          "reference_error_bps": 1102,
+          "route": "DTW-JFK",
+          "simulated_bps": 6361,
+          "simulated_seats": 1080,
+          "target_bps": 7898,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 1268,
+          "month": 4,
+          "reference_error_bps": 796,
+          "route": "JFK-DTW",
+          "simulated_bps": 6324,
+          "simulated_seats": 1080,
+          "target_bps": 7592,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 448,
+          "month": 5,
+          "reference_error_bps": 300,
+          "route": "DTW-SEA",
+          "simulated_bps": 6648,
+          "simulated_seats": 1116,
+          "target_bps": 7096,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 171,
+          "month": 5,
+          "reference_error_bps": 4,
+          "route": "SEA-DTW",
+          "simulated_bps": 6621,
+          "simulated_seats": 1116,
+          "target_bps": 6792,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 331,
+          "month": 5,
+          "reference_error_bps": 202,
+          "route": "DTW-MSP",
+          "simulated_bps": 6263,
+          "simulated_seats": 1116,
+          "target_bps": 6594,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 215,
+          "month": 5,
+          "reference_error_bps": 497,
+          "route": "MSP-DTW",
+          "simulated_bps": 6514,
+          "simulated_seats": 1116,
+          "target_bps": 6299,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1245,
+          "month": 5,
+          "reference_error_bps": 1402,
+          "route": "DTW-JFK",
+          "simulated_bps": 6953,
+          "simulated_seats": 1116,
+          "target_bps": 8198,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 968,
+          "month": 5,
+          "reference_error_bps": 1098,
+          "route": "JFK-DTW",
+          "simulated_bps": 6926,
+          "simulated_seats": 1116,
+          "target_bps": 7894,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 583,
+          "month": 6,
+          "reference_error_bps": 704,
+          "route": "DTW-SEA",
+          "simulated_bps": 8083,
+          "simulated_seats": 1080,
+          "target_bps": 7500,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1093,
+          "month": 6,
+          "reference_error_bps": 398,
+          "route": "SEA-DTW",
+          "simulated_bps": 8287,
+          "simulated_seats": 1080,
+          "target_bps": 7194,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 120,
+          "month": 6,
+          "reference_error_bps": 204,
+          "route": "DTW-MSP",
+          "simulated_bps": 7120,
+          "simulated_seats": 1080,
+          "target_bps": 7000,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 426,
+          "month": 6,
+          "reference_error_bps": 102,
+          "route": "MSP-DTW",
+          "simulated_bps": 7120,
+          "simulated_seats": 1080,
+          "target_bps": 6694,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 852,
+          "month": 6,
+          "reference_error_bps": 1796,
+          "route": "DTW-JFK",
+          "simulated_bps": 7740,
+          "simulated_seats": 1080,
+          "target_bps": 8592,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 519,
+          "month": 6,
+          "reference_error_bps": 1500,
+          "route": "JFK-DTW",
+          "simulated_bps": 7777,
+          "simulated_seats": 1080,
+          "target_bps": 8296,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 735,
+          "month": 7,
+          "reference_error_bps": 999,
+          "route": "DTW-SEA",
+          "simulated_bps": 8530,
+          "simulated_seats": 1116,
+          "target_bps": 7795,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1290,
+          "month": 7,
+          "reference_error_bps": 704,
+          "route": "SEA-DTW",
+          "simulated_bps": 8790,
+          "simulated_seats": 1116,
+          "target_bps": 7500,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 311,
+          "month": 7,
+          "reference_error_bps": 497,
+          "route": "DTW-MSP",
+          "simulated_bps": 7604,
+          "simulated_seats": 1098,
+          "target_bps": 7293,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 770,
+          "month": 7,
+          "reference_error_bps": 202,
+          "route": "MSP-DTW",
+          "simulated_bps": 7768,
+          "simulated_seats": 1098,
+          "target_bps": 6998,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 573,
+          "month": 7,
+          "reference_error_bps": 2101,
+          "route": "DTW-JFK",
+          "simulated_bps": 8324,
+          "simulated_seats": 1116,
+          "target_bps": 8897,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 448,
+          "month": 7,
+          "reference_error_bps": 1797,
+          "route": "JFK-DTW",
+          "simulated_bps": 8145,
+          "simulated_seats": 1116,
+          "target_bps": 8593,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 1048,
+          "month": 8,
+          "reference_error_bps": 802,
+          "route": "DTW-SEA",
+          "simulated_bps": 8646,
+          "simulated_seats": 1116,
+          "target_bps": 7598,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 932,
+          "month": 8,
+          "reference_error_bps": 497,
+          "route": "SEA-DTW",
+          "simulated_bps": 8225,
+          "simulated_seats": 1116,
+          "target_bps": 7293,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 556,
+          "month": 8,
+          "reference_error_bps": 300,
+          "route": "DTW-MSP",
+          "simulated_bps": 7652,
+          "simulated_seats": 1116,
+          "target_bps": 7096,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 654,
+          "month": 8,
+          "reference_error_bps": 4,
+          "route": "MSP-DTW",
+          "simulated_bps": 7446,
+          "simulated_seats": 1116,
+          "target_bps": 6792,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 358,
+          "month": 8,
+          "reference_error_bps": 1895,
+          "route": "DTW-JFK",
+          "simulated_bps": 8333,
+          "simulated_seats": 1116,
+          "target_bps": 8691,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 135,
+          "month": 8,
+          "reference_error_bps": 1600,
+          "route": "JFK-DTW",
+          "simulated_bps": 8261,
+          "simulated_seats": 1116,
+          "target_bps": 8396,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 426,
+          "month": 9,
+          "reference_error_bps": 204,
+          "route": "DTW-SEA",
+          "simulated_bps": 7018,
+          "simulated_seats": 1080,
+          "target_bps": 6592,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1083,
+          "month": 9,
+          "reference_error_bps": 500,
+          "route": "SEA-DTW",
+          "simulated_bps": 7379,
+          "simulated_seats": 1080,
+          "target_bps": 6296,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 528,
+          "month": 9,
+          "reference_error_bps": 704,
+          "route": "DTW-MSP",
+          "simulated_bps": 6620,
+          "simulated_seats": 1080,
+          "target_bps": 6092,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 768,
+          "month": 9,
+          "reference_error_bps": 1000,
+          "route": "MSP-DTW",
+          "simulated_bps": 6564,
+          "simulated_seats": 1080,
+          "target_bps": 5796,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 528,
+          "month": 9,
+          "reference_error_bps": 898,
+          "route": "DTW-JFK",
+          "simulated_bps": 7166,
+          "simulated_seats": 1080,
+          "target_bps": 7694,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 371,
+          "month": 9,
+          "reference_error_bps": 602,
+          "route": "JFK-DTW",
+          "simulated_bps": 7027,
+          "simulated_seats": 1080,
+          "target_bps": 7398,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 71,
+          "month": 10,
+          "reference_error_bps": 4,
+          "route": "DTW-SEA",
+          "simulated_bps": 6863,
+          "simulated_seats": 1116,
+          "target_bps": 6792,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 179,
+          "month": 10,
+          "reference_error_bps": 300,
+          "route": "SEA-DTW",
+          "simulated_bps": 6675,
+          "simulated_seats": 1116,
+          "target_bps": 6496,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 645,
+          "month": 10,
+          "reference_error_bps": 497,
+          "route": "DTW-MSP",
+          "simulated_bps": 5654,
+          "simulated_seats": 1116,
+          "target_bps": 6299,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 466,
+          "month": 10,
+          "reference_error_bps": 802,
+          "route": "MSP-DTW",
+          "simulated_bps": 5528,
+          "simulated_seats": 1116,
+          "target_bps": 5994,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1864,
+          "month": 10,
+          "reference_error_bps": 1098,
+          "route": "DTW-JFK",
+          "simulated_bps": 6030,
+          "simulated_seats": 1116,
+          "target_bps": 7894,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 1004,
+          "month": 10,
+          "reference_error_bps": 802,
+          "route": "JFK-DTW",
+          "simulated_bps": 6594,
+          "simulated_seats": 1116,
+          "target_bps": 7598,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 92,
+          "month": 11,
+          "reference_error_bps": 204,
+          "route": "DTW-SEA",
+          "simulated_bps": 7092,
+          "simulated_seats": 1080,
+          "target_bps": 7000,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 213,
+          "month": 11,
+          "reference_error_bps": 102,
+          "route": "SEA-DTW",
+          "simulated_bps": 6907,
+          "simulated_seats": 1080,
+          "target_bps": 6694,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 474,
+          "month": 11,
+          "reference_error_bps": 296,
+          "route": "DTW-MSP",
+          "simulated_bps": 6026,
+          "simulated_seats": 1062,
+          "target_bps": 6500,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 48,
+          "month": 11,
+          "reference_error_bps": 602,
+          "route": "MSP-DTW",
+          "simulated_bps": 6242,
+          "simulated_seats": 1062,
+          "target_bps": 6194,
+          "target_seats": 1080,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1435,
+          "month": 11,
+          "reference_error_bps": 1296,
+          "route": "DTW-JFK",
+          "simulated_bps": 6657,
+          "simulated_seats": 1080,
+          "target_bps": 8092,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 1148,
+          "month": 11,
+          "reference_error_bps": 1000,
+          "route": "JFK-DTW",
+          "simulated_bps": 6648,
+          "simulated_seats": 1080,
+          "target_bps": 7796,
+          "target_seats": 1080,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 250,
+          "month": 12,
+          "reference_error_bps": 704,
+          "route": "DTW-SEA",
+          "simulated_bps": 7750,
+          "simulated_seats": 1116,
+          "target_bps": 7500,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 1084,
+          "month": 12,
+          "reference_error_bps": 399,
+          "route": "SEA-DTW",
+          "simulated_bps": 8279,
+          "simulated_seats": 1116,
+          "target_bps": 7195,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 295,
+          "month": 12,
+          "reference_error_bps": 202,
+          "route": "DTW-MSP",
+          "simulated_bps": 6703,
+          "simulated_seats": 1098,
+          "target_bps": 6998,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 218,
+          "month": 12,
+          "reference_error_bps": 103,
+          "route": "MSP-DTW",
+          "simulated_bps": 6475,
+          "simulated_seats": 1098,
+          "target_bps": 6693,
+          "target_seats": 1116,
+          "unseen_market": false
+        },
+        {
+          "absolute_error_bps": 735,
+          "month": 12,
+          "reference_error_bps": 1797,
+          "route": "DTW-JFK",
+          "simulated_bps": 7858,
+          "simulated_seats": 1116,
+          "target_bps": 8593,
+          "target_seats": 1116,
+          "unseen_market": true
+        },
+        {
+          "absolute_error_bps": 905,
+          "month": 12,
+          "reference_error_bps": 1501,
+          "route": "JFK-DTW",
+          "simulated_bps": 7392,
+          "simulated_seats": 1116,
+          "target_bps": 8297,
+          "target_seats": 1116,
+          "unseen_market": true
+        }
+      ],
+      "coverage": {
+        "cancellations": 1,
+        "diversions": 1,
+        "missing_wind": 1,
+        "population": {
+          "DTW": 1500000,
+          "JFK": 2200000,
+          "MSP": 1000000,
+          "SEA": 2100000
+        },
+        "quarantine": {
+          "noaa.jsonl": [
+            "4 stale station"
+          ],
+          "performance.jsonl": [
+            "6 invalid local time",
+            "7 duplicate"
+          ]
+        },
+        "stations": [
+          "KDTW",
+          "KSEA"
+        ],
+        "training_direct_weight": 30,
+        "weighted_coupons": 70,
+        "weighted_journeys": 60
+      },
+      "critical_misses": 14,
+      "exploratory": true,
+      "fare_cents": 18000,
+      "minimum_seats": 100,
+      "missing_or_thin": 0,
+      "protocol": 1,
+      "reference_bps": 6796,
+      "reference_mae_bps": 700,
+      "simulated_mae_bps": 582,
+      "tolerance_bps": 1000,
+      "unsupported": [
+        "international demand",
+        "real airline calibration",
+        "rejected offers and willingness to pay",
+        "weather and population response"
+      ]
+    },
+    "warmup_days": 365,
+    "events": 247716,
+    "days": 366
+  },
+  "february_rebuild": {
+    "events": 17812,
+    "days": 29,
+    "canonical_digest": "359067134f18c82301b3a1f8fdc63f3294a0f53c82b1bbe39f23b3ebd82d76af"
+  }
+}
