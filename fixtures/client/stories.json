@@ -1,0 +1,14 @@
+{
+  "browsing": "preview.choose-seat",
+  "selected": "booking.checkout.lost-response#1",
+  "pending": "booking.checkout.lost-response#2",
+  "unknown": "booking.checkout.lost-response#3",
+  "confirmed": "booking.checkout.lost-response#5",
+  "offline": "preview.network-unavailable",
+  "expired": "preview.hold-expired",
+  "declined": "preview.payment-declined",
+  "stale": "preview.offer-changed",
+  "conflict": "preview.seat-taken",
+  "unsupported": "preview.future-version",
+  "reauthenticate": "preview.local-loss"
+}

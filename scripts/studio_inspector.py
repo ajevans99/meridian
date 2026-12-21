@@ -1,4 +1,5 @@
 """Run the P3 lost-response story against two isolated persistent hosts."""
+from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from itertools import zip_longest
@@ -35,14 +36,14 @@ def project(frame):
     }
 
 
-def compare(swift, web):
+def compare(swift, web, expectations=EXPECTED):
     """Stop at the first different transition. Keep private snapshots out of logs."""
     key = None
     rows = []
-    for seq, (a, b, expected) in enumerate(zip_longest(swift, web, EXPECTED), 1):
+    for seq, (a, b, expected) in enumerate(zip_longest(swift, web, expectations), 1):
         at = f"{STORY} frame {seq}"
         if a is None or b is None or expected is None:
-            raise ValueError(f"{at}: frame count Swift={len(swift)} web={len(web)} expected={len(EXPECTED)}")
+            raise ValueError(f"{at}: frame count Swift={len(swift)} web={len(web)} expected={len(expectations)}")
         left, right = project(a), project(b)
         for field, value in left.items():
             if value != right[field]:
@@ -60,21 +61,27 @@ def compare(swift, web):
     return rows
 
 
-def browser_trace():
+@contextmanager
+def browser_page(headless=True):
     from playwright.sync_api import sync_playwright
 
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT / "clients/web"))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
-            browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-            page = browser.new_page()
+            browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"), headless=headless)
+            page = browser.new_context().new_page()
             page.goto(f"http://127.0.0.1:{server.server_port}/")
             page.wait_for_function("performance.getEntriesByName('lab-ready').length > 0")
-            return page.evaluate("""async steps =>
-                (await import('./dist/booking.test.js')).inspectStory(steps)""", STEPS)
+            yield page
         finally:
             server.shutdown()
+
+
+def browser_trace():
+    with browser_page() as page:
+        return page.evaluate("""async steps =>
+                (await import('./dist/booking.test.js')).inspectStory(steps)""", STEPS)
 
 
 def swift_trace():

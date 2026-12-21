@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "story": "booking.checkout.lost-response",
+  "inputs": [
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 1,
+      "sequence": 1,
+      "action": "select"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 1,
+      "sequence": 2,
+      "action": "buy"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 1,
+      "sequence": 3,
+      "action": "lose"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 2,
+      "sequence": 4,
+      "action": "restore"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 2,
+      "sequence": 5,
+      "action": "deliver"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 3,
+      "sequence": 6,
+      "action": "rewind"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 3,
+      "sequence": 7,
+      "action": "buy"
+    },
+    {
+      "version": 1,
+      "session": "f9e4d671a900444797169f39f52d19ee",
+      "generation": 3,
+      "sequence": 8,
+      "action": "deliver"
+    }
+  ],
+  "frames": [
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 1,
+        "sequence": 1,
+        "action": "select"
+      },
+      "stage": "selected",
+      "draft": "12A",
+      "operation": null,
+      "primary": "buy",
+      "authority": null
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 1,
+        "sequence": 2,
+        "action": "buy"
+      },
+      "stage": "pending",
+      "draft": "12A",
+      "operation": "purchase",
+      "primary": "resume",
+      "authority": "confirmed"
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 1,
+        "sequence": 3,
+        "action": "lose"
+      },
+      "stage": "unknown",
+      "draft": "12A",
+      "operation": null,
+      "primary": "resume",
+      "authority": "confirmed"
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 2,
+        "sequence": 4,
+        "action": "restore"
+      },
+      "stage": "pending",
+      "draft": "12A",
+      "operation": "query",
+      "primary": "resume",
+      "authority": "confirmed"
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 2,
+        "sequence": 5,
+        "action": "deliver"
+      },
+      "stage": "confirmed",
+      "draft": "12A",
+      "operation": null,
+      "primary": null,
+      "authority": "confirmed"
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 3,
+        "sequence": 6,
+        "action": "rewind"
+      },
+      "stage": "selected",
+      "draft": "12A",
+      "operation": null,
+      "primary": "buy",
+      "authority": null
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 3,
+        "sequence": 7,
+        "action": "buy"
+      },
+      "stage": "pending",
+      "draft": "12A",
+      "operation": "purchase",
+      "primary": "resume",
+      "authority": "confirmed"
+    },
+    {
+      "message": {
+        "version": 1,
+        "session": "f9e4d671a900444797169f39f52d19ee",
+        "generation": 3,
+        "sequence": 8,
+        "action": "deliver"
+      },
+      "stage": "confirmed",
+      "draft": "12A",
+      "operation": null,
+      "primary": null,
+      "authority": "confirmed"
+    }
+  ],
+  "status": "Eight matching semantic frames",
+  "native": "Swift / SQLite \u00b7 host only"
+}

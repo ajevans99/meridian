@@ -36,6 +36,18 @@ struct HostTests {
         try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: base) }
 
+        if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--linked" {
+            let studio = Studio(directory: URL(fileURLWithPath: CommandLine.arguments[2]),
+                                session: CommandLine.arguments[3])
+            do {
+                let message = try JSONDecoder().decode(StudioMessage.self, from: FileHandle.standardInput.readDataToEndOfFile())
+                print(try await json(studio.step(message)))
+            } catch {
+                print("null")
+            }
+            return
+        }
+
         if CommandLine.arguments.dropFirst() == ["--studio"] {
             try await inspect(in: base)
             return

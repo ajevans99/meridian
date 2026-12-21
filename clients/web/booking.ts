@@ -45,7 +45,7 @@ export class BookingStore {
   private queue: Promise<void> = Promise.resolve();
 
   constructor(
-    private readonly local: Journal,
+    protected readonly local: Journal,
     private readonly transport: Transport,
     private readonly observe: Observe = {},
   ) {}
@@ -54,6 +54,13 @@ export class BookingStore {
     const task = this.queue.then(() => this.run(intent, dropReply));
     this.queue = task.then(() => {}, () => {});
     return task;
+  }
+
+  protected async commit(screen: Screen, applying = false): Promise<void> {
+    this.observe.boundary?.(applying ? "beforeReplyPersist" : "beforePersist");
+    await this.local.write(screen.snapshot);
+    this.observe.boundary?.(applying ? "afterReplyPersist" : "afterPersist");
+    this.observe.screen?.(screen);
   }
 
   private async run(intent: Intent, dropReply: boolean): Promise<Screen> {
@@ -70,11 +77,8 @@ export class BookingStore {
       for (const effect of effects) {
         switch (effect.kind) {
           case "persist":
-            mark?.(applying ? "beforeReplyPersist" : "beforePersist");
-            await this.local.write(effect.snapshot);
-            mark?.(applying ? "afterReplyPersist" : "afterPersist");
+            await this.commit(screen, applying);
             snapshot = effect.snapshot;
-            this.observe.screen?.(screen);
             break;
           case "dispatch": {
             mark?.("beforeDispatch");
@@ -134,11 +138,7 @@ export function describe(stage: Stage): Presentation {
   return unreachable;
 }
 
-export async function mountBooking(root: HTMLElement): Promise<void> {
-  const local = new IndexedJournal("meridian-lab-client");
-  // Isolate the synthetic authority so losing the device snapshot does not
-  // delete a prior purchase. Resetting the lab intentionally clears both.
-  const authority = new IndexedJournal("meridian-lab-world");
+export function bookingCard(root: HTMLElement, run: (action: Button[1]) => void) {
   const status = document.createElement("p");
   status.className = "booking-status";
   status.setAttribute("role", "status");
@@ -148,7 +148,7 @@ export async function mountBooking(root: HTMLElement): Promise<void> {
   controls.className = "booking-controls";
   const preview = document.createElement("details");
   const label = document.createElement("summary");
-  label.textContent = "Preview booking states";
+  label.textContent = "Visual overrides only · No booking actions";
   const list = document.createElement("dl");
   const stages: readonly Stage[] = [
     "browsing", "selected", "pending", "unknown", "confirmed", "offline",
@@ -159,6 +159,7 @@ export async function mountBooking(root: HTMLElement): Promise<void> {
     const term = document.createElement("dt");
     const definition = document.createElement("dd");
     term.textContent = title;
+    term.dataset["stage"] = stage;
     definition.textContent = message;
     list.append(term, definition);
   }
@@ -178,6 +179,15 @@ export async function mountBooking(root: HTMLElement): Promise<void> {
     }));
   }
 
+  return { render, controls };
+}
+
+export async function mountBooking(root: HTMLElement): Promise<void> {
+  const local = new IndexedJournal("meridian-lab-client");
+  // Isolate the synthetic authority so losing the device snapshot does not
+  // delete a prior purchase. Resetting the lab intentionally clears both.
+  const authority = new IndexedJournal("meridian-lab-world");
+  const { render, controls } = bookingCard(root, run);
   const store = new BookingStore(local, new WorldTransport(authority));
   let tail = Promise.resolve();
   function run(action: Button[1]): Promise<void> {

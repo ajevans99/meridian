@@ -104,8 +104,59 @@ for name, fields in structs.items():
 """
 emit("clients/web/contract.ts", ts)
 emit("clients/apple/Contract.swift", swift)
+# Only the debug host and the separately imported browser test module consume these.
+studio = (root / "crates/lab/src/bin/studio.rs").read_text()
+actions = re.findall(r"    (\w+),", studio.split("enum StudioAction {")[1].split("}")[0])
+steps = re.findall(r"\((\d+), StudioAction::(\w+)\)", studio)
+assert set(actions) == {a for _, a in steps}
+steps = [(int(g), a[0].lower() + a[1:]) for g, a in steps]
+variants = ", ".join(a[0].lower() + a[1:] for a in actions)
+rows = ",\n        ".join(f"({g}, .{a})" for g, a in steps)
+fields = re.findall(r"(\w+): (\w+),", studio.split("struct StudioMessage {")[1].split("}")[0])
+swift_types = {"u8": "Int", "u32": "Int", "String": "String", "StudioAction": "StudioAction"}
+web_types = {"u8": "1", "u32": "number", "String": "string", "StudioAction": "typeof story[number][1]"}
+swift_fields = "\n".join(f"    let {k}: {swift_types[t]}" for k, t in fields)
+web_fields = "\n".join(f"  {k}: {web_types[t]};" for k, t in fields)
+stories = json.loads((root / "fixtures/client/stories.json").read_text())
+if len(set(stories.values())) != len(stories) or not all(stories.values()):
+    errors.append("Each Studio stage needs a distinct story")
+swift_stories = ",\n    ".join(f'(.{stage}, "{story}")' for stage, story in stories.items())
+emit("clients/apple/Host/StudioMessage.swift", header + f"""#if DEBUG
+let studioStories: [(Stage, String)] = [
+    {swift_stories}
+]
+
+enum StudioAction: String, Codable, Sendable {{ case {variants} }}
+struct StudioMessage: Codable, Equatable, Sendable {{
+{swift_fields}
+
+    static let story: [(Int, StudioAction)] = [
+        {rows}
+    ]
+
+    func accepts(session id: String, after cursor: Int) -> Bool {{
+        version == 1 && session == id && Self.story.indices.contains(cursor)
+            && sequence == cursor + 1 && Self.story[cursor] == (generation, action)
+    }}
+}}
+#endif
+""")
+emit("clients/web/studio-message.ts", header + f"""import type {{ Stage }} from "./contract.js";
+export const studioStories = {json.dumps(stories, indent=2)} as const satisfies Record<Stage, string>;
+
+const story = {json.dumps(steps)} as const;
+export type StudioMessage = Readonly<{{
+{web_fields}
+}}>;
+
+export function accepts(m: StudioMessage, id: string, cursor: number): boolean {{
+  const step = story[cursor];
+  return !!step && m.version === 1 && m.session === id && m.sequence === cursor + 1
+    && m.generation === step[0] && m.action === step[1];
+}}
+""")
 emit("fixtures/client/manifest.json", json.dumps(manifest, indent=2) + "\n")
-for name in ("stages", "restoration"):
+for name in ("stages", "restoration", "stories"):
     coverage = json.loads((root / f"fixtures/client/{name}.json").read_text())
     diff = set(coverage) ^ set(enums["Stage"])
     if diff:

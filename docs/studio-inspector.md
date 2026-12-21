@@ -1,18 +1,37 @@
 # Studio checkout inspection
 
-Run these from the repository root with the P3 Rust, Swift, SQLite, Node, WASM and Python Playwright toolchains. Set `CHROMIUM` to an existing browser executable if necessary.
+[Linux review image](evidence/studio.png) · [Parity and inputs](evidence/studio.json) · [Protocol decision](decisions/0008-studio-barriers.md)
+
+From the repository root use the P3 Rust, Swift, SQLite, Node, WASM and Python Playwright toolchains. Set `CHROMIUM` to an installed browser executable if needed.
 
 ```sh
 bash scripts/build-lab.sh
 bash clients/apple/test-host.sh
-python3 scripts/studio_inspector.py
-python3 scripts/studio_inspector_test.py
+python3 scripts/check-contract.py
+python3 scripts/studio_link.py
+python3 scripts/studio_link_test.py
 ```
 
-The runner sends a single sequence of intents to two independent, synthetic P3 worlds. Each client selects 12A, buys with the reply dropped, recreates its host against the same local storage, and resumes. Swift runs through UniFFI and SQLite. Chromium runs through WASM and IndexedDB. Both emit committed screens, including intermediate transitions the UI might never display.
+Set `STUDIO_INTERACTIVE=1` for a visible browser with a single step button. Automation clicks the same controls. The Linux path runs real Swift/SQLite and Chromium/WASM/IndexedDB hosts and shows Swift state alongside the captured web card. It does not run TCA.
 
-The version 1 report lists five frames for `booking.checkout.lost-response`. The stages should be selected, pending, unknown, pending and confirmed. The first pending screen requests purchase. The second queries the original string key. The runner checks both against independent expectations and compares decoded snapshots, drafts, stages, requested effects and the booking action derived from each presentation. Demo controls for injected failures and local data loss are excluded. Raw snapshots stay out of the report.
+For the paired SwiftUI and web cards, build the web Lab first and use an Apple Silicon Mac with the [simulator prerequisites](../clients/apple/README.md). The script creates a disposable device and deletes its own UDID on exit.
 
-The first difference fails the command with the story, one-based frame and field. The negative tests inject early and late differences, a missing frame, hidden snapshot drift and shared recovery errors.
+```sh
+STUDIO_LINK=1 STUDIO_INTERACTIVE=1 bash clients/apple/simulator.sh
+```
 
-This slice compares completed traces. Restart recreates the session host within one process. The next step is to correlate live TCA and browser observations with session, generation and sequence identifiers, then pause before dispatching another intent on divergence. Native SwiftUI rendering, app termination and video synchronization still require validation on macOS.
+The debug simulator uses a dedicated TCA store, renders BookingCard and terminates the app before recovery. Chrome reloads the document. The controller has a five-minute timeout per input. A missing native frame times out after 30 seconds. No desktop capture, connected host or credentials are involved. The web inspector is a loopback-only test module excluded from the default TypeScript build.
+
+## What to look for
+
+| Generation | Frames | Visible result | Authority |
+|---|---|---|---|
+| 1 | 1–3 | Select 12A, buy, drop the reply. The traveler sees an unknown outcome. | One purchase already confirmed |
+| 2 | 4–5 | Reopen the saved checkout, query with the original string key and confirm. | Same order, no second purchase |
+| 3 | 6–8 | Rewind to selection, buy and deliver the reply. | Clean fork, one confirmed purchase |
+
+The first mismatch stops dispatch. Inspect the printed directory under `target/studio/`. Keep `index.html` and `parity.json` together for offline review. Images are embedded in the page. The trace includes the attempted input prefix and matched rows. Replay with the same revision and command in a fresh session. Independent expectations live in the Python comparators. Raw client and World snapshots stay out of the report.
+
+The [stage registry](../fixtures/client/stories.json) links the four live stages to frames and labels the remaining previews as visual overrides. Edit [the Rust script](../crates/lab/src/bin/studio.rs) and run `python3 scripts/contract.py` to regenerate the adapters. The mutation check requires a registry entry and exhaustive platform presentation handlers for new stages.
+
+The original five-frame batch comparison remains available via `python3 scripts/studio_inspector.py` and `python3 scripts/studio_inspector_test.py`. It covers the ordinary P3 dispatch loops. The linked tests additionally inject duplicate commands, incompatible versions, stale replies with valid keys, an echoed render and hidden snapshot drift.

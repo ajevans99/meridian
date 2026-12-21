@@ -18,12 +18,12 @@ base = Path(__file__).resolve().parents[1]
 web = base / "clients/web"
 generator = ["python3", base / "scripts/contract.py"]
 run(generator + ["--check"])
-run(generator + ["--check", "--mutate"], ["stages fixture coverage", "restoration fixture coverage", "verificationRequired"])
+run(generator + ["--check", "--mutate"], ["stages fixture coverage", "restoration fixture coverage", "stories fixture coverage", "verificationRequired"])
 with tempfile.TemporaryDirectory() as temp:
     root = Path(temp)
     dest = root / "clients/web"
     dest.mkdir(parents=True)
-    for path in [*web.glob("*.ts"), web / "tsconfig.json"]:
+    for path in [*web.glob("*.ts"), *web.glob("tsconfig*.json")]:
         shutil.copy2(path, dest)
     shutil.copytree(web / "wasm", dest / "wasm")
     swift = root / "clients/apple/Contract.swift"
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as temp:
     shutil.copy2(base / "clients/apple/Contract.swift", swift)
     commands = [
         (["swiftc", "-typecheck", swift, base / "clients/apple/Host/Presentation.swift"], ["switch must be exhaustive", "verificationRequired"]),
-        ([web / "node_modules/.bin/tsc", "--noEmit", "-p", dest], ["booking.ts", "never"]),
+        ([web / "node_modules/.bin/tsc", "--noEmit", "-p", dest / "tsconfig.studio.json"], ["booking.ts", "never"]),
     ]
     for command, _ in commands:
         run(command)

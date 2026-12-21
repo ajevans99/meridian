@@ -29,6 +29,10 @@ xcodebuild -project MeridianBooking.xcodeproj -scheme MeridianBooking -skipMacro
 xcrun simctl bootstatus "$udid" -b
 bundle=org.meridianair.BookingLab
 xcrun simctl install "$udid" "$out/derived/Build/Products/Debug-iphonesimulator/MeridianBooking.app"
+if [[ "${STUDIO_LINK:-0}" == 1 ]]; then
+    python3 ../../scripts/studio_link.py --simulator "$udid"
+    exit 0
+fi
 stage="$(xcrun simctl get_app_container "$udid" "$bundle" data)/Documents/lab-stage.txt"
 wait_for_stage() {
     for _ in {1..45}; do

@@ -17,5 +17,6 @@
     "rootDirs": ["..", "."],
     "rootDir": "."
   },
-  "include": ["*.ts"]
+  "include": ["*.ts"],
+  "exclude": ["studio.test.ts", "studio-message.ts"]
 }

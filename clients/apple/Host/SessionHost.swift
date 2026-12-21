@@ -42,6 +42,11 @@ actor SessionHost {
         self.onPersist = onPersist
     }
 
+    func commit(_ screen: Screen) throws {
+        try store.save(screen.snapshot)
+        onPersist?(screen)
+    }
+
     func send(_ intent: Intent, loseReply: Bool = false, interrupt: Checkpoint? = nil) throws -> Screen {
         func stop(_ boundary: Checkpoint) throws {
             if interrupt == boundary { throw boundary }
@@ -53,8 +58,7 @@ actor SessionHost {
         try stop(.beforePersist)
         // An incompatible future snapshot must survive an attempted restore.
         guard screen.stage != .unsupported else { return screen }
-        try store.save(screen.snapshot)
-        onPersist?(screen)
+        try commit(screen)
         try stop(.persisted)
         for _ in 0..<3 {
             guard let request = screen.effect else { return screen }
@@ -69,8 +73,7 @@ actor SessionHost {
             try stop(.applied)
             guard screen.stage != .unsupported else { return screen }
             try stop(.beforeReplyPersist)
-            try store.save(screen.snapshot)
-            onPersist?(screen)
+            try commit(screen)
             try stop(.saved)
             if loseReply { return screen }
         }
