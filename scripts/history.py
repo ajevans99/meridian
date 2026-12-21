@@ -13,11 +13,18 @@ import duckdb
 parser = argparse.ArgumentParser()
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--annual", action="store_true")
+parser.add_argument("--refit", action="store_true",
+                    help="Fit V2 market weights and bound peaks at the summer level")
+parser.add_argument("--replicate", action="store_true",
+                    help="Compare V1 and V2 on two extra seeds after an annual refit")
 parser.add_argument("--binary", type=Path, default=Path("target/release/meridian"))
 args = parser.parse_args()
+if args.replicate and not (args.annual and args.refit):
+    parser.error("--replicate requires --annual --refit")
 args.out.mkdir(parents=True, exist_ok=False)
 results = {"profile": "dtw-v1", "measurements": {}}
 demand_bps = 10000
+profile_v2 = None
 limits = {"wall-seconds": 180, "memory-mib": 512, "storage-mib": 1024}
 
 
@@ -45,10 +52,14 @@ def verify(folder, manifest):
     return totals
 
 
-def trial(name, start, end, agents=10000, workers=2, checkpoint=None, storm=True, fault=None):
+def trial(name, start, end, agents=10000, workers=2, checkpoint=None, storm=True, fault=None, seed=42):
     folder = args.out / name
     mode = ["resume", "--checkpoint", checkpoint] if checkpoint else [
         "run", "--start", start, "--agents", str(agents), "--demand-bps", str(demand_bps), *([] if storm else ["--no-storm"])]
+    if not checkpoint:
+        mode += ["--seed", str(seed)]
+        if profile_v2:
+            mode += ["--profile-v2", ",".join(map(str, profile_v2))]
     budget = dict(limits)
     if fault:
         budget.update(fault)
@@ -66,6 +77,7 @@ def trial(name, start, end, agents=10000, workers=2, checkpoint=None, storm=True
     if p.returncode:
         raise RuntimeError(f"{name}: {p.stderr}")
     m = read(folder / "manifest.json")
+    assert results.setdefault("engine", m["engine"]) == m["engine"], "engine changed during trials"
     counts = verify(folder, m)
     summary = json.loads(p.stdout)
     print(name, summary, flush=True)
@@ -168,7 +180,50 @@ def fit():
     print("DTW demand fit", results["fit"], flush=True)
 
 
+def fit_markets(targets):
+    # Fit on the same 2023 markets as V1, with independent training populations.
+    # Vary a single elasticity instead of selecting separate knobs per spoke.
+    global profile_v2
+    seeds = (11, 23, 37)
+
+    def observations(power):
+        samples = {}
+        for seed in seeds:
+            run = trial(f"market-{power}-{seed}", "2023-06-01", "2023-08-01",
+                        workers=1, seed=seed)
+            train = run["training_seats_boardings"]
+            assert all(train[k][0] >= 100 for k in targets)
+            samples[seed] = {k: train[k][1] * 10000 // train[k][0] for k in targets}
+        return samples
+
+    initial = observations(0)
+    ratios = []
+    for spoke in ("SEA", "MSP"):
+        keys = [k for k in targets if spoke in k]
+        assert len(keys) == 2
+        observed = sum(row[k] for row in initial.values() for k in keys)
+        if observed == 0:
+            raise ValueError(f"cannot fit {spoke} without training boardings")
+        ratios.append((sum(targets[k] for k in keys) * len(seeds), observed))
+    candidates = []
+    for power in range(5):
+        profile_v2 = [max(1, min(20000, 10000 * (a**power) // (b**power)))
+                      for a, b in ratios]
+        samples = observations(power) if power else initial
+        error = sum(abs(row[k] - targets[k]) for row in samples.values() for k in targets)
+        candidates.append(dict(power=power, weights=profile_v2, samples=samples,
+                               total_absolute_error_bps=error))
+    best = min(candidates, key=lambda c: (c["total_absolute_error_bps"], c["power"]))
+    profile_v2 = best["weights"]
+    results["profile"] = "dtw-v2"
+    results["markets"] = dict(candidates=candidates, selected_power=best["power"],
+                              spoke_order=["SEA", "MSP"], weights=profile_v2)
+    print("DTW market fit", profile_v2, flush=True)
+
+
 fit()
+if args.refit:
+    fit_markets(results["fit"]["target_bps"])
 week = trial("storm", "2024-01-08", "2024-01-15")
 normal = trial("normal", "2024-01-08", "2024-01-15", storm=False)
 parallel = trial("serial", "2024-01-08", "2024-01-15", workers=1)
@@ -216,5 +271,17 @@ if args.annual:
         "baseline_id","canonical_digest","engine","config","international","classification",
         "quality","months","references","limits","warmup_days")}
     results["annual"]["boundaries"] = edges
+if args.replicate:
+    selected = profile_v2
+    results["replications"] = []
+    for seed in (143, 271):
+        for profile_v2 in (None, selected):
+            name = f"replicate-{seed}-v{2 if profile_v2 else 1}"
+            run = trial(name, "2023-01-01", "2025-01-01", seed=seed)
+            assert len(run["days"]) == 366 and run["warmup_days"] == 365
+            results["replications"].append({
+                "seed": seed, "profile_v2": profile_v2, "digest": run["canonical_digest"],
+                "quality": {k: v for k, v in run["quality"].items() if k != "cells"},
+            })
 (results_path := args.out / "evidence.json").write_text(json.dumps(results, indent=2)+"\n")
 print("Verified", results_path)

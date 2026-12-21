@@ -2,6 +2,8 @@
 
 The annual baseline is a synthetic domestic reconstruction for testing replay and experimental methods. The reference adapter supplies the direct fare. The validation script also fits a demand multiplier on July 2023 synthetic traffic. The following schedules, behavior, market mix, costs, weather and service rules are explicit fixture assumptions. International demand is unsupported. The P4 Tokyo date-line test does not provide demand evidence for this baseline.
 
+For the optional V2 destination weights and seasonal ceiling, see the [market refit](data-calibration.md#market-refit). The assumptions below describe the V1 default.
+
 ## Reporting window
 
 The default run starts at 00:00 UTC on January 1, 2023. Day zero is January 1, 2024. A complete report covers days 0 through 365, including February 29. Advance sales continue through December 31. The January 1, 2025 checkpoint retains unflown purchases and searches due to resume. An explicit cold start omits preceding households’ trip histories and advance bookings. Never combine its totals with a warmed run.
