@@ -12,6 +12,7 @@ pub enum Action {
     Select(Tick),
     Pay,
     Received(Receipt),
+    Synced(Status),
 }
 impl Session {
     pub fn new(actor: Passenger) -> Self {
@@ -23,6 +24,10 @@ impl Session {
     }
     pub fn reduce(&mut self, action: Action) -> Option<Command> {
         self.in_flight = match action {
+            Action::Synced(status) => {
+                self.status = status;
+                None
+            }
             Action::Received(r) => {
                 self.status = r.status;
                 None

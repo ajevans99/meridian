@@ -1,6 +1,6 @@
 //! Transport-free commands and receipts for one seat.
 use serde::{Deserialize, Serialize};
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Ord, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Ord, PartialOrd, Default)]
 pub struct Tick(pub u64);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Ord, PartialOrd)]
@@ -15,7 +15,7 @@ pub enum Command {
     Captured,
     Voided,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Ord, PartialOrd)]
 pub enum Effect {
     Authorize,
     Capture,
@@ -28,12 +28,14 @@ pub enum Hold {
     Authorizing,
     Expired,
     Consumed,
+    Released,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum Order {
     PendingAuth,
     PendingCapture,
+    PaymentReview,
     Confirmed,
     Cancelled,
 }

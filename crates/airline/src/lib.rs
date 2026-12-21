@@ -122,3 +122,4 @@ mod tests {
         }
     }
 }
+pub mod booking;

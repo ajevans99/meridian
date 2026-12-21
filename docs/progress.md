@@ -10,6 +10,28 @@ The independent Python checker matched nine cases and 45 frames. Four wins for M
 - Seven minutes, same reply. Leo is blocked at 310s. Maya captures at 330s.
 - A local debug run took about 1.3 ms of compute and 6,836 bytes of checkpoints for five frames. This is a single illustrative measurement with no production significance.
 
-## Limits
+## P1 limits
 
-The deterministic bank is part of the in-process model. Replay recomputes these fixed simulated inputs and checks the saved journal, without external dispatch. Resume verifies the entire short run before loading a checkpoint. The schema supports one seat, two roles and an immediate successful capture. There is no crash-safe storage, live payment integration or server. P2 starts with multi-leg allocation and durable effect receipts.
+The deterministic bank is part of the in-process model. Replay recomputes these fixed simulated inputs and checks the saved journal, without external dispatch. Resume verifies the entire short run before loading a checkpoint. The schema supports one seat, two roles and an immediate successful capture. There is no crash-safe storage, live payment integration or server.
+
+## P2 · Booking integrity
+
+Run `PROPTEST_CASES=1024 sh scripts/check.sh` then `target/debug/meridian recovery --dir runs/connecting`. Two travelers hold 12A and 12B on DTW–SEA and unassigned capacity on SEA–HND. The seven and two free units drop to five and zero. Capture succeeds but its reply is lost. At expiry both units on the second leg remain committed in PAYMENT_REVIEW. Restart recovers CONFIRMED with reference 41. A second invocation leaves the eight-record journal unchanged.
+
+Linux x86_64 with Rust 1.90.0 passed the complete check script including 14 Rust tests, Clippy, formatting, WASM compilation, the P1 oracle and 54 restores. The property test ran 1,024 traces of up to 119 operations with retry and invariant checks after each step. No failing seeds. All nine prefixes of the recovery trace converge. A subprocess exited after sync and before application at each of eight writes. Each restart produced one confirmation. The suite also covers an unfinished tail, metadata corruption, version rejection, exclusive locking, provider conflicts, repricing, three legs, a downgrade, cancellation and an atomic replacement.
+
+### Local Criterion baseline
+
+Run `cargo bench --locked -p meridian-world --bench booking`. Ten samples per workload, 500 ms warmup and two-second target. These measurements include fixture construction in memory and exclude journal I/O, networks and service concurrency.
+
+| Workload | Events and queue | Estimate and interval |
+|---|---|---|
+| World Seat 12A, first case | Five scheduled frames, queue drains from five to zero | 60.53 µs per run (58.28–65.24), 82.6k frames/s |
+| Isolated two-leg writer | 10,000 distinct requests then 20 winning retries, delivered one at a time with no backlog or expiry | 12.65 ms per batch (10.90–14.64), 790k initial attempts/s including retry cost |
+| Lost reply | Six airline commands and two bank records, peak one pending effect | Recovery tested separately |
+
+`target/debug/meridian contention` returned 20 distinct wins, 20 replayed receipts and 20 allocations on each leg. The first exploratory batch measured 9.54 ms. Host variability and the small active set preclude a capacity prediction. The writer scans bookings and retains receipts without compaction.
+
+Untested failure modes include host power loss, filesystem or controller failure, missing complete suffixes, independent bank outages, split brain and distributed failover. No live payments, mobile builds or browser runtime tests. See [decision 0002](decisions/0002-itinerary-journal.md).
+
+Next, P3 can bind the shared reducer to native and browser clients. P4 can independently build the synthetic network week and disruption policy.

@@ -1,4 +1,5 @@
 //! Immutable local run directories and replay verification.
+mod host;
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};
 use meridian_world::*;
@@ -15,6 +16,11 @@ struct Args {
 }
 #[derive(Subcommand)]
 enum Op {
+    Recovery {
+        #[arg(long)]
+        dir: PathBuf,
+    },
+    Contention,
     Run {
         #[arg(long)]
         scenario: PathBuf,
@@ -166,6 +172,8 @@ impl Run {
 }
 fn main() -> Result<()> {
     match Args::parse().op {
+        Op::Recovery { dir } => host::demo(&dir)?,
+        Op::Contention => println!("{}", serde_json::to_string(&connecting::contenders())?),
         Op::Run {
             scenario,
             case,
