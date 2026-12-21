@@ -107,6 +107,21 @@ pub fn simulate(server: String, request: String) -> String {
     serde_json::to_string(&dispatch(&server, &request)).unwrap()
 }
 
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn experiment_manifest(study: &str) -> Result<String, String> {
+    meridian_world::experiment::template(study)
+        .map(str::to_owned)
+        .map_err(|e| e.to_string())
+}
+
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn experiment(manifest: &str) -> Result<String, String> {
+    let report = meridian_world::experiment::Manifest::parse(manifest)
+        .and_then(|m| m.run_local())
+        .map_err(|e| e.to_string())?;
+    serde_json::to_string(&report).map_err(|e| e.to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

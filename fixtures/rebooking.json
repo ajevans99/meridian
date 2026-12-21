@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "dataset_id": "dtw-synthetic-rebooking-v1",
+  "study": "Rebooking",
+  "mode": "Fixed-set counterfactual",
+  "fork_minute": 5489,
+  "horizon_minute": 7200,
+  "hypothesis": "Assignment reduces total passenger delay after the Detroit storm.",
+  "population": "Six disrupted parties at DTW",
+  "pool": {
+    "travelers": [
+      {"id": 1, "route": "SEA-DTW-JFK", "cabin": "economy", "cohort": "solo", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 2, "route": "SEA-DTW-JFK", "cabin": "economy", "cohort": "family", "party": 2, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 3, "route": "SEA-DTW-JFK", "cabin": "economy", "cohort": "family", "party": 2, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 4, "route": "DTW-MSP", "cabin": "economy", "cohort": "solo", "party": 1, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 5, "route": "DTW-MSP", "cabin": "economy", "cohort": "family", "party": 2, "tenure": 0, "spend": 0, "activity": 0},
+      {"id": 6, "route": "DTW-MSP", "cabin": "economy", "cohort": "family", "party": 2, "tenure": 0, "spend": 0, "activity": 0}
+    ],
+    "seat_budget": 12
+  },
+  "cohort_fields": [
+    "route",
+    "cabin",
+    "cohort"
+  ],
+  "tie_break": "Ascending traveler ID, then earliest arrival, then leg ID",
+  "policy_version": 1,
+  "baseline": "Greedy",
+  "candidate": "Assignment",
+  "baseline_protected_seats": 0,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "replication_unit": "One paired world seed",
+  "stopping_rule": "All declared seeds once per sensitivity",
+  "sensitivities": [
+    100
+  ],
+  "sensitivity_unit": "Fixed scenario",
+  "metric_definitions": {
+    "delay_minutes": "Total passenger delay in minutes",
+    "stranded_24h": "Passengers stranded over 24 hours",
+    "overnight": "Passengers staying overnight",
+    "household_splits": "Split households",
+    "cost_cents": "Recovery cost in USD cents",
+    "p50_minutes": "Median passenger delay in minutes",
+    "p95_minutes": "95th percentile passenger delay in minutes"
+  },
+  "primary_outcome": "delay_minutes",
+  "guardrails": [
+    {
+      "metric": "stranded_24h",
+      "min_difference": -10,
+      "max_difference": 0
+    },
+    {
+      "metric": "household_splits",
+      "min_difference": 0,
+      "max_difference": 0
+    },
+    {
+      "metric": "overnight",
+      "min_difference": -10,
+      "max_difference": 0
+    }
+  ],
+  "limits": {
+    "max_seeds": 1024,
+    "max_workers": 8
+  },
+  "evidence": [
+    "decisions",
+    "metrics",
+    "paired differences"
+  ],
+  "provenance": "Synthetic inputs and simulated outcomes. Policy effects are hypotheses."
+}

@@ -1,5 +1,11 @@
 # Meridian progress · 2026-12-21
 
+## P6 · Policy Lab
+
+[Follow the displaced party](experiments.md) and compare three synthetic policy pairs. Workspace checks passed with 39 Rust tests. Chromium matched native reports, imported 64 pricing seeds and passed the existing gallery checks. The upgrade and pricing candidates missed guardrails. [Decision](decisions/0006-paired-experiments.md).
+
+Next, exercise the P7 connected host separately. Keep annual comparisons gated on history quality.
+
 ## P3 · Shared clients and Booking Lab
 
 [Run the demos](booking-lab.md) and [review the decision](decisions/0003-client-lab.md). The same lost-response trace reached selected → pending → unknown → pending → confirmed with identical state and effect payloads across native Rust, Swift 6 with SQLite and UniFFI on Linux, and Chromium with IndexedDB and WASM. Each client exercised ten interruption points, a competing purchase and session loss. A temporary verification-required stage failed Swift and TypeScript exhaustiveness and both coverage checks. The browser matched all 45 P1 frames and loaded 15 events from P4’s traveler 1 on day index 3.

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "dataset_id": "dtw-synthetic-upgrades-v1",
+  "study": "Upgrades",
+  "mode": "Fixed-set counterfactual",
+  "fork_minute": 5399,
+  "horizon_minute": 5500,
+  "hypothesis": "Higher tenure weight increases combined tenure among upgrade recipients.",
+  "population": "Eight eligible DTW–SEA travelers, veteran at six years",
+  "pool": {
+    "travelers": [
+      {"id": 1, "route": "DTW-SEA", "cabin": "economy", "cohort": "recent", "party": 1, "tenure": 1, "spend": 38, "activity": 9},
+      {"id": 2, "route": "DTW-SEA", "cabin": "economy", "cohort": "veteran", "party": 1, "tenure": 10, "spend": 8, "activity": 5},
+      {"id": 3, "route": "DTW-SEA", "cabin": "economy", "cohort": "recent", "party": 1, "tenure": 3, "spend": 25, "activity": 10},
+      {"id": 4, "route": "DTW-SEA", "cabin": "economy", "cohort": "veteran", "party": 1, "tenure": 7, "spend": 20, "activity": 9},
+      {"id": 5, "route": "DTW-SEA", "cabin": "economy", "cohort": "veteran", "party": 1, "tenure": 9, "spend": 5, "activity": 2},
+      {"id": 6, "route": "DTW-SEA", "cabin": "economy", "cohort": "recent", "party": 1, "tenure": 2, "spend": 26, "activity": 10},
+      {"id": 7, "route": "DTW-SEA", "cabin": "economy", "cohort": "veteran", "party": 1, "tenure": 12, "spend": 4, "activity": 4},
+      {"id": 8, "route": "DTW-SEA", "cabin": "economy", "cohort": "recent", "party": 1, "tenure": 4, "spend": 12, "activity": 6}
+    ],
+    "seat_budget": 3
+  },
+  "cohort_fields": [
+    "route",
+    "cabin",
+    "cohort"
+  ],
+  "tie_break": "Ascending traveler ID",
+  "policy_version": 1,
+  "baseline": {
+    "Loyalty": {
+      "tenure_weight": 1
+    }
+  },
+  "candidate": {
+    "Loyalty": {
+      "tenure_weight": 8
+    }
+  },
+  "baseline_protected_seats": 0,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "replication_unit": "One paired world seed",
+  "stopping_rule": "All declared seeds once per sensitivity",
+  "sensitivities": [
+    100
+  ],
+  "sensitivity_unit": "Fixed scenario",
+  "metric_definitions": {
+    "tenure_years_awarded": "Total tenure years among recipients",
+    "awards": "Upgraded travelers",
+    "spend_awarded": "Combined recipient spend in hundreds of USD",
+    "activity_awarded": "Combined recent segments among recipients"
+  },
+  "primary_outcome": "tenure_years_awarded",
+  "guardrails": [
+    {
+      "metric": "awards",
+      "min_difference": 0,
+      "max_difference": 0
+    },
+    {
+      "metric": "activity_awarded",
+      "min_difference": -5,
+      "max_difference": 100
+    }
+  ],
+  "limits": {
+    "max_seeds": 1024,
+    "max_workers": 8
+  },
+  "evidence": [
+    "decisions",
+    "metrics",
+    "paired differences"
+  ],
+  "provenance": "Synthetic inputs and simulated outcomes. Policy effects are hypotheses."
+}
