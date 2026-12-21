@@ -18,6 +18,7 @@ Use with [ARCHITECTURE.md](ARCHITECTURE.md). This is a proposed backlog. Command
 | P6 · Experiments | P4, P3 for UI | A paired rebooking study, fixed-set upgrade study and pricing sensitivity report. Annual claims require P5. |
 | P7 · Connected runtime | P2, P3 for client tests | Authoritative API, durable retry and reconnect. Simulation stays independent. |
 | P8 · Scale and resilience | P5, P6, P7 | Benchmarks, failover tests, operational dashboards and a documented scale decision. |
+| P9 · Meridian Studio | P3, P8 measurement baseline | Inspect and rewind the same checkout on web and live native iOS. Measure the cost of running it on Ithaca. |
 
 ### How to execute
 
@@ -283,7 +284,39 @@ Keep one writer when it meets measured objectives with documented headroom. If i
 
 Deliver a benchmark report, failure timeline, restoration drill, operational runbooks, release and rollback conditions, and a decision record. Label targets met, missed or untested individually. Run alternative policies only in shadow mode against synthetic live traffic until the comparison and safety reviews are complete.
 
-## 11. Evidence for every Codex change
+## 11. P9 · Meridian Studio
+
+Next product goal after P8. Open a story in the browser, compare actual SwiftUI and web views, and explain what happened to a passenger. Start with the simulated P3 Booking Lab. Exclude the connected host and production credentials.
+
+### P9.1 · Measure the Mac host first
+
+Build a Swift command-line harness before the menu bar UI. Create a disposable simulator by UDID on a local Mac or Ithaca. Boot without opening Simulator.app, install a trusted Booking Lab build, run the lost-response story, capture a settled frame and tear down only owned devices. Recover abandoned leases after a crash. Keep host protections enabled.
+
+Run a two-by-two experiment on the same device model, runtime, Xcode, app and trace. Compare stock and [SimSlim](https://github.com/MobAI-App/simslim) profiles, each with streaming off and on. Pin tool revisions and preserve the profile. Use fresh devices, alternate run order, repeat cold launches and measure warm story switches separately. Start with one device. Increase concurrency only while host memory pressure and CI capacity allow.
+
+- Record settled and peak process-tree physical footprint, helper footprint separately, host memory pressure, swap delta, CPU, encoder utilization where available, and CI workload overlap. Avoid summed RSS.
+- Measure time to first usable frame, idle traffic over 60 seconds, active bitrate, dropped frames and p50/p95 input-to-visible latency. Use browser timestamps for both ends of a visible test transition. Record sample counts and network conditions.
+- Check stock against slim for matching snapshots, action availability, accessibility, keyboard entry, backgrounding, termination, resume and checkout recovery. Retain stock as the reference for release evidence. Disable slim for unverified runtime versions or failing stories.
+
+### P9.2 · Ship one live session
+
+Build a SwiftUI menu bar app showing the active story, controller, device, resource use and a local Stop button. Start with one exclusive controller and read-only observers. Pair locally, expire capabilities and refuse arbitrary shell commands or uploaded builds. Keep the service isolated from public PR execution. Use self-hosted infrastructure only.
+
+Evaluate [simbeam-control](https://github.com/kei-sidorov/simbeam-control) as a replaceable child process. Probe capture and input on every supported Xcode version. Send H.264 over WebRTC directly to the browser with private signaling. Test gestures, cancellation, keyboard input, rotation, reconnection and recovery from a crashed helper. When unavailable, label screenshot mode explicitly and retain typed story controls. Never capture the host desktop.
+
+Cache settled native images by build, runtime, device, story, environment and revision. Browse without a simulator. On focus, lease a device and restore the story. Show live status only after the matching revision arrives. Bound frame queues, pause encoding for hidden viewers and request a keyframe on return. On idle expiry save a checkpoint, release the device and verify cleanup. Reuse a device across stories only after resetting isolated state.
+
+### P9.3 · Link the inspectors
+
+Generate versioned inspection messages from Rust. Add development-only adapters to TCA and the TypeScript store. Use separate identical synthetic worlds and the same scripted clock and provider results. Mirror semantic intents from the controlling client once. Never feed echoed events back as inputs. Keep local presentation edits separate and label unreachable visual overrides.
+
+Correlate actions, effects, checkpoints and rendered frames with session, generation and sequence IDs. Reject stale replies after restore. Pause on the first semantic mismatch. Save a minimal reproducible trace with independent expectations. Require exhaustive platform handlers and a registered story per booking stage. Export synchronized captured frames and parity results for offline PR review.
+
+### Gate and evidence
+
+Select 12A, buy, lose the reply, terminate, restore and recover one confirmed purchase in each isolated world. Rewind before the failure and branch to a successful reply. Verify no duplicate purchase, no stale frame after restore and no surviving owned simulator after session expiry. Publish the stock comparison and any missing macOS evidence before choosing a default profile or pool size.
+
+## 12. Evidence for every Codex change
 
 **Finish the assigned scope with evidence that another developer can reproduce.** Update the ledger on the implementation branch. Keep hypotheses, measurements and unresolved choices separate.
 
