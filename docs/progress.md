@@ -1,5 +1,13 @@
 # Meridian progress · 2026-12-21
 
+## P3 · Shared clients and Booking Lab
+
+[Run the demos](booking-lab.md) and [review the decision](decisions/0003-client-lab.md). The same lost-response trace reached selected → pending → unknown → pending → confirmed with identical state and effect payloads across native Rust, Swift 6 with SQLite and UniFFI on Linux, and Chromium with IndexedDB and WASM. Each client exercised ten interruption points, a competing purchase and session loss. A temporary verification-required stage failed Swift and TypeScript exhaustiveness and both coverage checks. The browser matched all 45 P1 frames and loaded 15 events from P4’s traveler 1 on day index 3.
+
+A local headless Chromium 141 run on a shared Linux host measured first contentful paint at 428 ms and Lab readiness at 604 ms. Release WASM was 177,662 bytes for the passenger core and 478,409 bytes for the simulator. Across 10,000 calls a 222-byte combined request and response averaged 34.81 µs per round trip including copying, serialization and transition work. These are local observations. The [browser recording](evidence/checkout.mp4) covers the lost reply, relaunch and account recovery. SwiftUI simulator verification needs macOS. P4 can feed the local Explorer and P7 can replace the isolated transport after integration.
+
+## P0 and P1
+
 P0 workspace and P1 Seat 12A are implemented locally. Run `sh scripts/check.sh` with Python 3 and rustup. Linux x86_64, Rust 1.90.0. Cargo formatting, Clippy with warnings denied, workspace checks and tests, direct dependency checks and the portable core WASM check passed. No iOS build or browser integration attempted.
 
 The independent Python checker matched nine cases and 45 frames. Four wins for Maya and five for Leo. Nine captures and five voids. Changing the deadline comparison to allow equality caused the strict-expiry test to fail. The mutation was reversed. All 54 checkpoint continuations reproduced the same artifacts excluding manifest metadata. Edited checkpoint, schema and missing journal row tests all rejected invalid input.

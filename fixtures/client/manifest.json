@@ -1,0 +1,69 @@
+{
+  "wire": 1,
+  "snapshot": 2,
+  "readableSnapshots": [
+    1,
+    2
+  ],
+  "enums": {
+    "Stage": [
+      "browsing",
+      "selected",
+      "pending",
+      "unknown",
+      "confirmed",
+      "offline",
+      "expired",
+      "declined",
+      "stale",
+      "conflict",
+      "unsupported",
+      "reauthenticate"
+    ],
+    "Intent": [
+      "select",
+      "buy",
+      "lost",
+      "resume",
+      "background",
+      "signIn",
+      "localLoss",
+      "offline"
+    ],
+    "Operation": [
+      "purchase",
+      "query",
+      "recover"
+    ],
+    "ResultCode": [
+      "confirmed",
+      "missing",
+      "expired",
+      "declined",
+      "stale",
+      "conflict"
+    ]
+  },
+  "fields": {
+    "Request": {
+      "version": "u8",
+      "operation": "Operation",
+      "id": "String"
+    },
+    "Reply": {
+      "version": "u8",
+      "id": "String",
+      "result": "ResultCode"
+    },
+    "Screen": {
+      "snapshot": "String",
+      "stage": "Stage",
+      "draft": "String",
+      "effect": "Option<Request>"
+    },
+    "LabResult": {
+      "server": "String",
+      "reply": "Reply"
+    }
+  }
+}

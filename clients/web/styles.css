@@ -1,0 +1,33 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#102940;background:#f2f5f8;--teal:#016c63;--line:#dce4ea}
+*{box-sizing:border-box}body,h1,h2,p,ol{margin:0}header{background:#0b2136;color:white}
+.bar,main{max-width:1060px;margin:auto;padding:0 24px}.bar,.row,.controls,nav,.brand,.settings,.booking-controls{display:flex;align-items:center;gap:12px}
+.row,.bar{justify-content:space-between}.brand{letter-spacing:-.6px;font-size:21px;font-weight:750;gap:6px}.brand span{font-weight:400}
+nav a{padding:22px 10px 18px;color:#cfdae6;border-bottom:4px solid transparent}nav a[aria-current]{color:white;border-color:#56dfcd}
+a{color:var(--teal);font-weight:650;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+.tag,.eyebrow{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.5px;color:var(--teal)}
+.tag{color:#86e6d8;font-size:11px;border:1px solid #416572;padding:5px 12px;border-radius:20px}
+main{padding-top:34px;padding-bottom:50px}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1.7px;line-height:1.2;margin:6px 0 9px}
+h2,.booking-status{font-size:20px;font-weight:700;letter-spacing:-.5px;color:#132e48}p,.row span{color:#4b6174}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+article{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:20px;box-shadow:0 4px 12px #10294005}
+button,select,input{font:inherit;font-weight:620;font-size:15px;cursor:pointer;min-height:44px;border:1px solid #c6d3df;background:#fff;color:#16334c;padding:8px 14px;border-radius:9px}
+button:hover,select:hover{background:#edf3f7}button:disabled{opacity:.45;cursor:default}button.primary,.booking-controls button:first-child{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #ca5900;outline-offset:3px}
+ol{padding:0;list-style:none}#steps{margin:16px 0}
+#steps button{display:flex;align-items:center;width:100%;padding:10px 12px;gap:16px;border:1px solid transparent;text-align:left}
+#steps button[aria-current]{background:#e3f7f2;color:#005d56;border-color:#9ddbd1}
+#steps button:before{content:"";width:10px;height:10px;border-radius:50%;background:#d9e3ed}
+#steps button[aria-current]:before{background:var(--teal);box-shadow:0 0 0 4px #b4e9dd}
+time{font:14px monospace;color:#536b7e}.controls{gap:8px}.controls button{flex:1;padding:8px 4px}
+.cabin{text-align:center}.cabin .row{font-size:14px}
+.plane{background:#f2f6fa;margin:17px 0;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.seats{display:grid;grid-template-columns:repeat(3,1fr) 24px repeat(3,1fr);gap:9px;border-inline:3px double #c0ceda;padding:22px 18px}
+.seats i{font:600 12px/38px system-ui;font-style:normal;color:#617587;width:32px;height:38px;border-radius:8px;background:#dbe4eb;border-bottom:4px solid #c2cfda}
+.seats .aisle{background:none;border:0;width:auto}.seats .target{background:var(--teal);border-color:#00443e;color:white}.seats .held{background:#ffda86;color:#543900;border-color:#e5b34d}.seats .open{background:white;color:var(--teal);border:2px dashed}
+#reason{font-size:15px;margin-top:5px}.settings{margin-top:14px;gap:20px}
+label{font-size:14px;font-weight:600}select,input{display:block;margin-top:6px;width:100%}.settings label{min-width:165px}
+#comparison{background:#edf5f8;border-radius:10px;padding:12px 18px;flex:1;font-size:15px}
+#checkout,#explorer{max-width:780px;margin:auto}#booking{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.booking-details{margin:8px 0 24px}.booking-controls{flex-wrap:wrap}#summary{margin-top:20px}#events li{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:780px){.tag{display:none}.grid{display:block}.settings{flex-wrap:wrap}.settings label{min-width:120px;flex:1}#comparison{flex-basis:100%}.bar{flex-wrap:wrap;gap:0;padding-top:12px}nav{gap:5px}nav a{padding:12px 6px}article{padding:16px}main{padding:20px 12px}.seats{gap:5px;padding:15px 10px}.controls button{font-size:14px}.row span{font-size:13px}.seats i{width:27px}}
+#booking details{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}summary{cursor:pointer;font-weight:600}
