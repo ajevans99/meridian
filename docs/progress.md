@@ -4,6 +4,14 @@
 
 The [P9 plan](../IMPLEMENTATION_PLAN.md#11-p9--meridian-studio) starts with a disposable simulator on Ithaca. Compare stock and slim profiles with and without streaming before choosing a pool size. The intended demo rewinds a lost checkout across native iOS and web. No Mac measurements have been collected for this plan.
 
+## P8 · Resilience and performance
+
+Starting from merged main 9550064, the [capacity review](performance.md) measures the writer, search and World separately, contrasts durable batches and admission limits, and repeats a scaled regional outage. The [restoration exercise](recovery.md) preserved nine acknowledged decisions through process loss, old-leader fencing, a torn transfer and injected storage failure. The runtime library exposes the same feed and store to the test binaries. The connected contract and P7 storage format are unchanged. No real traffic or provider dispatch was enabled.
+
+Local Linux verification passed 61 Rust tests, formatting, Clippy, workspace edges, WASM check, 54 restores and the connected process suite including live metric validation. The release profile, regional, drill and load commands in the linked reports all exited successfully. These experiments record aggregate distributions and event counts without passenger data. External regions, production-scale hardware and registered Meridian runners were unavailable. [Runner setup](runners.md) covers the two dedicated destinations.
+
+Next, [index expiry and active seat claims](decisions/0008-capacity.md), then repeat the growing workload and measure bounded group commit in shadow mode. Require fresh replicas and independent-host recovery before raising the traffic budget.
+
 ## P9.3 · Linked Booking Lab inspectors
 
 Starting at `d46e155`, added [Studio v1 and the linked demonstration](studio-inspector.md) in the Lab, Swift and web clients. Run `python3 scripts/studio_link.py` after both Lab builds. The [Linux results](evidence/studio.json) show the same eight frames in Swift/SQLite and Chromium/WASM. After reply loss the original purchase was queried once. Rewind restored the selected seat and empty authority, then a new branch confirmed on direct delivery.
@@ -96,4 +104,72 @@ Next, P5 can begin source normalization and calibration. The small synthetic wee
 
 Reproduce the [annual trial](data-calibration.md#annual-results) or [rebuild February](history-data.md). Workspace checks passed, including 39 Rust tests. Independent DuckDB audits checked capacity, rotations, 10,341 connections and ledger totals. The resource interruption tests resumed under larger limits. Serial and two-worker years matched. [Decision](decisions/0005-dtw-history.md).
 
-The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Next, reserve independent market observations before revising the model. Controlled studies can proceed independently. Keep annual policy claims blocked.
+The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Independent market observations are still needed for validation. Controlled studies can proceed independently. Keep annual policy claims blocked.
+
+The opt-in [seasonal transfer trial](data-calibration.md#seasonal-transfer) reduced seed 42 occupancy MAE from 5.82 to 4.18 percentage points and misses from 14 to two. Both additional seeds improved. Catchment transfer helped, while duration transfer worsened all three comparisons. The [decision](decisions/0005c-season-transfer.md) keeps both profiles exploratory. Workspace checks passed, including 42 Rust tests and 54 restores. The annual comparisons reproduced February exactly. Next, validate the proxy on additional markets and collect independent season-specific traffic.
+
+## P9.1 · Studio Host matrix
+
+Starting at 1a79c27, the single stock smoke run now also supports a [serial matrix](../tools/studio-host/README.md) via `studio-host matrix CONFIG NEW_DIRECTORY`. Version 1 requires an explicitly qualified runtime for slim. The original measure and lease recovery commands still work. No client protocol or database migration is involved. To roll back, recover any outstanding cell with its own lease and use the stock command.
+
+For synthetic 12A, compare the lost reply, terminated app, restored confirmation and subsequent warm recovery across fresh devices. The harness retains stock references, timestamps and sample counts, and halts on missing evidence or parity drift. Live PNG overhead includes local browser automation. The experiment excludes WebRTC and hosted runners.
+
+Linux x86_64, Swift 6.0.3 and Rust 1.90.0, all exit 0:
+
+- In tools/studio-host, `swift build -c release`, `swift test` (11 tests including profile order, incomplete browser evidence, probe failure, interrupted create and ownership), `STUDIO_CHROMIUM=/usr/bin/chromium python3 -m unittest -v` (6 tests including synthetic browser paint, SQLite observation and sample aggregation).
+- At the root, `bash scripts/check.sh` (56 Rust tests passed, 1 ignored, 54 restores, fixture, boundaries, formatting, Clippy and WASM), `SQLITE_PREFIX=/workspace/sqlite/usr clients/apple/test-host.sh` (Swift/Rust trace agreement, SQLite restart and exhaustiveness mutation).
+
+Next P9.1 evidence requires an isolated Mac. No Xcode, SimSlim, Appium simulator session, Mac timings, real parity comparison or post-crash device inventory was available here. Publish the redacted stock and slim results and remaining gaps before choosing a profile or capacity. P9.2 can separately probe live transport.
+
+## P9.2 · One local Studio session
+
+Starting at PR #12 head `21cde11`, [Studio Stream](studio-stream.md) now
+connects the existing v3 Swift adapter to a SwiftUI menu, a local signaling
+service and a browser. The debug simulator launch path acknowledges a story
+revision. No Rust, connected host, workflow or public booking contract changed.
+See [decision 0008](decisions/0008-studio-stream.md).
+
+**Demo** — Pair locally and choose **Restore · recover**. The controller
+starts a disposable stock simulator and the observer can watch. The script
+buys 12A with a lost reply, terminates and resumes. A mismatched helper digest
+keeps the scripted controls available in Screenshot mode. After idle release,
+select a saved image and focus it to restore the checkpoint. This is the Mac
+acceptance procedure. The Linux test pattern does not establish an iOS result.
+
+**Recovery and limits** — A new display handshake invalidates the old peer.
+The browser checks the launch revision and decoded size. A fresh attachment
+rejects queued input. Client and world SQLite files stay outside Git under a
+build/runtime/device/environment/story/revision key. Roll back by stopping
+the service and using the adapter alone. No booking schema migration is
+required. Observer labels, device, mode and per-process usage are local.
+No credentials, SDP, raw input or images belong in logs. Performance and
+stock/slim overhead are unmeasured.
+
+**Linux checks** — From `tools/studio-stream`, `swift test` passed four
+adapter tests and `swift build -c release` passed with Swift 6.1.2. Only
+the non-macOS entry point and the real bridge compiled on Linux. Swift
+frontend parsing of the macOS menu and debug simulator app passed. From
+`host`, `node --check studio.js` passed.
+`python -m unittest -v` passed seven synthetic tests on Python 3.12. The
+aiortc receiver decoded 320×640 H.264 through the Swift bridge before and
+after killing the child, hiding all viewers and reconnecting. Tests also
+covered replay, stale input, key and gesture mapping, rotation, Stop during
+boot, cache restoration and cleanup ownership. Chromium verified a second
+read-only viewer, reload and [screenshot controls](studio-fallback.png)
+using an FFmpeg pattern.
+
+From the root, `bash scripts/check.sh` exited 0. Seat 12A fixtures,
+package boundaries, formatting, Clippy, 56 Rust tests, WebAssembly and
+54 restores plus fork, tamper, immutability and timing checks passed.
+`SQLITE_PREFIX=/workspace/sqlite/usr bash clients/apple/test-host.sh`
+exited 0 with matching Swift/Rust traces, SQLite interruption recovery
+and expected rejection of a new unhandled stage. The prefix points to a
+local extraction of Debian's SQLite development package.
+
+**Missing evidence** — `python probe_browser.py` exited 1 waiting for Live
+after 30 seconds. Managed Chromium disables non-proxied UDP and yielded
+no ICE candidates. No protection was changed. Next for P9.2, run the
+browser probe and [Mac matrix](studio-stream.md#required-mac-verification)
+on a trusted host. Menu startup, Xcode capture and HID, actual frame timing,
+checkpoint restore and simulator deletion still need Mac evidence. P9.1
+measurements and P9.3 parity remain separate.

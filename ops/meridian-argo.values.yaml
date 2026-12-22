@@ -1,0 +1,7 @@
+# Install as a separate release in the dedicated Meridian runner namespace.
+# Provision this secret in that namespace before deploying the scale set.
+githubConfigUrl: https://github.com/ajevans99/meridian
+githubConfigSecret: meridian-arc-auth
+runnerScaleSetName: meridian-argo
+minRunners: 0
+maxRunners: 1

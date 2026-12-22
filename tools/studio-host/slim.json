@@ -1,0 +1,5 @@
+{
+  "name": "Meridian Booking Lab",
+  "description": "Keep Settings search for synthetic keyboard parity",
+  "except": ["search"]
+}

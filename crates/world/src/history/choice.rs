@@ -58,12 +58,17 @@ impl Intent {
 
 // Stratify the same draw into three equal bands in V1 destination order.
 // Equal weights preserve every old choice, including with the V2 profile.
-fn destination(home: u8, roll: u64, profile: Option<[u16; 2]>) -> u8 {
+fn destination(home: u8, roll: u64, profile: Option<[u16; 2]>, transfer: Option<Proxy>) -> u8 {
     let first = (home + 1) % 4;
     let second = (home + 2) % 4;
     let third = (home + 3) % 4;
     let [sea, msp] = profile.unwrap_or([10000; 2]);
-    let weight = |airport: u8| u64::from([10000, sea, msp, 10000][usize::from(airport)]);
+    let jfk = match transfer {
+        Some(Proxy::Sea) => sea,
+        Some(Proxy::Msp) => msp,
+        None => 10000,
+    };
+    let weight = |airport: u8| u64::from([10000, sea, msp, jfk][usize::from(airport)]);
     let sum = weight(first) + weight(second) + weight(third);
     let position = ((roll % 3) * sum + (roll / 3) % sum) / 3;
     if position < weight(first) {
@@ -79,11 +84,12 @@ impl History {
     fn proposals(&self, workers: usize) -> Result<Vec<Intent>> {
         let d = self.day;
         let day_key = (d - START + 1) as u32;
-        let intensity = calendar::intensity(d).min(if self.config.profile_v2.is_some() {
-            135
-        } else {
-            260
-        });
+        let intensity = match (self.config.seasons_v3, calendar::intensity(d)) {
+            (Some([base, _]), 100) => u64::from(base),
+            (Some([_, peak]), _) => u64::from(peak),
+            (None, scale) if self.config.profile_v2.is_some() => scale.min(135),
+            (None, scale) => scale,
+        };
         let generate = |offset: usize, group: &[Household]| {
             let mut batch = Vec::new();
             for (idx, h) in group.iter().enumerate() {
@@ -104,7 +110,12 @@ impl History {
                 let to = if h.location != h.home {
                     h.home
                 } else {
-                    destination(h.home, roll(5), self.config.profile_v2)
+                    destination(
+                        h.home,
+                        roll(5),
+                        self.config.profile_v2,
+                        self.config.proxy_v3,
+                    )
                 };
                 let business = roll(6) % 100 < if h.frequent { 75 } else { 15 };
                 let days = if business || h.location != h.home {
@@ -433,14 +444,19 @@ mod tests {
         for home in 0..4 {
             for r in 0..90000 {
                 let old = ((u64::from(home) + 1 + r % 3) % 4) as u8;
-                assert_eq!(destination(home, r, None), old);
-                assert_eq!(destination(home, r, Some([10000; 2])), old);
+                assert_eq!(destination(home, r, None, None), old);
+                assert_eq!(destination(home, r, Some([10000; 2]), None), old);
             }
         }
         let mut counts = [0; 4];
         for r in 0..75000 {
-            counts[destination(0, r, Some([9000, 6000])) as usize] += 1;
+            counts[destination(0, r, Some([9000, 6000]), None) as usize] += 1;
         }
         assert_eq!(counts, [0, 27000, 18000, 30000]);
+        let mut counts = [0; 4];
+        for r in 0..63000 {
+            counts[destination(0, r, Some([9000, 6000]), Some(Proxy::Msp)) as usize] += 1;
+        }
+        assert_eq!(counts, [0, 27000, 18000, 18000]);
     }
 }

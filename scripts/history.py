@@ -15,16 +15,29 @@ parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--annual", action="store_true")
 parser.add_argument("--refit", action="store_true",
                     help="Fit V2 market weights and bound peaks at the summer level")
+parser.add_argument("--seasons", action="store_true",
+                    help="Extend V2 with nearest-spoke transfer and two seasonal rates")
+parser.add_argument("--fixed-calendar", action="store_true",
+                    help="Isolate market transfer by preserving V2 intensity levels")
+parser.add_argument("--duration-proxy", action="store_true",
+                    help="Use the alternative nearest-duration transfer with --seasons")
 parser.add_argument("--replicate", action="store_true",
-                    help="Compare V1 and V2 on two extra seeds after an annual refit")
+                    help="Compare the refit with its predecessor on two additional seeds")
 parser.add_argument("--binary", type=Path, default=Path("target/release/meridian"))
 args = parser.parse_args()
+if args.fixed_calendar and not args.seasons:
+    parser.error("--fixed-calendar requires --seasons")
+if args.duration_proxy and not args.seasons:
+    parser.error("--duration-proxy requires --seasons")
+if args.seasons and not args.refit:
+    parser.error("--seasons requires --refit")
 if args.replicate and not (args.annual and args.refit):
     parser.error("--replicate requires --annual --refit")
 args.out.mkdir(parents=True, exist_ok=False)
 results = {"profile": "dtw-v1", "measurements": {}}
 demand_bps = 10000
 profile_v2 = None
+seasons_v3 = None
 limits = {"wall-seconds": 180, "memory-mib": 512, "storage-mib": 1024}
 
 
@@ -60,6 +73,10 @@ def trial(name, start, end, agents=10000, workers=2, checkpoint=None, storm=True
         mode += ["--seed", str(seed)]
         if profile_v2:
             mode += ["--profile-v2", ",".join(map(str, profile_v2))]
+    if not checkpoint and seasons_v3:
+        mode += ["--seasons-v3", ",".join(map(str, seasons_v3))]
+        if args.duration_proxy:
+            mode.append("--duration-proxy")
     budget = dict(limits)
     if fault:
         budget.update(fault)
@@ -221,9 +238,57 @@ def fit_markets(targets):
     print("DTW market fit", profile_v2, flush=True)
 
 
+def fit_seasons():
+    # January 2023 has no preceding simulated December. October is a 31-day
+    # ordinary period with 30 days of burn-in, free of holiday and summer lifts.
+    global seasons_v3
+    targets = {1: {}, 7: {}}
+    for line in Path("fixtures/history/v1/t100.jsonl").read_text().splitlines():
+        row = json.loads(line)
+        route = row["origin"] + "-" + row["destination"]
+        if row["year"] == 2023 and row["month"] in targets and "JFK" not in route:
+            group = targets[row["month"]]
+            assert route not in group and row["seats"] >= 100
+            group[route] = row["boardings"] * 10000 // row["seats"]
+
+    selected = [100, 135]
+    scores = {}
+    for i, (reference, month, grid) in enumerate([
+        (1, 10, range(90, 111, 5)), (7, 7, range(115, 136, 5))
+    ]):
+        assert len(targets[reference]) == 4
+        errors = {}
+        for level in grid:
+            seasons_v3 = selected.copy()
+            seasons_v3[i] = level
+            errors[level] = 0
+            for seed in (11, 23, 37):
+                run = trial(f"season-{month}-{level}-{seed}",
+                            f"2023-{month-1:02}-01", f"2023-{month+1:02}-01",
+                            workers=1, seed=seed)
+                for route, target in targets[reference].items():
+                    seats, boarded = run["training_seats_boardings"][f"2023-{month:02}/{route}"]
+                    assert seats >= 100
+                    errors[level] += abs(boarded * 10000 // seats - target)
+        selected[i] = min(errors, key=lambda level: (errors[level], level))
+        scores[reference] = dict(simulated_month=month, total_absolute_error_bps=errors)
+
+    seasons_v3 = selected
+    results["profile"] = "dtw-v3"
+    results["seasons"] = dict(targets=targets, scores=scores, selected=selected,
+                              seeds=[11, 23, 37], transferred_from=run["config"]["proxy_v3"].upper())
+    print("DTW season fit", results["seasons"], flush=True)
+
+
 fit()
 if args.refit:
     fit_markets(results["fit"]["target_bps"])
+if args.fixed_calendar:
+    seasons_v3 = [100, 135]
+    results["profile"] = "dtw-v3-transfer-only"
+    results["seasons"] = dict(selected=seasons_v3)
+elif args.seasons:
+    fit_seasons()
 week = trial("storm", "2024-01-08", "2024-01-15")
 normal = trial("normal", "2024-01-08", "2024-01-15", storm=False)
 parallel = trial("serial", "2024-01-08", "2024-01-15", workers=1)
@@ -271,17 +336,31 @@ if args.annual:
         "baseline_id","canonical_digest","engine","config","international","classification",
         "quality","months","references","limits","warmup_days")}
     results["annual"]["boundaries"] = edges
+
+def by_spoke(run):
+    result = {}
+    for spoke in ("SEA", "MSP", "JFK"):
+        q = run["quality"]
+        errors = [r["absolute_error_bps"] for r in q["cells"] if spoke in r["route"]]
+        assert len(errors) == 24
+        result[spoke] = dict(mae_bps=sum(errors)//24,
+                             misses=sum(e > q["tolerance_bps"] for e in errors))
+    return result
+
+
 if args.replicate:
-    selected = profile_v2
+    selected = (profile_v2, seasons_v3)
+    control = (profile_v2 if args.seasons else None, None)
     results["replications"] = []
-    for seed in (143, 271):
-        for profile_v2 in (None, selected):
-            name = f"replicate-{seed}-v{2 if profile_v2 else 1}"
+    for seed in ((811, 923) if args.seasons else (143, 271)):
+        for profile_v2, seasons_v3 in (control, selected):
+            name = f"replicate-{seed}-v{3 if seasons_v3 else 2 if profile_v2 else 1}"
             run = trial(name, "2023-01-01", "2025-01-01", seed=seed)
             assert len(run["days"]) == 366 and run["warmup_days"] == 365
             results["replications"].append({
                 "seed": seed, "profile_v2": profile_v2, "digest": run["canonical_digest"],
                 "quality": {k: v for k, v in run["quality"].items() if k != "cells"},
+                **({"seasons_v3": seasons_v3, "spokes": by_spoke(run)} if args.seasons else {}),
             })
 (results_path := args.out / "evidence.json").write_text(json.dumps(results, indent=2)+"\n")
 print("Verified", results_path)
