@@ -23,7 +23,7 @@ if [[ "$suffix" == so ]]; then
     printf 'module SQLite3 [system] { header "%s/include/sqlite3.h" link "sqlite3" export * }\n' "$prefix" > "$out/sqlite/module.modulemap"
     flags+=(-I "$out/sqlite" -L "$prefix/lib/$(gcc -dumpmachine)")
 fi
-swiftc -swift-version 5 -L target/debug -Xlinker -rpath -Xlinker "$PWD/target/debug" \
+swiftc -D DEBUG -swift-version 5 -L target/debug -Xlinker -rpath -Xlinker "$PWD/target/debug" \
    "${flags[@]}" "$out"/meridian_*.swift "$apple"/Contract.swift "$apple"/Host/*.swift \
    "$apple"/Tests/HostTests.swift -o "$out/host-tests"
 "$out/host-tests" > "$out/swift.json"

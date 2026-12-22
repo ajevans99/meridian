@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "studio": "tsc -p tsconfig.studio.json",
     "check": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {

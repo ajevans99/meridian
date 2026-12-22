@@ -12,6 +12,14 @@ Local Linux verification passed 61 Rust tests, formatting, Clippy, workspace edg
 
 Next, [index expiry and active seat claims](decisions/0008-capacity.md), then repeat the growing workload and measure bounded group commit in shadow mode. Require fresh replicas and independent-host recovery before raising the traffic budget.
 
+## P9.3 · Linked Booking Lab inspectors
+
+Starting at `d46e155`, added [Studio v1 and the linked demonstration](studio-inspector.md) in the Lab, Swift and web clients. Run `python3 scripts/studio_link.py` after both Lab builds. The [Linux results](evidence/studio.json) show the same eight frames in Swift/SQLite and Chromium/WASM. After reply loss the original purchase was queried once. Rewind restored the selected seat and empty authority, then a new branch confirmed on direct delivery.
+
+Linux passed `bash scripts/check.sh` (56 Rust tests, one ignored standalone memory measurement, 54 restores), the Lab builds, `scripts/check-lab.py`, contract mutations, the original five-frame comparison, five existing inspector tests and five linked tests. An old response with the right purchase key failed after both restore and rewind. The first divergent snapshot stopped the run before purchase. Performance remains unmeasured.
+
+Next, run `STUDIO_LINK=1 bash clients/apple/simulator.sh` on a self-hosted Mac for P9.3. The debug simulator source passed syntax parsing only. TCA build, paired SwiftUI captures, iOS termination, stock comparison and simulator cleanup after expiry remain unverified. P9.1 and P9.2 still own host measurement and lease expiry.
+
 ## P7 · Connected checkout
 
 [Reproduce a lost checkout](connected.md) using the [single writer](decisions/0007-connected.md) and a fresh Swift session. The Linux run passed 54 Rust tests, 54 restores, four Swift tests and the connected fault suite. The separate [index swap measurement](search-index.md) peaked at 2,916 KiB. We checked dashboard queries against a live scrape without launching Grafana. The connected Swift package ran on Linux. The iOS simulator workflow covers the separate Booking Lab app.

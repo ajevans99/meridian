@@ -160,14 +160,31 @@ struct BookingLabApp: App {
         )
         store = Store(initialState: BookingFeature.State()) { BookingFeature(host: host) }
     }
-    var body: some Scene { WindowGroup { BookingView(store: store) } }
-}
-
-#Preview("Booking states") {
-    ScrollView {
-        ForEach([Stage.browsing, .selected, .pending, .unknown, .confirmed, .offline, .expired,
-                 .declined, .stale, .conflict, .unsupported, .reauthenticate], id: \.rawValue) { stage in
-            BookingCard(stage: stage, draft: "", send: { _, _ in })
+    var body: some Scene {
+        WindowGroup {
+            #if DEBUG && targetEnvironment(simulator)
+            if let id = ProcessInfo.processInfo.environment["MERIDIAN_STUDIO"],
+               id.count == 32, id.allSatisfy({ $0.isHexDigit }) {
+                StudioView(session: id)
+            } else {
+                BookingView(store: store)
+            }
+            #else
+            BookingView(store: store)
+            #endif
         }
     }
 }
+
+#if DEBUG
+#Preview("Studio booking stories") {
+    ScrollView {
+        ForEach(studioStories.indices, id: \.self) { index in
+            let (stage, story) = studioStories[index]
+            Text(story.hasPrefix("preview.") ? "Visual override · " + story : story)
+            BookingCard(stage: stage, draft: story.hasPrefix("preview.") ? "" : "12A", send: { _, _ in })
+                .disabled(true)
+        }
+    }
+}
+#endif
