@@ -112,3 +112,56 @@ Linux x86_64, Swift 6.0.3 and Rust 1.90.0, all exit 0:
 - At the root, `bash scripts/check.sh` (56 Rust tests passed, 1 ignored, 54 restores, fixture, boundaries, formatting, Clippy and WASM), `SQLITE_PREFIX=/workspace/sqlite/usr clients/apple/test-host.sh` (Swift/Rust trace agreement, SQLite restart and exhaustiveness mutation).
 
 Next P9.1 evidence requires an isolated Mac. No Xcode, SimSlim, Appium simulator session, Mac timings, real parity comparison or post-crash device inventory was available here. Publish the redacted stock and slim results and remaining gaps before choosing a profile or capacity. P9.2 can separately probe live transport.
+
+## P9.2 · One local Studio session
+
+Starting at PR #12 head `21cde11`, [Studio Stream](studio-stream.md) now
+connects the existing v3 Swift adapter to a SwiftUI menu, a local signaling
+service and a browser. The debug simulator launch path acknowledges a story
+revision. No Rust, connected host, workflow or public booking contract changed.
+See [decision 0008](decisions/0008-studio-stream.md).
+
+**Demo** — Pair locally and choose **Restore · recover**. The controller
+starts a disposable stock simulator and the observer can watch. The script
+buys 12A with a lost reply, terminates and resumes. A mismatched helper digest
+keeps the scripted controls available in Screenshot mode. After idle release,
+select a saved image and focus it to restore the checkpoint. This is the Mac
+acceptance procedure. The Linux test pattern does not establish an iOS result.
+
+**Recovery and limits** — A new display handshake invalidates the old peer.
+The browser checks the launch revision and decoded size. A fresh attachment
+rejects queued input. Client and world SQLite files stay outside Git under a
+build/runtime/device/environment/story/revision key. Roll back by stopping
+the service and using the adapter alone. No booking schema migration is
+required. Observer labels, device, mode and per-process usage are local.
+No credentials, SDP, raw input or images belong in logs. Performance and
+stock/slim overhead are unmeasured.
+
+**Linux checks** — From `tools/studio-stream`, `swift test` passed four
+adapter tests and `swift build -c release` passed with Swift 6.1.2. Only
+the non-macOS entry point and the real bridge compiled on Linux. Swift
+frontend parsing of the macOS menu and debug simulator app passed. From
+`host`, `node --check studio.js` passed.
+`python -m unittest -v` passed seven synthetic tests on Python 3.12. The
+aiortc receiver decoded 320×640 H.264 through the Swift bridge before and
+after killing the child, hiding all viewers and reconnecting. Tests also
+covered replay, stale input, key and gesture mapping, rotation, Stop during
+boot, cache restoration and cleanup ownership. Chromium verified a second
+read-only viewer, reload and [screenshot controls](studio-fallback.png)
+using an FFmpeg pattern.
+
+From the root, `bash scripts/check.sh` exited 0. Seat 12A fixtures,
+package boundaries, formatting, Clippy, 56 Rust tests, WebAssembly and
+54 restores plus fork, tamper, immutability and timing checks passed.
+`SQLITE_PREFIX=/workspace/sqlite/usr bash clients/apple/test-host.sh`
+exited 0 with matching Swift/Rust traces, SQLite interruption recovery
+and expected rejection of a new unhandled stage. The prefix points to a
+local extraction of Debian's SQLite development package.
+
+**Missing evidence** — `python probe_browser.py` exited 1 waiting for Live
+after 30 seconds. Managed Chromium disables non-proxied UDP and yielded
+no ICE candidates. No protection was changed. Next for P9.2, run the
+browser probe and [Mac matrix](studio-stream.md#required-mac-verification)
+on a trusted host. Menu startup, Xcode capture and HID, actual frame timing,
+checkpoint restore and simulator deletion still need Mac evidence. P9.1
+measurements and P9.3 parity remain separate.

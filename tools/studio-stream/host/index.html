@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian Studio · Booking Lab</title>
+  <link rel="stylesheet" href="/studio.css" />
+  <script type="module" src="/studio.js"></script>
+  <header>
+    <b>✈ &nbsp; Meridian Studio</b
+    ><span>iOS Simulator &nbsp; / &nbsp; Synthetic data</span>
+  </header>
+  <main>
+    <aside>
+      <small>BOOKING LAB</small>
+      <h1>Detroit to Seattle</h1>
+      <p id="role">Pairing…</p>
+      <button id="claim" disabled>Take control</button>
+      <button id="focus" disabled>Focus simulator</button>
+      <div id="cached" hidden>
+        <h2>Saved screenshots</h2>
+        <div></div>
+      </div>
+      <h2>Start a fresh story</h2>
+      <div id="stories">
+        <button disabled data-story="browse">Browse seats</button>
+        <button disabled data-story="select">Select 12A</button>
+        <button disabled data-story="lost">Buy · lose reply</button>
+        <button disabled data-story="recover">Restore · recover</button>
+      </div>
+      <p>
+        Each story starts on a clean device. Focus resumes your saved session.
+      </p>
+    </aside>
+    <section>
+      <div>
+        <strong id="status" role="status">Connecting…</strong>
+        <span id="revision"></span>
+      </div>
+      <figure>
+        <video
+          hidden
+          muted
+          autoplay
+          playsinline
+          tabindex="0"
+          aria-label="Booking Lab simulator"
+        ></video>
+        <img hidden alt="Last settled simulator screenshot" />
+        <p id="hint">Focus the simulator to capture this story.</p>
+      </figure>
+    </section>
+  </main>
+</html>
