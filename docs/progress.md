@@ -4,6 +4,14 @@
 
 The [P9 plan](../IMPLEMENTATION_PLAN.md#11-p9--meridian-studio) starts with a disposable simulator on Ithaca. Compare stock and slim profiles with and without streaming before choosing a pool size. The intended demo rewinds a lost checkout across native iOS and web. No Mac measurements have been collected for this plan.
 
+## P8 · Resilience and performance
+
+Starting from merged main 9550064, the [capacity review](performance.md) measures the writer, search and World separately, contrasts durable batches and admission limits, and repeats a scaled regional outage. The [restoration exercise](recovery.md) preserved nine acknowledged decisions through process loss, old-leader fencing, a torn transfer and injected storage failure. The runtime library exposes the same feed and store to the test binaries. The connected contract and P7 storage format are unchanged. No real traffic or provider dispatch was enabled.
+
+Local Linux verification passed 61 Rust tests, formatting, Clippy, workspace edges, WASM check, 54 restores and the connected process suite including live metric validation. The release profile, regional, drill and load commands in the linked reports all exited successfully. These experiments record aggregate distributions and event counts without passenger data. External regions, production-scale hardware and registered Meridian runners were unavailable. [Runner setup](runners.md) covers the two dedicated destinations.
+
+Next, [index expiry and active seat claims](decisions/0008-capacity.md), then repeat the growing workload and measure bounded group commit in shadow mode. Require fresh replicas and independent-host recovery before raising the traffic budget.
+
 ## P7 · Connected checkout
 
 [Reproduce a lost checkout](connected.md) using the [single writer](decisions/0007-connected.md) and a fresh Swift session. The Linux run passed 54 Rust tests, 54 restores, four Swift tests and the connected fault suite. The separate [index swap measurement](search-index.md) peaked at 2,916 KiB. We checked dashboard queries against a live scrape without launching Grafana. The connected Swift package ran on Linux. The iOS simulator workflow covers the separate Booking Lab app.

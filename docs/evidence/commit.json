@@ -1,0 +1,500 @@
+{
+  "rows": [
+    {
+      "admitted": 2048,
+      "apply_per_batch_ns": {
+        "n": 2048,
+        "p50": 762,
+        "p95": 2438,
+        "p99": 7888,
+        "p999": 177900
+      },
+      "batch": 1,
+      "business_rejections": 768,
+      "commands_per_second": 352572,
+      "commit_per_batch_ns": {
+        "n": 2048,
+        "p50": 285,
+        "p95": 912,
+        "p99": 2089,
+        "p999": 16081
+      },
+      "completed": 2048,
+      "elapsed_ns": 5808733,
+      "latency_ns": {
+        "n": 2048,
+        "p50": 62984,
+        "p95": 225173,
+        "p99": 1306113,
+        "p999": 1511987
+      },
+      "logical_bytes": 386368,
+      "mode": "memory",
+      "offered": 2048,
+      "queue_limit": 64,
+      "queue_ns": {
+        "n": 2048,
+        "p50": 61420,
+        "p95": 218494,
+        "p99": 1304202,
+        "p999": 1510649
+      },
+      "shed": 0
+    },
+    {
+      "admitted": 2048,
+      "apply_per_batch_ns": {
+        "n": 256,
+        "p50": 7580,
+        "p95": 41813,
+        "p99": 606334,
+        "p999": 1547943
+      },
+      "batch": 8,
+      "business_rejections": 768,
+      "commands_per_second": 244152,
+      "commit_per_batch_ns": {
+        "n": 256,
+        "p50": 3026,
+        "p95": 26209,
+        "p99": 127299,
+        "p999": 195483
+      },
+      "completed": 2048,
+      "elapsed_ns": 8388210,
+      "latency_ns": {
+        "n": 2048,
+        "p50": 66648,
+        "p95": 685205,
+        "p99": 1718031,
+        "p999": 1748278
+      },
+      "logical_bytes": 386368,
+      "mode": "memory",
+      "offered": 2048,
+      "queue_limit": 64,
+      "queue_ns": {
+        "n": 2048,
+        "p50": 54852,
+        "p95": 622399,
+        "p99": 1639558,
+        "p999": 1734618
+      },
+      "shed": 0
+    },
+    {
+      "admitted": 2048,
+      "apply_per_batch_ns": {
+        "n": 2048,
+        "p50": 6145,
+        "p95": 34777,
+        "p99": 161105,
+        "p999": 1273274
+      },
+      "batch": 1,
+      "business_rejections": 768,
+      "commands_per_second": 241,
+      "commit_per_batch_ns": {
+        "n": 2048,
+        "p50": 3358841,
+        "p95": 8441909,
+        "p99": 13827444,
+        "p999": 44529708
+      },
+      "completed": 2048,
+      "elapsed_ns": 8482523500,
+      "latency_ns": {
+        "n": 2048,
+        "p50": 128680496,
+        "p95": 268453282,
+        "p99": 328938987,
+        "p999": 413332351
+      },
+      "logical_bytes": 386368,
+      "mode": "local",
+      "offered": 2048,
+      "queue_limit": 64,
+      "queue_ns": {
+        "n": 2048,
+        "p50": 124444633,
+        "p95": 263901980,
+        "p99": 320869450,
+        "p999": 410808021
+      },
+      "shed": 0
+    },
+    {
+      "admitted": 2048,
+      "apply_per_batch_ns": {
+        "n": 256,
+        "p50": 17966,
+        "p95": 108070,
+        "p99": 1111685,
+        "p999": 1482337
+      },
+      "batch": 8,
+      "business_rejections": 768,
+      "commands_per_second": 2012,
+      "commit_per_batch_ns": {
+        "n": 256,
+        "p50": 3263856,
+        "p95": 7092407,
+        "p99": 19682049,
+        "p999": 27355391
+      },
+      "completed": 2048,
+      "elapsed_ns": 1017472257,
+      "latency_ns": {
+        "n": 2048,
+        "p50": 17239728,
+        "p95": 38220302,
+        "p99": 47844190,
+        "p999": 52332136
+      },
+      "logical_bytes": 386368,
+      "mode": "local",
+      "offered": 2048,
+      "queue_limit": 64,
+      "queue_ns": {
+        "n": 2048,
+        "p50": 12981815,
+        "p95": 34384314,
+        "p99": 45821544,
+        "p999": 47844373
+      },
+      "shed": 0
+    },
+    {
+      "admitted": 2048,
+      "apply_per_batch_ns": {
+        "n": 2048,
+        "p50": 4950,
+        "p95": 46188,
+        "p99": 362803,
+        "p999": 1953892
+      },
+      "batch": 1,
+      "business_rejections": 768,
+      "commands_per_second": 46,
+      "commit_per_batch_ns": {
+        "n": 2048,
+        "p50": 18824697,
+        "p95": 42050872,
+        "p99": 69645836,
+        "p999": 105236631
+      },
+      "completed": 2048,
+      "elapsed_ns": 44227472555,
+      "latency_ns": {
+        "n": 2048,
+        "p50": 540360162,
+        "p95": 1396087229,
+        "p99": 1997327959,
+        "p999": 2744986284
+      },
+      "logical_bytes": 386368,
+      "mode": "quorum",
+      "offered": 2048,
+      "queue_limit": 64,
+      "queue_ns": {
+        "n": 2048,
+        "p50": 518924155,
+        "p95": 1368359708,
+        "p99": 1971093961,
+        "p999": 2713639636
+      },
+      "shed": 0
+    },
+    {
+      "admitted": 2048,
+      "apply_per_batch_ns": {
+        "n": 256,
+        "p50": 15012,
+        "p95": 41201,
+        "p99": 260034,
+        "p999": 322060
+      },
+      "batch": 8,
+      "business_rejections": 768,
+      "commands_per_second": 404,
+      "commit_per_batch_ns": {
+        "n": 256,
+        "p50": 18234540,
+        "p95": 34904763,
+        "p99": 59535134,
+        "p999": 77204876
+      },
+      "completed": 2048,
+      "elapsed_ns": 5064702160,
+      "latency_ns": {
+        "n": 2048,
+        "p50": 70354006,
+        "p95": 167432338,
+        "p99": 242805895,
+        "p999": 270670694
+      },
+      "logical_bytes": 386368,
+      "mode": "quorum",
+      "offered": 2048,
+      "queue_limit": 64,
+      "queue_ns": {
+        "n": 2048,
+        "p50": 50212679,
+        "p95": 135016015,
+        "p99": 168407344,
+        "p999": 245634870
+      },
+      "shed": 0
+    },
+    {
+      "admitted": 512,
+      "apply_per_batch_ns": {
+        "n": 512,
+        "p50": 916,
+        "p95": 4726,
+        "p99": 6513,
+        "p999": 8352
+      },
+      "batch": 1,
+      "business_rejections": 192,
+      "commands_per_second": 427782,
+      "commit_per_batch_ns": {
+        "n": 512,
+        "p50": 506,
+        "p95": 1403,
+        "p99": 1979,
+        "p999": 20082
+      },
+      "completed": 512,
+      "elapsed_ns": 1196869,
+      "latency_ns": {
+        "n": 512,
+        "p50": 22980,
+        "p95": 48935,
+        "p99": 133550,
+        "p999": 145327
+      },
+      "logical_bytes": 95680,
+      "mode": "memory",
+      "offered": 2048,
+      "queue_limit": 16,
+      "queue_ns": {
+        "n": 512,
+        "p50": 20719,
+        "p95": 46933,
+        "p99": 130079,
+        "p999": 144990
+      },
+      "shed": 1536
+    },
+    {
+      "admitted": 512,
+      "apply_per_batch_ns": {
+        "n": 64,
+        "p50": 10733,
+        "p95": 92736,
+        "p99": 478389,
+        "p999": 478389
+      },
+      "batch": 8,
+      "business_rejections": 192,
+      "commands_per_second": 205464,
+      "commit_per_batch_ns": {
+        "n": 64,
+        "p50": 4381,
+        "p95": 46939,
+        "p99": 102520,
+        "p999": 102520
+      },
+      "completed": 512,
+      "elapsed_ns": 2491911,
+      "latency_ns": {
+        "n": 512,
+        "p50": 26883,
+        "p95": 152058,
+        "p99": 1053981,
+        "p999": 1053981
+      },
+      "logical_bytes": 95680,
+      "mode": "memory",
+      "offered": 2048,
+      "queue_limit": 16,
+      "queue_ns": {
+        "n": 512,
+        "p50": 377,
+        "p95": 46575,
+        "p99": 767285,
+        "p999": 767285
+      },
+      "shed": 1536
+    },
+    {
+      "admitted": 512,
+      "apply_per_batch_ns": {
+        "n": 512,
+        "p50": 5182,
+        "p95": 8688,
+        "p99": 41065,
+        "p999": 193182
+      },
+      "batch": 1,
+      "business_rejections": 192,
+      "commands_per_second": 426,
+      "commit_per_batch_ns": {
+        "n": 512,
+        "p50": 2085693,
+        "p95": 4008415,
+        "p99": 5498058,
+        "p999": 7629010
+      },
+      "completed": 512,
+      "elapsed_ns": 1199186063,
+      "latency_ns": {
+        "n": 512,
+        "p50": 19588829,
+        "p95": 40203156,
+        "p99": 44749295,
+        "p999": 51377622
+      },
+      "logical_bytes": 95680,
+      "mode": "local",
+      "offered": 2048,
+      "queue_limit": 16,
+      "queue_ns": {
+        "n": 512,
+        "p50": 17161233,
+        "p95": 37421715,
+        "p99": 42121036,
+        "p999": 48324449
+      },
+      "shed": 1536
+    },
+    {
+      "admitted": 512,
+      "apply_per_batch_ns": {
+        "n": 64,
+        "p50": 14714,
+        "p95": 68854,
+        "p99": 566794,
+        "p999": 566794
+      },
+      "batch": 8,
+      "business_rejections": 192,
+      "commands_per_second": 2613,
+      "commit_per_batch_ns": {
+        "n": 64,
+        "p50": 2395892,
+        "p95": 7062104,
+        "p99": 9880990,
+        "p999": 9880990
+      },
+      "completed": 512,
+      "elapsed_ns": 195891440,
+      "latency_ns": {
+        "n": 512,
+        "p50": 3809760,
+        "p95": 9749982,
+        "p99": 12890904,
+        "p999": 12890904
+      },
+      "logical_bytes": 95680,
+      "mode": "local",
+      "offered": 2048,
+      "queue_limit": 16,
+      "queue_ns": {
+        "n": 512,
+        "p50": 485,
+        "p95": 5935146,
+        "p99": 8384112,
+        "p999": 8384112
+      },
+      "shed": 1536
+    },
+    {
+      "admitted": 512,
+      "apply_per_batch_ns": {
+        "n": 512,
+        "p50": 3966,
+        "p95": 12253,
+        "p99": 145981,
+        "p999": 1567553
+      },
+      "batch": 1,
+      "business_rejections": 192,
+      "commands_per_second": 75,
+      "commit_per_batch_ns": {
+        "n": 512,
+        "p50": 11790625,
+        "p95": 22794736,
+        "p99": 35295886,
+        "p999": 97108788
+      },
+      "completed": 512,
+      "elapsed_ns": 6783446187,
+      "latency_ns": {
+        "n": 512,
+        "p50": 95635987,
+        "p95": 230048101,
+        "p99": 275420845,
+        "p999": 372704773
+      },
+      "logical_bytes": 95680,
+      "mode": "quorum",
+      "offered": 2048,
+      "queue_limit": 16,
+      "queue_ns": {
+        "n": 512,
+        "p50": 83413084,
+        "p95": 213684649,
+        "p99": 258216184,
+        "p999": 280390606
+      },
+      "shed": 1536
+    },
+    {
+      "admitted": 512,
+      "apply_per_batch_ns": {
+        "n": 64,
+        "p50": 16238,
+        "p95": 40512,
+        "p99": 450001,
+        "p999": 450001
+      },
+      "batch": 8,
+      "business_rejections": 192,
+      "commands_per_second": 529,
+      "commit_per_batch_ns": {
+        "n": 64,
+        "p50": 12305300,
+        "p95": 29118510,
+        "p99": 62423947,
+        "p999": 62423947
+      },
+      "completed": 512,
+      "elapsed_ns": 967504215,
+      "latency_ns": {
+        "n": 512,
+        "p50": 20628164,
+        "p95": 62447505,
+        "p99": 100570395,
+        "p999": 100570395
+      },
+      "logical_bytes": 95680,
+      "mode": "quorum",
+      "offered": 2048,
+      "queue_limit": 16,
+      "queue_ns": {
+        "n": 512,
+        "p50": 433,
+        "p95": 14350358,
+        "p99": 62494982,
+        "p999": 62494982
+      },
+      "shed": 1536
+    }
+  ],
+  "version": 1,
+  "warmup_waves": 1,
+  "wave_size": 64,
+  "waves": 32
+}
