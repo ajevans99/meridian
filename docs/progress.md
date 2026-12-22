@@ -88,7 +88,9 @@ Next, P5 can begin source normalization and calibration. The small synthetic wee
 
 Reproduce the [annual trial](data-calibration.md#annual-results) or [rebuild February](history-data.md). Workspace checks passed, including 39 Rust tests. Independent DuckDB audits checked capacity, rotations, 10,341 connections and ledger totals. The resource interruption tests resumed under larger limits. Serial and two-worker years matched. [Decision](decisions/0005-dtw-history.md).
 
-The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Next, reserve independent market observations before revising the model. Controlled studies can proceed independently. Keep annual policy claims blocked.
+The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Independent market observations are still needed for validation. Controlled studies can proceed independently. Keep annual policy claims blocked.
+
+The opt-in [seasonal transfer trial](data-calibration.md#seasonal-transfer) reduced seed 42 occupancy MAE from 5.82 to 4.18 percentage points and misses from 14 to two. Both additional seeds improved. Catchment transfer helped, while duration transfer worsened all three comparisons. The [decision](decisions/0005c-season-transfer.md) keeps both profiles exploratory. Workspace checks passed, including 42 Rust tests and 54 restores. The annual comparisons reproduced February exactly. Next, validate the proxy on additional markets and collect independent season-specific traffic.
 
 ## P9.1 · Studio Host matrix
 

@@ -207,3 +207,44 @@ fn market_profile_is_validated_pinned_and_restored() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn seasons_require_a_market_model_and_restore_both_parameters() -> Result<()> {
+    let lab = Lab::new("seasons")?;
+    let mut command = TINY.to_vec();
+    command.extend(["--seasons-v3", "100,125"]);
+    lab.call("missing", &command, GENEROUS, false)?;
+    command.extend(["--profile-v2", "12000,8500"]);
+    let fitted = lab.call("fit", &command, GENEROUS, true)?;
+    assert_eq!(fitted["config"]["proxy_v3"], "Sea");
+    let mut variant = command.clone();
+    variant.push("--duration-proxy");
+    let control = lab.call("duration", &variant, GENEROUS, true)?;
+    assert_eq!(control["config"]["proxy_v3"], "Msp");
+    assert_ne!(control["baseline_id"], fitted["baseline_id"]);
+    assert_eq!(
+        fitted["config"]["seasons_v3"],
+        serde_json::json!([100, 125])
+    );
+    let resumed = lab.call(
+        "resumed",
+        &[
+            "resume",
+            "--checkpoint",
+            "fit/checkpoints/2024-03-01.json",
+            "--end",
+            "2024-03-02",
+        ],
+        GENEROUS,
+        true,
+    )?;
+    assert_eq!(resumed["config"], fitted["config"]);
+    assert_eq!(resumed["days"][0], fitted["days"][2]);
+    assert_eq!(resumed["baseline_id"], fitted["baseline_id"]);
+    for invalid in ["0,100", "110,110", "150,125", "125,261", "125"] {
+        command[TINY.len() + 1] = invalid;
+        lab.call("bad", &command, GENEROUS, false)?;
+        assert!(!lab.0.join("bad").exists());
+    }
+    Ok(())
+}

@@ -22,6 +22,12 @@ const MAX_LEAD: i32 = 28;
 const FLIGHTS: usize = 12;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Proxy {
+    Sea,
+    Msp,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Config {
     pub seed: u64,
     pub agents: u32,
@@ -32,11 +38,21 @@ pub struct Config {
     /// MSP as destinations. DTW and the held-out spoke retain weight 10,000.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub profile_v2: Option<[u16; 2]>,
+    /// V3 reuses V2 training weights and transfers the nearest training
+    /// spoke to the unseen destination. Intensities are percentages.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seasons_v3: Option<[u16; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub proxy_v3: Option<Proxy>,
 }
 
 impl Config {
     fn valid_demand(self) -> bool {
         (1..=20000).contains(&self.demand_bps)
+            && self.seasons_v3.is_some() == self.proxy_v3.is_some()
+            && self.seasons_v3.is_none_or(|[base, peak]| {
+                self.profile_v2.is_some() && base > 0 && base < peak && peak <= 260
+            })
             && self
                 .profile_v2
                 .is_none_or(|weights| weights.iter().all(|w| (1..=20000).contains(w)))
@@ -52,6 +68,8 @@ impl Default for Config {
             fare_cents: 18000,
             demand_bps: 10000,
             profile_v2: None,
+            seasons_v3: None,
+            proxy_v3: None,
         }
     }
 }

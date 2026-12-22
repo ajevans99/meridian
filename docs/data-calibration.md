@@ -117,3 +117,36 @@ Run `python3 scripts/peak_control.py` after building the release CLI. This keeps
 | 271 | 796 | 736 | 672 |
 
 For seed 42, lowering the holiday ceiling alone accounts for 121 of the 144 basis points of improvement. Destination weighting adds 23 basis points of improvement with that ceiling in place. The split changes materially with seed. In particular, the ceiling alone still trails the reference for seed 271. The largest apparent gain in the original population therefore depends on an unmeasured holiday assumption. Prioritize independent peak-period observations before adopting a default. These runs do not isolate interactions with the original, higher ceiling.
+
+## Seasonal transfer
+
+The optional V3 model transfers a destination weight to the previously unobserved market and refits two demand levels. The [decision](decisions/0005c-season-transfer.md) explains why the first transfer used scheduled duration, how its failure led us to test synthetic catchment size, and why the comparison remains exploratory. We had seen the 2024 errors before choosing these models. No JFK boarding observations or 2024 traffic rows entered the fitting grid. Fresh seeds measure sensitivity to synthetic household draws only.
+
+### Reproduce the three comparisons
+
+Use the same release build and DuckDB setup as the annual trial. Use fresh output paths. The comparison script checks adjacent control digests and emits the [compact evidence](evidence/seasonal.json). Each directory also contains its own 72-cell detail and monthly summaries.
+
+```sh
+python3 scripts/history.py --out runs/duration --refit --annual --replicate --seasons --duration-proxy
+python3 scripts/history.py --out runs/catchment --refit --annual --replicate --seasons
+python3 scripts/history.py --out runs/transfer-only --refit --annual --replicate --seasons --fixed-calendar
+python3 scripts/season_report.py runs
+```
+
+The original demand multiplier of 6,250 basis points and fitted SEA and MSP destination weights of 12,464 and 8,578 are unchanged. After the market transfer, search ordinary intensity from 90% to 110% and peak intensity from 115% to 135%, each in five-point increments. Minimize the summed absolute occupancy error across the four directed training routes and three training population seeds (11, 23, 37), preferring the lower level on ties. The January 2023 reference uses a simulated October after a September burn-in. The July 2023 comparison uses July after a June burn-in. Both grids selected the upper endpoints. These are bounded sensitivity trials, with no evidence of an interior optimum.
+
+To reproduce the catchment profile directly, add `--seasons-v3 110,135` to the V2 annual command. The duration control takes the same flags plus `--duration-proxy`. The fixed-calendar control takes `--seasons-v3 100,135`. Each trial warmed for 365 days, simulated 366 days and reproduced February from its opening checkpoint. The new build reproduced the original seed 42 V1 and V2 canonical event digests and quality reports.
+
+### What changed
+
+Mean absolute errors below are in basis points. Counts after the slash show critical misses among 72 cells under the same 1,000 basis point tolerance. The constant reference scored 700 basis points.
+
+| Population seed | V2 | Duration and seasons | Catchment only | Catchment and seasons |
+|---|---:|---:|---:|---:|
+| 42 | 582 / 14 | 828 / 26 | 409 / 2 | 418 / 2 |
+| 811 | 648 / 15 | 850 / 27 | 486 / 8 | 426 / 3 |
+| 923 | 676 / 17 | 950 / 31 | 414 / 3 | 432 / 2 |
+
+Reject duration as a transfer rule on this fixture. Catchment size improved all three paired runs. The extra seasonal fit reduced the total number of misses but gave slightly higher average errors than catchment transfer alone for seeds 42 and 923. Keep both results visible.
+
+For seed 42 the full catchment model improved JFK from 852 to 348 basis points with zero misses across 24 cells. MSP improved from 401 to 328. SEA worsened from 492 to 579, although its miss count fell from five to two. Both remaining misses were SEA–DTW, in June and September. Keep the profile opt-in. The largest improvement comes from a proxy choice made after inspecting failures in the same synthetic series. New markets and independent observations are needed before any claim of real-world accuracy or annual policy effect.
