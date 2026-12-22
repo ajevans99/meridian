@@ -1,4 +1,4 @@
-name: Meridian self-hosted checks
+name: Meridian checks
 on:
   pull_request:
   workflow_dispatch:
@@ -36,12 +36,15 @@ jobs:
       (github.event_name == 'workflow_dispatch' ||
        (github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.pull_request.user.login == github.repository_owner))
-    runs-on: [self-hosted, macOS, ARM64, meridian-ithaca]
+    # Temporary GitHub-hosted macOS until the Ithaca runner is set up. To restore
+    # it, use [self-hosted, macOS, ARM64, meridian-ithaca] and drop the brew step.
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: brew install xcodegen
       - run: xcodegen --version
       - run: swift test --package-path clients/apple/Connected
       - run: clients/apple/simulator.sh
