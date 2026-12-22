@@ -6,7 +6,7 @@ use clap::{Args, Subcommand};
 use meridian_world::{
     calibration::{self, Inputs, Segment},
     digest,
-    history::{Config, History, date},
+    history::{Config, History, Proxy, date},
 };
 use partitions::{Day, Month};
 use serde::{Deserialize, Serialize};
@@ -26,9 +26,28 @@ const START: i32 = -365;
 const END: i32 = 366;
 const RECOVERY_RESERVE: u64 = 16 * 1024;
 
-fn profile_v2(s: &str) -> Result<[u16; 2]> {
-    let (sea, msp) = s.split_once(',').context("expected SEA,MSP weights")?;
+fn pair(s: &str) -> Result<[u16; 2]> {
+    let (sea, msp) = s
+        .split_once(',')
+        .context("expected two comma-separated integers")?;
     Ok([sea.parse()?, msp.parse()?])
+}
+
+fn nearest_market(population: &BTreeMap<String, u64>) -> Result<Proxy> {
+    let get = |code: &str| {
+        population
+            .get(code)
+            .copied()
+            .context("missing proxy catchment")
+    };
+    let target = get("JFK")?;
+    Ok(
+        if target.abs_diff(get("SEA")?) < target.abs_diff(get("MSP")?) {
+            Proxy::Sea
+        } else {
+            Proxy::Msp
+        },
+    )
 }
 
 #[derive(Subcommand)]
@@ -45,8 +64,14 @@ pub enum Command {
         #[arg(long, default_value_t = 10000)]
         demand_bps: u32,
         /// Bound peaks at summer intensity and set SEA,MSP destination weights in basis points.
-        #[arg(long, value_parser = profile_v2)]
+        #[arg(long, value_parser = pair)]
         profile_v2: Option<[u16; 2]>,
+        /// Transfer the closest training catchment and set ordinary,peak intensity percentages.
+        #[arg(long, value_parser = pair, requires = "profile_v2")]
+        seasons_v3: Option<[u16; 2]>,
+        /// Sensitivity control using the nearest scheduled duration (MSP).
+        #[arg(long, requires = "seasons_v3")]
+        duration_proxy: bool,
         #[arg(long, default_value_t = 42)]
         seed: u64,
         #[arg(long)]
@@ -169,6 +194,8 @@ impl Command {
                 no_storm,
                 demand_bps,
                 profile_v2,
+                seasons_v3,
+                duration_proxy,
                 ..
             } => {
                 let first = day_for(start)?;
@@ -179,6 +206,12 @@ impl Command {
                     fare_cents: refs.fare_cents,
                     demand_bps: *demand_bps,
                     profile_v2: *profile_v2,
+                    seasons_v3: *seasons_v3,
+                    proxy_v3: match (seasons_v3, duration_proxy) {
+                        (None, _) => None,
+                        (Some(_), true) => Some(Proxy::Msp),
+                        (Some(_), false) => Some(nearest_market(&refs.coverage.population)?),
+                    },
                 };
                 let h = History::cold(config, first)?;
                 (h, first, None)
