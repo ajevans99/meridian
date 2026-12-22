@@ -21,8 +21,19 @@ done
 cd "$apple"
 xcodegen generate
 # Create a temporary simulator to avoid altering a developer's installed apps.
-runtime=$(xcrun simctl list runtimes available -j | python3 -c 'import json,sys; print([x["identifier"] for x in json.load(sys.stdin)["runtimes"] if ".iOS-" in x["identifier"]][-1])')
-udid=$(xcrun simctl create MeridianCI com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$runtime")
+# Pick the newest iOS runtime that supports the device. Some Xcode installs
+# include device-specific runtimes that cannot create an iPhone 16.
+device=com.apple.CoreSimulator.SimDeviceType.iPhone-16
+runtime=$(xcrun simctl list runtimes available -j | python3 -c '
+import json, sys
+device = sys.argv[1]
+runtimes = [r["identifier"] for r in json.load(sys.stdin)["runtimes"]
+            if ".iOS-" in r["identifier"]
+            and any(t["identifier"] == device for t in r.get("supportedDeviceTypes", []))]
+if not runtimes:
+    sys.exit(f"no available iOS runtime supports {device}")
+print(runtimes[-1])' "$device")
+udid=$(xcrun simctl create MeridianCI "$device" "$runtime")
 trap 'xcrun simctl delete "$udid"' EXIT
 xcodebuild -project MeridianBooking.xcodeproj -scheme MeridianBooking -skipMacroValidation \
     -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$out/derived" build
