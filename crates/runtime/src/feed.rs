@@ -73,7 +73,7 @@ impl Feed {
             .cloned()
     }
 
-    pub(super) fn revision(&self, key: &str) -> Option<u64> {
+    pub fn revision(&self, key: &str) -> Option<u64> {
         self.pin(key).map(|v| v.revision)
     }
 
