@@ -1,11 +1,13 @@
 # Meridian runner setup
 
-The [workflow](../.github/workflows/apple.yml) selects two repository-specific destinations. The workflow will queue while a destination is absent. Never replace a missing destination with a hosted image.
+The [workflow](../.github/workflows/apple.yml) selects two repository-specific destinations. The workflow will queue while a destination is absent. Never replace a missing destination with a hosted image, except as below.
+
+Until Ithaca is set up, the simulator job temporarily runs on GitHub-hosted `macos-15` and installs XcodeGen with Homebrew. To restore Ithaca, set its labels in `runs-on` and remove the Homebrew step.
 
 | Job | Destination | Local prerequisites |
 |---|---|---|
 | Rust, WASM and connected checks | Argo ARC scale set `meridian-argo` | Linux, C linker, Python 3.11+ with venv, rustup and the repository toolchain |
-| Swift package and simulator | Ithaca with labels `self-hosted`, `macOS`, `ARM64`, `meridian-ithaca` | Isolated Apple Silicon macOS, Xcode with an iOS simulator runtime, Swift 6, XcodeGen, rustup, Python 3 |
+| Swift package and simulator | Ithaca with labels `self-hosted`, `macOS`, `ARM64`, `meridian-ithaca` (temporarily GitHub-hosted `macos-15`) | Isolated Apple Silicon macOS, Xcode with an iOS simulator runtime, Swift 6, XcodeGen, rustup, Python 3 |
 
 A personal repository cannot use runners merely by naming labels in another organization's pool. Leave the Atlas Apps registrations untouched. Review the [repository's runner settings](https://github.com/ajevans99/meridian/settings/actions/runners) directly.
 
