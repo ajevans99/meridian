@@ -1,8 +1,8 @@
 //! Connected loopback development host. No World or live provider adapter.
-mod feed;
+use meridian_runtime::feed;
 mod owner;
 mod protocol;
-mod store;
+use meridian_runtime::store;
 mod stream;
 mod telemetry;
 use anyhow::{Result, ensure};

@@ -4,6 +4,14 @@
 
 The [P9 plan](../IMPLEMENTATION_PLAN.md#11-p9--meridian-studio) starts with a disposable simulator on Ithaca. Compare stock and slim profiles with and without streaming before choosing a pool size. The intended demo rewinds a lost checkout across native iOS and web. No Mac measurements have been collected for this plan.
 
+## P8 · Resilience and performance
+
+Starting from merged main 9550064, the [capacity review](performance.md) measures the writer, search and World separately, contrasts durable batches and admission limits, and repeats a scaled regional outage. The [restoration exercise](recovery.md) preserved nine acknowledged decisions through process loss, old-leader fencing, a torn transfer and injected storage failure. The runtime library exposes the same feed and store to the test binaries. The connected contract and P7 storage format are unchanged. No real traffic or provider dispatch was enabled.
+
+Local Linux verification passed 61 Rust tests, formatting, Clippy, workspace edges, WASM check, 54 restores and the connected process suite including live metric validation. The release profile, regional, drill and load commands in the linked reports all exited successfully. These experiments record aggregate distributions and event counts without passenger data. External regions, production-scale hardware and registered Meridian runners were unavailable. [Runner setup](runners.md) covers the two dedicated destinations.
+
+Next, [index expiry and active seat claims](decisions/0008-capacity.md), then repeat the growing workload and measure bounded group commit in shadow mode. Require fresh replicas and independent-host recovery before raising the traffic budget.
+
 ## P7 · Connected checkout
 
 [Reproduce a lost checkout](connected.md) using the [single writer](decisions/0007-connected.md) and a fresh Swift session. The Linux run passed 54 Rust tests, 54 restores, four Swift tests and the connected fault suite. The separate [index swap measurement](search-index.md) peaked at 2,916 KiB. We checked dashboard queries against a live scrape without launching Grafana. The connected Swift package ran on Linux. The iOS simulator workflow covers the separate Booking Lab app.
@@ -88,7 +96,22 @@ Next, P5 can begin source normalization and calibration. The small synthetic wee
 
 Reproduce the [annual trial](data-calibration.md#annual-results) or [rebuild February](history-data.md). Workspace checks passed, including 39 Rust tests. Independent DuckDB audits checked capacity, rotations, 10,341 connections and ledger totals. The resource interruption tests resumed under larger limits. Serial and two-worker years matched. [Decision](decisions/0005-dtw-history.md).
 
-The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Next, reserve independent market observations before revising the model. Controlled studies can proceed independently. Keep annual policy claims blocked.
+The follow-up passed 41 Rust tests, the workspace checks and all 54 legacy restores. The [market refit](data-calibration.md#market-refit) improved overall occupancy MAE from 7.26 to 5.82 percentage points and reduced critical misses from 21 to 14. The unseen JFK market regressed. Independent market observations are still needed for validation. Controlled studies can proceed independently. Keep annual policy claims blocked.
+
+The opt-in [seasonal transfer trial](data-calibration.md#seasonal-transfer) reduced seed 42 occupancy MAE from 5.82 to 4.18 percentage points and misses from 14 to two. Both additional seeds improved. Catchment transfer helped, while duration transfer worsened all three comparisons. The [decision](decisions/0005c-season-transfer.md) keeps both profiles exploratory. Workspace checks passed, including 42 Rust tests and 54 restores. The annual comparisons reproduced February exactly. Next, validate the proxy on additional markets and collect independent season-specific traffic.
+
+## P9.1 · Studio Host matrix
+
+Starting at 1a79c27, the single stock smoke run now also supports a [serial matrix](../tools/studio-host/README.md) via `studio-host matrix CONFIG NEW_DIRECTORY`. Version 1 requires an explicitly qualified runtime for slim. The original measure and lease recovery commands still work. No client protocol or database migration is involved. To roll back, recover any outstanding cell with its own lease and use the stock command.
+
+For synthetic 12A, compare the lost reply, terminated app, restored confirmation and subsequent warm recovery across fresh devices. The harness retains stock references, timestamps and sample counts, and halts on missing evidence or parity drift. Live PNG overhead includes local browser automation. The experiment excludes WebRTC and hosted runners.
+
+Linux x86_64, Swift 6.0.3 and Rust 1.90.0, all exit 0:
+
+- In tools/studio-host, `swift build -c release`, `swift test` (11 tests including profile order, incomplete browser evidence, probe failure, interrupted create and ownership), `STUDIO_CHROMIUM=/usr/bin/chromium python3 -m unittest -v` (6 tests including synthetic browser paint, SQLite observation and sample aggregation).
+- At the root, `bash scripts/check.sh` (56 Rust tests passed, 1 ignored, 54 restores, fixture, boundaries, formatting, Clippy and WASM), `SQLITE_PREFIX=/workspace/sqlite/usr clients/apple/test-host.sh` (Swift/Rust trace agreement, SQLite restart and exhaustiveness mutation).
+
+Next P9.1 evidence requires an isolated Mac. No Xcode, SimSlim, Appium simulator session, Mac timings, real parity comparison or post-crash device inventory was available here. Publish the redacted stock and slim results and remaining gaps before choosing a profile or capacity. P9.2 can separately probe live transport.
 
 ## P9.2 · One local Studio session
 

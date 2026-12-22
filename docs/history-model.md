@@ -2,7 +2,7 @@
 
 The annual baseline is a synthetic domestic reconstruction for testing replay and experimental methods. The reference adapter supplies the direct fare. The validation script also fits a demand multiplier on July 2023 synthetic traffic. The following schedules, behavior, market mix, costs, weather and service rules are explicit fixture assumptions. International demand is unsupported. The P4 Tokyo date-line test does not provide demand evidence for this baseline.
 
-For the optional V2 destination weights and seasonal ceiling, see the [market refit](data-calibration.md#market-refit). The assumptions below describe the V1 default.
+For the optional V2 destination weights and seasonal ceiling, see the [market refit](data-calibration.md#market-refit). The [V3 trial](data-calibration.md#seasonal-transfer) uses separate ordinary and peak demand levels and uses either synthetic catchment size or flight duration to transfer one destination weight. The assumptions below describe the V1 default.
 
 ## Reporting window
 

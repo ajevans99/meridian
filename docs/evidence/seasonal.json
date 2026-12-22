@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "engine": "5e83fd2910767dd1fbb73468ec7f783f10e2108169d9cfd47c920b17f8a349f8",
+  "v2": [
+    {
+      "seed": 42,
+      "digest": "5d35b1e21955f2fcd307afdd1b79bf8698bda98ac961e6e256a522d83e7c8347",
+      "mae_bps": 582,
+      "misses": 14,
+      "spokes": {
+        "SEA": {
+          "mae_bps": 492,
+          "misses": 5
+        },
+        "MSP": {
+          "mae_bps": 401,
+          "misses": 0
+        },
+        "JFK": {
+          "mae_bps": 852,
+          "misses": 9
+        }
+      }
+    },
+    {
+      "seed": 811,
+      "digest": "40e07812132f262f1cb212faab6469a1c39f64d7d7cd5432096022e65577b8e4",
+      "mae_bps": 648,
+      "misses": 15,
+      "spokes": {
+        "SEA": {
+          "mae_bps": 539,
+          "misses": 3
+        },
+        "MSP": {
+          "mae_bps": 370,
+          "misses": 2
+        },
+        "JFK": {
+          "mae_bps": 1035,
+          "misses": 10
+        }
+      }
+    },
+    {
+      "seed": 923,
+      "digest": "9d1b73e7b5268c67f4c81d8d1cb3d5349253c513fba2d5f3de71e9ce18aac870",
+      "mae_bps": 676,
+      "misses": 17,
+      "spokes": {
+        "SEA": {
+          "mae_bps": 499,
+          "misses": 2
+        },
+        "MSP": {
+          "mae_bps": 455,
+          "misses": 1
+        },
+        "JFK": {
+          "mae_bps": 1073,
+          "misses": 14
+        }
+      }
+    }
+  ],
+  "duration": {
+    "config": {
+      "agents": 10000,
+      "demand_bps": 6250,
+      "fare_cents": 18000,
+      "profile_v2": [
+        12464,
+        8578
+      ],
+      "proxy_v3": "Msp",
+      "seasons_v3": [
+        110,
+        135
+      ],
+      "seed": 42,
+      "storm": true
+    },
+    "training": {
+      "targets": {
+        "1": {
+          "DTW-SEA": 6594,
+          "SEA-DTW": 6299,
+          "DTW-MSP": 6093,
+          "MSP-DTW": 5797
+        },
+        "7": {
+          "DTW-SEA": 7795,
+          "SEA-DTW": 7500,
+          "DTW-MSP": 7293,
+          "MSP-DTW": 6998
+        }
+      },
+      "scores": {
+        "1": {
+          "simulated_month": 10,
+          "total_absolute_error_bps": {
+            "90": 16371,
+            "95": 12653,
+            "100": 9353,
+            "105": 5914,
+            "110": 3565
+          }
+        },
+        "7": {
+          "simulated_month": 7,
+          "total_absolute_error_bps": {
+            "115": 12316,
+            "120": 8315,
+            "125": 5133,
+            "130": 3096,
+            "135": 2626
+          }
+        }
+      },
+      "selected": [
+        110,
+        135
+      ],
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "transferred_from": "MSP"
+    },
+    "audit": {
+      "fares": 909395100,
+      "refunds": 2322900,
+      "points": 5762900,
+      "boardings": 57629,
+      "seats": 78912,
+      "connections": 10496
+    },
+    "february_digest": "66e3a8f33b59ff6481feaff1de4db065152086df12a3bd3ad63dbcb623fc67f6",
+    "evaluated": [
+      {
+        "seed": 42,
+        "digest": "7d85af3e642ce6e12a8ebdf458e787b0a754b22d71db8dc390512aaeeec8a344",
+        "mae_bps": 828,
+        "misses": 26,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 1022,
+            "misses": 12
+          },
+          "MSP": {
+            "mae_bps": 530,
+            "misses": 2
+          },
+          "JFK": {
+            "mae_bps": 933,
+            "misses": 12
+          }
+        }
+      },
+      {
+        "seed": 811,
+        "digest": "1d6e3a61a8b1a533334055e1bdb738e5e3c64c221bb012cd15e534d8531b94d8",
+        "mae_bps": 850,
+        "misses": 27,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 1029,
+            "misses": 14
+          },
+          "MSP": {
+            "mae_bps": 481,
+            "misses": 2
+          },
+          "JFK": {
+            "mae_bps": 1040,
+            "misses": 11
+          }
+        }
+      },
+      {
+        "seed": 923,
+        "digest": "df62305c36caed4bad472b09f3f1988d4ac60a1927986f85877bf95faa2d69e1",
+        "mae_bps": 950,
+        "misses": 31,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 945,
+            "misses": 11
+          },
+          "MSP": {
+            "mae_bps": 768,
+            "misses": 5
+          },
+          "JFK": {
+            "mae_bps": 1136,
+            "misses": 15
+          }
+        }
+      }
+    ]
+  },
+  "catchment": {
+    "config": {
+      "agents": 10000,
+      "demand_bps": 6250,
+      "fare_cents": 18000,
+      "profile_v2": [
+        12464,
+        8578
+      ],
+      "proxy_v3": "Sea",
+      "seasons_v3": [
+        110,
+        135
+      ],
+      "seed": 42,
+      "storm": true
+    },
+    "training": {
+      "targets": {
+        "1": {
+          "DTW-SEA": 6594,
+          "SEA-DTW": 6299,
+          "DTW-MSP": 6093,
+          "MSP-DTW": 5797
+        },
+        "7": {
+          "DTW-SEA": 7795,
+          "SEA-DTW": 7500,
+          "DTW-MSP": 7293,
+          "MSP-DTW": 6998
+        }
+      },
+      "scores": {
+        "1": {
+          "simulated_month": 10,
+          "total_absolute_error_bps": {
+            "90": 20154,
+            "95": 16774,
+            "100": 13756,
+            "105": 10252,
+            "110": 7133
+          }
+        },
+        "7": {
+          "simulated_month": 7,
+          "total_absolute_error_bps": {
+            "115": 17547,
+            "120": 13924,
+            "125": 10560,
+            "130": 7848,
+            "135": 4789
+          }
+        }
+      },
+      "selected": [
+        110,
+        135
+      ],
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "transferred_from": "SEA"
+    },
+    "audit": {
+      "fares": 909837900,
+      "refunds": 2257200,
+      "points": 5795900,
+      "boardings": 57959,
+      "seats": 78912,
+      "connections": 10936
+    },
+    "february_digest": "3764b4e7960dc117a115c5902b3fc60c1933d29101ae08e67347069016b54ccf",
+    "evaluated": [
+      {
+        "seed": 42,
+        "digest": "28d0f3e2a7a20b190e9e13e8213471ca7bfdcb79453a8c863428e1912d9495f2",
+        "mae_bps": 418,
+        "misses": 2,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 579,
+            "misses": 2
+          },
+          "MSP": {
+            "mae_bps": 328,
+            "misses": 0
+          },
+          "JFK": {
+            "mae_bps": 348,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "seed": 811,
+        "digest": "bf87b4aa7d970c8e06b6cd7100b8c62051937710662cb1ef71f797d7bf44bb2a",
+        "mae_bps": 426,
+        "misses": 3,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 634,
+            "misses": 3
+          },
+          "MSP": {
+            "mae_bps": 311,
+            "misses": 0
+          },
+          "JFK": {
+            "mae_bps": 334,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "seed": 923,
+        "digest": "b0780b22f282b2631458b7b68df35de39f0eb199ea28ac426eb0611c5ab467c6",
+        "mae_bps": 432,
+        "misses": 2,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 558,
+            "misses": 1
+          },
+          "MSP": {
+            "mae_bps": 442,
+            "misses": 1
+          },
+          "JFK": {
+            "mae_bps": 297,
+            "misses": 0
+          }
+        }
+      }
+    ]
+  },
+  "transfer-only": {
+    "config": {
+      "agents": 10000,
+      "demand_bps": 6250,
+      "fare_cents": 18000,
+      "profile_v2": [
+        12464,
+        8578
+      ],
+      "proxy_v3": "Sea",
+      "seasons_v3": [
+        100,
+        135
+      ],
+      "seed": 42,
+      "storm": true
+    },
+    "training": {
+      "selected": [
+        100,
+        135
+      ]
+    },
+    "audit": {
+      "fares": 863097300,
+      "refunds": 2178900,
+      "points": 5499300,
+      "boardings": 54993,
+      "seats": 78912,
+      "connections": 10377
+    },
+    "february_digest": "7c96960dde776ee6b6fe3543b146f238bef91cdc94765679f1386283a0ed7660",
+    "evaluated": [
+      {
+        "seed": 42,
+        "digest": "5440713f85ebe06502f00a4b97c873a144e7eb97a76cfd7036c283ff7abacaf5",
+        "mae_bps": 409,
+        "misses": 2,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 362,
+            "misses": 0
+          },
+          "MSP": {
+            "mae_bps": 428,
+            "misses": 0
+          },
+          "JFK": {
+            "mae_bps": 436,
+            "misses": 2
+          }
+        }
+      },
+      {
+        "seed": 811,
+        "digest": "b6b9867195908d2ec4f1d64a8157a7faf3d2a301adcd83d4d6e4a9be91726162",
+        "mae_bps": 486,
+        "misses": 8,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 417,
+            "misses": 1
+          },
+          "MSP": {
+            "mae_bps": 511,
+            "misses": 3
+          },
+          "JFK": {
+            "mae_bps": 530,
+            "misses": 4
+          }
+        }
+      },
+      {
+        "seed": 923,
+        "digest": "6f8db72413d408f59e7490ba86c82c686c53f4e6fedf3e12b8b4fb9dd2791687",
+        "mae_bps": 414,
+        "misses": 3,
+        "spokes": {
+          "SEA": {
+            "mae_bps": 329,
+            "misses": 0
+          },
+          "MSP": {
+            "mae_bps": 384,
+            "misses": 1
+          },
+          "JFK": {
+            "mae_bps": 527,
+            "misses": 2
+          }
+        }
+      }
+    ]
+  }
+}
