@@ -117,6 +117,27 @@ class TestStudio(unittest.IsolatedAsyncioTestCase):
         h.origin = "http://127.0.0.1:" + str(runner.addresses[0][1])
         return h
 
+    async def test_reload_reclaims_grant(self):
+        h = await self.serve()
+        async with ClientSession() as client, asyncio.timeout(20):
+            url = h.origin + "/session"
+            old = await client.ws_connect(url, origin=h.origin)
+            await old.send_str(h.ticket)
+            grant = (await old.receive_json())["token"]
+            await old.receive_json()
+            async with client.ws_connect(url, origin=h.origin) as new:
+                await new.send_str(grant)
+                await asyncio.sleep(0.3)
+                await old.close()
+                paired = await new.receive_json()
+                self.assertEqual(paired["type"], "paired")
+                self.assertTrue((await new.receive_json())["owner"])
+                async with client.ws_connect(url, origin=h.origin) as copy:
+                    await copy.send_str(paired["token"])
+                    closed = await copy.receive()
+                    self.assertEqual(closed.type, web.WSMsgType.CLOSE)
+                    self.assertEqual(closed.data, 4001)
+
     async def test_rtc(self):
         asyncio.get_running_loop().set_debug(False)
         h = await self.serve()

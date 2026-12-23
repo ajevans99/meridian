@@ -15,6 +15,7 @@ from media import Capture, Video, offer
 
 HERE = Path(__file__).parent
 IDLE = 120
+RECLAIM = 3
 
 
 class Viewer:
@@ -321,6 +322,14 @@ class Studio:
         v = None
         try:
             token = await ws.receive_str(timeout=5)
+            # A reload can reconnect before the old socket's close arrives.
+            # Let that holder leave. A duplicated tab is still refused.
+            deadline = time.monotonic() + RECLAIM
+            while (
+                any(w.token == token for w in self.viewers)
+                and time.monotonic() < deadline
+            ):
+                await asyncio.sleep(0.1)
             async with self.lock:
                 v = self.pair(ws, token)
                 if not v:

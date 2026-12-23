@@ -5,7 +5,10 @@ launches a dedicated Python process. Closing the control pipe stops service.
 Keep HTTP and WebSocket signaling on a random IPv4 loopback port with an exact
 Host and Origin check. A single-use URL fragment pairs one tab for 15 minutes.
 The browser removes the fragment and exchanges it for a rotating reconnect
-capability. The first viewer controls, observers can claim a vacant seat.
+capability. One connection holds a capability at a time. A reconnect waits
+up to three seconds for the previous holder to close, so a reload reconnects
+without a new link and a duplicated tab is refused.
+The first viewer controls, observers can claim a vacant seat.
 An observer is never allowed to supply commands, paths, builds or a device ID.
 
 Use aiortc to packetize encoded Annex B without transcoding. No STUN server,

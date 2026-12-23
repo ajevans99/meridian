@@ -31,6 +31,8 @@ python3.12 -m venv .venv
 
 Choose **Pair local browser** from the iPhone menu. The link expires after
 60 seconds or one use. The tab expires after 15 minutes including reconnects.
+A reload reclaims the tab once its old connection closes. A duplicated tab is
+refused while the original stays open.
 Pair again to observe. Release and take control to transfer input. Focus
 resumes the selected checkpoint. Saved screenshots can be browsed without a device. Story buttons discard current changes and
 start clean. **Restore · recover** selects 12A, loses the purchase reply,
