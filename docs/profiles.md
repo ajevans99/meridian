@@ -67,7 +67,7 @@ Percentiles use nearest rank over individually timed operations. All three short
 
 ```sh
 cargo build --locked --release -p meridian-runtime --bin profile
-python3 scripts/writer_index.py --out runs/writer-index.json
+python3 scripts/writer_index.py --out runs/writer-index.json --parts shadow growth
 ```
 
 The script first runs `profile shadow`, which feeds each event to both writers and stops on the first differing decision or final state. Then it alternates `profile growth baseline` and `profile growth indexed` for three rounds. The [recorded run](evidence/writer-index.json) is from an Apple M5 Max with 18 logical CPUs and 64 GiB, running macOS 27.3, Rust 1.90.0 release and Python 3.15.3. It was a shared developer machine. Two unrelated iOS simulators were booted, the load average was about 8 and swap was nearly full. No CPU affinity was available. The rates are only a paired comparison on that host, not capacity.
@@ -103,3 +103,31 @@ The scanning writer lost 93–95% of its throughput between the first and last w
 - The workload exercises one leg and one live hold. Wide live inventories and many legs per booking are covered only by the shadow and property tests, without timing.
 - The writer excludes disk, replication, admission and the P7 owner's own projection and expiry scans.
 - These results do not assign separate costs to the expiry scan and the claim scan.
+
+### Owner work around each command
+
+The P7 owner does more than apply commands:
+
+- Before each request, it checks for a due hold.
+- After each commit, it projects open seats for both feed keys.
+- After each message, it walks outstanding effects.
+
+The index now serves those reads as `next_expiry`, `open_seats` and `pending`, plus `confirmations` and `alerts`. `profile owner` repeats the growth sequence and does this work after every command, using either the scanning or the indexed views. The owner itself is unchanged.
+
+```sh
+cargo build --locked --release -p meridian-runtime --bin profile
+python3 scripts/writer_index.py --out runs/owner-views.json --parts shadow owner
+```
+
+The [recorded run](evidence/owner-views.json) used the same shared Mac, with a load average of 8–15. The shadow run fed the same 91,167 events to both writers. Every 1,000 events and at the end, it compared pending effects, confirmations, alerts, next expiry and open seats on all three legs. All 94 snapshots matched. The lapse workload ended with 6,666 outstanding authorizations on expired holds. Burst, sale and storm each ended with 150 confirmations.
+
+| Views | Round | Completed/s | First window/s | Last window/s | p50 µs | p99 µs | p99.9 µs | Last-window p99 µs | Peak RSS KiB | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Scanning | 1 | 3,268 | 24,264 | 1,606 | 277.04 | 919.67 | 1,357.42 | 1,103.58 | 42,944 | 18.10 |
+| Scanning | 2 | 3,912 | 25,872 | 1,963 | 230.33 | 687.71 | 972.38 | 837.42 | 42,912 | 15.13 |
+| Scanning | 3 | 3,274 | 23,259 | 1,547 | 263.29 | 974.29 | 1,355.92 | 1,138.25 | 42,864 | 18.08 |
+| Indexed | 1 | 190,712 | 191,523 | 189,530 | 5.04 | 7.75 | 16.29 | 8.21 | 42,720 | 0.33 |
+| Indexed | 2 | 183,575 | 187,171 | 188,057 | 5.25 | 8.08 | 18.54 | 7.25 | 42,960 | 0.34 |
+| Indexed | 3 | 187,326 | 185,272 | 193,093 | 5.17 | 7.25 | 15.29 | 6.67 | 42,832 | 0.33 |
+
+With the owner's reads, the scanning views lost 92–93% of their throughput between the first and last windows. The indexed views stayed flat. They add about 5 µs per command over `apply` alone. That is consistent with copying two 175-seat layouts for projection, as the owner does today, but it was not profiled separately. The workload has no outstanding effects. The indexed effect walk therefore visits nothing, while the scan still visits every booking. It excludes the owner's feed publication, telemetry, idempotency history, HTTP and journal.

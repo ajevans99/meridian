@@ -1,4 +1,8 @@
-"""Compare the scanning and indexed writers on the same growing workload."""
+"""Compare the scanning and indexed writers on the same growing workload.
+
+The growth part times Writer::apply alone. The owner part adds the P7
+owner's due-hold check, availability projection and outbox walk.
+"""
 
 import argparse
 import hashlib
@@ -65,21 +69,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument(
+        "--parts",
+        nargs="+",
+        choices=["shadow", "growth", "owner"],
+        default=["shadow", "growth", "owner"],
+    )
     args = parser.parse_args()
     if args.out.exists():
         parser.error("choose a fresh path")
-    data, cost = trial([PROFILE, "shadow"])
-    result = {
-        "host": host(),
-        "protocol": 1,
-        "shadow": dict(process=cost, workloads=data),
-        "growth": {"baseline": [], "indexed": []},
-    }
+    result = {"host": host(), "protocol": 2, "parts": args.parts}
+    if "shadow" in args.parts:
+        data, cost = trial([PROFILE, "shadow"])
+        result["shadow"] = dict(process=cost, workloads=data)
+    timed = [part for part in ["growth", "owner"] if part in args.parts]
+    for part in timed:
+        result[part] = {"baseline": [], "indexed": []}
     for _ in range(args.rounds):
-        for writer in ["baseline", "indexed"]:
-            data, cost = trial([PROFILE, "growth", writer])
-            assert data["writer"] == writer
-            result["growth"][writer].append(dict(process=cost, run=data))
+        for part in timed:
+            for writer in ["baseline", "indexed"]:
+                data, cost = trial([PROFILE, part, writer])
+                assert data["writer"] == writer
+                result[part][writer].append(dict(process=cost, run=data))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x") as out:
         print(json.dumps(result, indent=2), file=out)

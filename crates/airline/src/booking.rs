@@ -105,17 +105,31 @@ impl Booking {
         }
     }
 }
+fn lapses(b: &Booking) -> bool {
+    matches!(b.status.hold, Some(Hold::Held | Hold::Authorizing))
+}
 /// Where a booking appears in the derived index: its expiry if a hold can
-/// still lapse, and every leg it claims while live.
-type Footprint = (Option<Tick>, Vec<Resource>);
+/// still lapse, every leg it claims while live, its outstanding effect and
+/// whether it awaits payment review or holds a capture reference.
+#[derive(Debug, PartialEq, Eq)]
+struct Footprint {
+    until: Option<Tick>,
+    legs: Vec<Resource>,
+    pending: Option<Effect>,
+    review: bool,
+    paid: bool,
+}
 fn footprint(b: &Booking) -> Footprint {
-    let lapses = matches!(b.status.hold, Some(Hold::Held | Hold::Authorizing));
-    let legs = if b.live() {
-        b.trip.legs.iter().map(|s| s.leg).collect()
-    } else {
-        vec![]
-    };
-    (lapses.then_some(b.until), legs)
+    Footprint {
+        until: lapses(b).then_some(b.until),
+        legs: match b.live() {
+            true => b.trip.legs.iter().map(|s| s.leg).collect(),
+            false => vec![],
+        },
+        pending: b.status.pending,
+        review: b.review_since.is_some(),
+        paid: b.payment.is_some(),
+    }
 }
 /// The booking an input can change. Other inputs leave every footprint as is.
 fn subject(key: Id, input: &Input) -> Option<Id> {
@@ -126,11 +140,15 @@ fn subject(key: Id, input: &Input) -> Option<Id> {
         Input::Timer | Input::Reprice { .. } | Input::Change(..) => None,
     }
 }
-/// Expiry queue and live claims by leg. Derived from bookings, never journaled.
+/// Expiry queue, live claims by leg, outstanding effects, payment reviews and
+/// confirmations. Derived from bookings, never journaled.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 struct Index {
     expiry: Set<(Tick, Id)>,
     live: Map<Resource, Set<Id>>,
+    pending: Set<ActionId>,
+    review: Set<Id>,
+    paid: Set<Id>,
 }
 impl Index {
     fn build(bookings: &Map<Id, Booking>) -> Self {
@@ -140,19 +158,28 @@ impl Index {
         }
         index
     }
-    fn add(&mut self, id: Id, (until, legs): &Footprint) {
-        if let Some(until) = until {
-            self.expiry.insert((*until, id));
+    fn add(&mut self, id: Id, f: &Footprint) {
+        if let Some(until) = f.until {
+            self.expiry.insert((until, id));
         }
-        for r in legs {
+        for r in &f.legs {
             self.live.entry(*r).or_default().insert(id);
         }
-    }
-    fn remove(&mut self, id: Id, (until, legs): &Footprint) {
-        if let Some(until) = until {
-            self.expiry.remove(&(*until, id));
+        if let Some(effect) = f.pending {
+            self.pending.insert(ActionId(id, effect));
         }
-        for r in legs {
+        if f.review {
+            self.review.insert(id);
+        }
+        if f.paid {
+            self.paid.insert(id);
+        }
+    }
+    fn remove(&mut self, id: Id, f: &Footprint) {
+        if let Some(until) = f.until {
+            self.expiry.remove(&(until, id));
+        }
+        for r in &f.legs {
             if let Some(ids) = self.live.get_mut(r) {
                 ids.remove(&id);
                 if ids.is_empty() {
@@ -160,6 +187,11 @@ impl Index {
                 }
             }
         }
+        if let Some(effect) = f.pending {
+            self.pending.remove(&ActionId(id, effect));
+        }
+        self.review.remove(&id);
+        self.paid.remove(&id);
     }
 }
 #[derive(Debug, Default, Clone)]
@@ -227,11 +259,25 @@ impl Writer {
     pub fn now(&self) -> Tick {
         self.now
     }
+    /// Bookings in ID order, visiting only `pick` when indexed.
+    fn select<'a>(
+        &'a self,
+        pick: impl FnOnce(&'a Index) -> &'a Set<Id>,
+    ) -> impl Iterator<Item = (Id, &'a Booking)> + 'a {
+        let scan = self.index.is_none().then(|| self.bookings.iter());
+        let indexed = self
+            .index
+            .as_ref()
+            .map(|index| pick(index).iter().map(|id| (id, &self.bookings[id])));
+        scan.into_iter()
+            .flatten()
+            .chain(indexed.into_iter().flatten())
+            .map(|(&id, b)| (id, b))
+    }
     /// One logical confirmation per order. A consumer deduplicates by order ID.
     pub fn confirmations(&self) -> impl Iterator<Item = (Id, u64)> + '_ {
-        self.bookings
-            .iter()
-            .filter_map(|(&id, b)| b.payment.map(|reference| (id, reference)))
+        self.select(|index| &index.paid)
+            .filter_map(|(id, b)| b.payment.map(|reference| (id, reference)))
     }
     pub fn bookings(&self) -> &Map<Id, Booking> {
         &self.bookings
@@ -243,14 +289,45 @@ impl Writer {
         &self.conflicts
     }
     pub fn pending(&self) -> impl Iterator<Item = ActionId> + '_ {
-        self.bookings
-            .iter()
-            .filter_map(|(&id, b)| b.status.pending.map(|e| ActionId(id, e)))
+        let scan = self.index.is_none().then(|| {
+            self.bookings
+                .iter()
+                .filter_map(|(&id, b)| b.status.pending.map(|e| ActionId(id, e)))
+        });
+        let indexed = self
+            .index
+            .as_ref()
+            .map(|index| index.pending.iter().copied());
+        scan.into_iter()
+            .flatten()
+            .chain(indexed.into_iter().flatten())
+    }
+    /// The earliest time a held or authorizing booking lapses.
+    pub fn next_expiry(&self) -> Option<Tick> {
+        match &self.index {
+            Some(index) => index.expiry.first().map(|&(until, _)| until),
+            None => self
+                .bookings
+                .values()
+                .filter(|b| lapses(b))
+                .map(|b| b.until)
+                .min(),
+        }
+    }
+    /// Seats on the current layout that no live booking claims.
+    pub fn open_seats(&self, r: Resource) -> Set<String> {
+        let mut seats = self.leg(r).layout.seats.clone();
+        for (_, _, segment) in self.claims(r, None) {
+            for (_, seat) in &segment.claims {
+                seats.remove(seat);
+            }
+        }
+        seats
     }
     pub fn alerts(&self, max_age: u64, max_cents: u64) -> (Vec<Id>, bool) {
         let mut ids = vec![];
         let mut exposure = 0u128;
-        for (&id, b) in &self.bookings {
+        for (id, b) in self.select(|index| &index.review) {
             if let Some(t) = b.review_since {
                 if self.now.0 - t.0 >= max_age {
                     ids.push(id)
@@ -375,7 +452,7 @@ impl Writer {
                         let before = footprint(b);
                         b.expire(at);
                         let after = footprint(b);
-                        assert!(after.0.is_none(), "a due hold lapses");
+                        assert!(after.until.is_none(), "a due hold lapses");
                         index.remove(id, &before);
                         index.add(id, &after);
                     }

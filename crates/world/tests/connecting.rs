@@ -393,7 +393,41 @@ fn check_shadow(ops: Vec<(u8, usize, u8)>, switch: usize) -> Result<(), TestCase
             prop_assert_eq!(candidate.used(r), base.used(r));
             prop_assert_eq!(candidate.deficit(r), base.deficit(r));
             prop_assert_eq!(candidate.displaced(r), base.displaced(r));
+            prop_assert_eq!(candidate.open_seats(r), owner_open(&base, r));
+            prop_assert_eq!(base.open_seats(r), owner_open(&base, r));
+        }
+        let pending: Vec<_> = base.pending().collect();
+        prop_assert_eq!(candidate.pending().collect::<Vec<_>>(), pending);
+        let paid: Vec<_> = base.confirmations().collect();
+        prop_assert_eq!(candidate.confirmations().collect::<Vec<_>>(), paid);
+        for (age, cents) in [(0, 0), (3, 30_000), (u64::MAX, u64::MAX)] {
+            prop_assert_eq!(candidate.alerts(age, cents), base.alerts(age, cents));
+        }
+        prop_assert_eq!(candidate.next_expiry(), base.next_expiry());
+        for later in [0, 5, 15, 40] {
+            let due = |w: &Writer| w.next_expiry().is_some_and(|t| t.0 <= now + later);
+            prop_assert_eq!(due(&candidate), owner_due(&base, now + later));
+            prop_assert_eq!(due(&base), owner_due(&base, now + later));
         }
     }
     Ok(())
+}
+
+/// The P7 owner's availability projection, written independently of the views.
+fn owner_open(w: &Writer, r: Resource) -> BTreeSet<String> {
+    let mut seats = w.leg(r).layout.seats.clone();
+    for b in w.bookings().values().filter(|b| b.live()) {
+        for s in b.trip.legs.iter().filter(|s| s.leg == r) {
+            for (_, seat) in &s.claims {
+                seats.remove(seat);
+            }
+        }
+    }
+    seats
+}
+/// The P7 owner's check for a hold that a timer must expire.
+fn owner_due(w: &Writer, now: u64) -> bool {
+    w.bookings()
+        .values()
+        .any(|b| b.until.0 <= now && matches!(b.status.hold, Some(Hold::Held | Hold::Authorizing)))
 }
