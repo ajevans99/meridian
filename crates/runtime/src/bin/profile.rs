@@ -215,7 +215,17 @@ fn growth_events(commands: u64) -> impl Iterator<Item = Event> {
     })
 }
 
-fn growth(indexed: bool, windows: u64, per_window: u64) -> Value {
+/// The P7 owner's work around each command: the due-hold check before it,
+/// projection of two legs after it and a walk of outstanding effects.
+fn owner_views(w: &Writer) {
+    black_box(w.next_expiry().is_some_and(|t| t <= w.now()));
+    for r in [leg(1), leg(2)] {
+        black_box(w.open_seats(r));
+    }
+    black_box(w.pending().count());
+}
+
+fn growth(indexed: bool, owner: bool, windows: u64, per_window: u64) -> Value {
     let mut w = if indexed {
         writer().with_index()
     } else {
@@ -229,7 +239,11 @@ fn growth(indexed: bool, windows: u64, per_window: u64) -> Value {
         let start = Instant::now();
         for e in events.by_ref().take(per_window as usize) {
             let t = Instant::now();
-            samples.record(t, black_box(w.apply(e)));
+            let decision = black_box(w.apply(e));
+            if owner {
+                owner_views(&w);
+            }
+            samples.record(t, decision);
         }
         samples.elapsed = start.elapsed();
         assert_eq!(samples.rejected, 0);
@@ -240,7 +254,8 @@ fn growth(indexed: bool, windows: u64, per_window: u64) -> Value {
     assert_eq!(w.used(leg(2)), 0);
     assert_eq!(w.bookings().len() as u64, windows * per_window / 2);
     assert!(w.index_consistent());
-    json!({"writer":if indexed {"indexed"} else {"baseline"},"total":overall.summary(),"windows":summaries,"bookings_retained":w.bookings().len()})
+    json!({"writer":if indexed {"indexed"} else {"baseline"},"work":if owner {"owner"} else {"apply"},
+        "total":overall.summary(),"windows":summaries,"bookings_retained":w.bookings().len()})
 }
 
 /// Holds that lapse on their own, with every third one checking out first.
@@ -265,7 +280,25 @@ fn lapse_events(holds: u32) -> Vec<Event> {
     events
 }
 
+type Views = (
+    Vec<ActionId>,
+    Vec<(Id, u64)>,
+    (Vec<Id>, bool),
+    Option<Tick>,
+    Vec<std::collections::BTreeSet<String>>,
+);
+fn views(w: &Writer) -> Views {
+    (
+        w.pending().collect(),
+        w.confirmations().collect(),
+        w.alerts(0, 0),
+        w.next_expiry(),
+        [1, 2, 3].map(|n| w.open_seats(leg(n))).into(),
+    )
+}
+
 /// Shadow mode: feed each event to both writers and require equal decisions.
+/// Compare the read views every 1,000 events and at the end.
 fn shadow(growth_commands: u64, holds: u32) -> Value {
     let mut workloads = vec![
         ("burst", fixture("burst")),
@@ -278,11 +311,15 @@ fn shadow(growth_commands: u64, holds: u32) -> Value {
     for (name, events) in workloads {
         let mut base = writer();
         let mut candidate = writer().with_index();
-        let mut rejected = 0;
+        let (mut rejected, mut checks) = (0, 0);
         for (i, e) in events.iter().enumerate() {
             let decision = base.apply(e.clone());
             assert_eq!(candidate.apply(e.clone()), decision, "{name} event {i}");
             rejected += usize::from(decision.is_err());
+            if i % 1000 == 999 || i + 1 == events.len() {
+                assert_eq!(views(&candidate), views(&base), "{name} views at {i}");
+                checks += 1;
+            }
         }
         assert!(
             base == candidate && candidate.index_consistent(),
@@ -293,7 +330,10 @@ fn shadow(growth_commands: u64, holds: u32) -> Value {
             .values()
             .filter(|b| b.status.hold == Some(Hold::Expired))
             .count();
-        report[name] = json!({"events":events.len(),"identical_decisions":events.len(),"rejected":rejected,"expired":expired,"bookings":candidate.bookings().len()});
+        let pending = candidate.pending().count();
+        let confirmed = candidate.confirmations().count();
+        report[name] = json!({"events":events.len(),"identical_decisions":events.len(),"rejected":rejected,"expired":expired,
+            "bookings":candidate.bookings().len(),"view_checks":checks,"pending":pending,"confirmed":confirmed});
     }
     report
 }
@@ -339,17 +379,17 @@ fn main() {
                 json!((0..3).map(|_| search(100000)).collect::<Vec<_>>())
             );
         }
-        Some("growth") => {
+        Some(work @ ("growth" | "owner")) => {
             let indexed = match std::env::args().nth(2).as_deref() {
                 Some("baseline") => false,
                 Some("indexed") => true,
                 _ => panic!("expected baseline or indexed"),
             };
             black_box(batch("burst", 4));
-            println!("{}", growth(indexed, 6, 10_000));
+            println!("{}", growth(indexed, work == "owner", 6, 10_000));
         }
         Some("shadow") => println!("{}", shadow(60_000, 20_000)),
-        _ => panic!("expected writer, search, growth or shadow"),
+        _ => panic!("expected writer, search, growth, owner or shadow"),
     }
 }
 
@@ -370,8 +410,11 @@ mod tests {
         assert_eq!(report["growth"]["identical_decisions"], 2_000);
         assert_eq!(report["lapse"]["rejected"], 0);
         assert!(report["lapse"]["expired"].as_u64().unwrap() > 0);
-        for indexed in [false, true] {
-            let run = growth(indexed, 2, 100);
+        assert!(report["lapse"]["pending"].as_u64().unwrap() > 0);
+        assert_eq!(report["burst"]["confirmed"], LOAD);
+        assert!(report["growth"]["view_checks"].as_u64().unwrap() >= 2);
+        for (indexed, owner) in [(false, false), (true, false), (false, true), (true, true)] {
+            let run = growth(indexed, owner, 2, 100);
             assert_eq!(run["total"]["completed"], 200);
             assert_eq!(run["bookings_retained"], 100);
         }

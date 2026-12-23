@@ -1,5 +1,20 @@
 # Meridian progress · 2026-12-23
 
+## P8 · Indexed owner views in shadow
+
+Starting at main `e43fcc9`, the opt-in index from [decision 0009](decisions/0009-writer-index.md) also serves the reads the P7 owner repeats around every command. `next_expiry` replaces the due-hold scan, and `open_seats` replaces the availability projection scan. `pending`, `confirmations` and `alerts` follow indexed sets of outstanding effects, capture references and payment reviews. The P7 owner, journal and record formats are unchanged.
+
+**Demonstration** — `python3 scripts/writer_index.py --out runs/owner-views.json --parts shadow owner` produced the [recorded run](evidence/owner-views.json):
+
+- The shadow run matched all 91,167 decisions plus 94 snapshots of every view, including 6,666 outstanding authorizations on lapsed holds and 150 confirmations each in burst, sale and storm.
+- `profile owner` adds the owner's due-hold check, two-leg projection and effect walk to every growth command. The scanning views fell from 23,259–25,872 commands/s to 1,547–1,963 by the last window. The indexed views held 178,026–196,174/s with p99 under 11 µs. Peak RSS was about 42 MiB for both.
+
+**Checks** — `indexed_shadow` now compares every view with the scanning writer and with independent copies of the owner's projection and due-hold formulas after every step. It passed with 1,024 cases. Each of six deliberate defects failed it: unindexed pending effects, reviews or confirmations, the latest instead of the earliest expiry, open seats that ignore claims and pending effects never removed.
+
+**Limits** — Same shared Mac, with a load average of 8–15. The timed workload has one leg, one live hold, no outstanding effects and no reviews. Owner feed publication, telemetry, idempotency history, HTTP and journal are excluded.
+
+Next, replay recorded P7 journals through an owner using these views on an indexed writer. Compare replies, projections and outbox order before asking to switch. Admission reservation for release, expiry and reconciliation (decision 0008 item 3) remains unblocked.
+
 ## P8 · Indexed writer in shadow
 
 Starting at main `165c2f4`, the airline Writer has an opt-in index from [decision 0009](decisions/0009-writer-index.md). `Writer::with_index` keeps an expiry queue and live claims by leg instead of visiting every retained booking on each event. `Writer::new`, the P7 owner, the journal and every record format are unchanged.

@@ -1,0 +1,964 @@
+{
+  "host": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M5 Max",
+    "logical_cpus": 18,
+    "visible_memory_bytes": 68719476736,
+    "python": "3.15.3",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: aarch64-apple-darwin\nrelease: 1.90.0\nLLVM version: 20.1.8",
+    "mode": "cargo build --release --locked",
+    "profile_sha256": "66577234d98358a80568658359903255a3e68f169697a6a5dc231c5d8b221fb1"
+  },
+  "protocol": 2,
+  "parts": [
+    "shadow",
+    "owner"
+  ],
+  "shadow": {
+    "process": {
+      "wall_ns": 10405441166,
+      "cpu_s": 10.157013000000001,
+      "peak_rss_kib": 110064
+    },
+    "workloads": {
+      "burst": {
+        "bookings": 300,
+        "confirmed": 150,
+        "events": 1050,
+        "expired": 0,
+        "identical_decisions": 1050,
+        "pending": 0,
+        "rejected": 150,
+        "view_checks": 2
+      },
+      "growth": {
+        "bookings": 30000,
+        "confirmed": 0,
+        "events": 60000,
+        "expired": 0,
+        "identical_decisions": 60000,
+        "pending": 0,
+        "rejected": 0,
+        "view_checks": 60
+      },
+      "lapse": {
+        "bookings": 20000,
+        "confirmed": 0,
+        "events": 26666,
+        "expired": 19925,
+        "identical_decisions": 26666,
+        "pending": 6666,
+        "rejected": 0,
+        "view_checks": 27
+      },
+      "sale": {
+        "bookings": 300,
+        "confirmed": 150,
+        "events": 2250,
+        "expired": 0,
+        "identical_decisions": 2250,
+        "pending": 0,
+        "rejected": 1350,
+        "view_checks": 3
+      },
+      "storm": {
+        "bookings": 300,
+        "confirmed": 150,
+        "events": 1201,
+        "expired": 0,
+        "identical_decisions": 1201,
+        "pending": 0,
+        "rejected": 150,
+        "view_checks": 2
+      }
+    }
+  },
+  "owner": {
+    "baseline": [
+      {
+        "process": {
+          "wall_ns": 18370817166,
+          "cpu_s": 18.10207,
+          "peak_rss_kib": 42944
+        },
+        "run": {
+          "bookings_retained": 30000,
+          "total": {
+            "admitted": 60000,
+            "business_rejection_fraction": 0.0,
+            "business_rejections": 0,
+            "completed": 60000,
+            "completed_per_s": 3268.3973073432544,
+            "errors": 0,
+            "latency_ns": {
+              "max": 7863791,
+              "p50": 277042,
+              "p95": 702167,
+              "p99": 919667,
+              "p99.9": 1357416
+            },
+            "offered": 60000,
+            "overloaded": 0,
+            "queue_depth": 0,
+            "wall_s": 18.357621292
+          },
+          "windows": [
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 24264.362637965405,
+              "errors": 0,
+              "latency_ns": {
+                "max": 208875,
+                "p50": 39750,
+                "p95": 79584,
+                "p99": 86500,
+                "p99.9": 112875
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.412127042
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 8015.051465146399,
+              "errors": 0,
+              "latency_ns": {
+                "max": 6218541,
+                "p50": 122792,
+                "p95": 171000,
+                "p99": 182375,
+                "p99.9": 313541
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 1.247652625
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 4422.775140203487,
+              "errors": 0,
+              "latency_ns": {
+                "max": 5925709,
+                "p50": 215125,
+                "p95": 309250,
+                "p99": 384667,
+                "p99.9": 543208
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 2.261023833
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 2843.838466704677,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7205959,
+                "p50": 333333,
+                "p95": 490083,
+                "p99": 590208,
+                "p99.9": 1166000
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 3.516374125
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 2130.8069159187544,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7266583,
+                "p50": 431167,
+                "p95": 712208,
+                "p99": 854833,
+                "p99.9": 5032250
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 4.693057792
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 1605.8102389552018,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7863791,
+                "p50": 572417,
+                "p95": 924584,
+                "p99": 1103584,
+                "p99.9": 5522625
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 6.227385875
+            }
+          ],
+          "work": "owner",
+          "writer": "baseline"
+        }
+      },
+      {
+        "process": {
+          "wall_ns": 15351504792,
+          "cpu_s": 15.134392,
+          "peak_rss_kib": 42912
+        },
+        "run": {
+          "bookings_retained": 30000,
+          "total": {
+            "admitted": 60000,
+            "business_rejection_fraction": 0.0,
+            "business_rejections": 0,
+            "completed": 60000,
+            "completed_per_s": 3911.896846273547,
+            "errors": 0,
+            "latency_ns": {
+              "max": 7317875,
+              "p50": 230333,
+              "p95": 549000,
+              "p99": 687708,
+              "p99.9": 972375
+            },
+            "offered": 60000,
+            "overloaded": 0,
+            "queue_depth": 0,
+            "wall_s": 15.337827749
+          },
+          "windows": [
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 25871.73183432519,
+              "errors": 0,
+              "latency_ns": {
+                "max": 121167,
+                "p50": 36500,
+                "p95": 72417,
+                "p99": 75917,
+                "p99.9": 90125
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.38652225
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 8853.594204793502,
+              "errors": 0,
+              "latency_ns": {
+                "max": 6681625,
+                "p50": 110708,
+                "p95": 149708,
+                "p99": 164334,
+                "p99.9": 279917
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 1.1294847909999999
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 5167.596791025745,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7019583,
+                "p50": 184333,
+                "p95": 249084,
+                "p99": 277708,
+                "p99.9": 440416
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 1.9351355
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 3474.6481419275624,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7269250,
+                "p50": 277000,
+                "p95": 369166,
+                "p99": 443625,
+                "p99.9": 689375
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 2.87798925
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 2554.218828999155,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7255500,
+                "p50": 374917,
+                "p95": 510792,
+                "p99": 632916,
+                "p99.9": 4358166
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 3.915091333
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 1963.2462148551626,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7317875,
+                "p50": 485417,
+                "p95": 692083,
+                "p99": 837417,
+                "p99.9": 4296500
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 5.093604625
+            }
+          ],
+          "work": "owner",
+          "writer": "baseline"
+        }
+      },
+      {
+        "process": {
+          "wall_ns": 18342687750,
+          "cpu_s": 18.079349,
+          "peak_rss_kib": 42864
+        },
+        "run": {
+          "bookings_retained": 30000,
+          "total": {
+            "admitted": 60000,
+            "business_rejection_fraction": 0.0,
+            "business_rejections": 0,
+            "completed": 60000,
+            "completed_per_s": 3273.5225303870866,
+            "errors": 0,
+            "latency_ns": {
+              "max": 7660167,
+              "p50": 263292,
+              "p95": 742708,
+              "p99": 974292,
+              "p99.9": 1355917
+            },
+            "offered": 60000,
+            "overloaded": 0,
+            "queue_depth": 0,
+            "wall_s": 18.3288795
+          },
+          "windows": [
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 23259.39752345565,
+              "errors": 0,
+              "latency_ns": {
+                "max": 5698000,
+                "p50": 38750,
+                "p95": 79417,
+                "p99": 88666,
+                "p99.9": 161291
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.42993375
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 8160.994111454285,
+              "errors": 0,
+              "latency_ns": {
+                "max": 5540167,
+                "p50": 116292,
+                "p95": 169917,
+                "p99": 192000,
+                "p99.9": 313625
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 1.225340916
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 4524.935675471473,
+              "errors": 0,
+              "latency_ns": {
+                "max": 6847000,
+                "p50": 211250,
+                "p95": 300583,
+                "p99": 384750,
+                "p99.9": 637666
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 2.2099761669999998
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 2977.7265311041774,
+              "errors": 0,
+              "latency_ns": {
+                "max": 6595709,
+                "p50": 315375,
+                "p95": 484583,
+                "p99": 586167,
+                "p99.9": 1140083
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 3.35826675
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 2155.460698764401,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7374083,
+                "p50": 428958,
+                "p95": 701000,
+                "p99": 824500,
+                "p99.9": 2547333
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 4.639379417
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 1546.5553765417708,
+              "errors": 0,
+              "latency_ns": {
+                "max": 7660167,
+                "p50": 586292,
+                "p95": 982458,
+                "p99": 1138250,
+                "p99.9": 5928000
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 6.4659825
+            }
+          ],
+          "work": "owner",
+          "writer": "baseline"
+        }
+      }
+    ],
+    "indexed": [
+      {
+        "process": {
+          "wall_ns": 328197542,
+          "cpu_s": 0.32581299999999996,
+          "peak_rss_kib": 42720
+        },
+        "run": {
+          "bookings_retained": 30000,
+          "total": {
+            "admitted": 60000,
+            "business_rejection_fraction": 0.0,
+            "business_rejections": 0,
+            "completed": 60000,
+            "completed_per_s": 190712.0316342947,
+            "errors": 0,
+            "latency_ns": {
+              "max": 59250,
+              "p50": 5042,
+              "p95": 6125,
+              "p99": 7750,
+              "p99.9": 16291
+            },
+            "offered": 60000,
+            "overloaded": 0,
+            "queue_depth": 0,
+            "wall_s": 0.31461046
+          },
+          "windows": [
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 191522.87576041286,
+              "errors": 0,
+              "latency_ns": {
+                "max": 29500,
+                "p50": 5083,
+                "p95": 5875,
+                "p99": 7125,
+                "p99.9": 13667
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.052213084
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 189842.1754667944,
+              "errors": 0,
+              "latency_ns": {
+                "max": 36708,
+                "p50": 5000,
+                "p95": 6667,
+                "p99": 9375,
+                "p99.9": 15375
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.052675334
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 196173.63328281863,
+              "errors": 0,
+              "latency_ns": {
+                "max": 39959,
+                "p50": 4875,
+                "p95": 5875,
+                "p99": 7459,
+                "p99.9": 17167
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.05097525
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 188082.7638641777,
+              "errors": 0,
+              "latency_ns": {
+                "max": 59250,
+                "p50": 5083,
+                "p95": 6083,
+                "p99": 7458,
+                "p99.9": 17958
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.053168083
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 189334.17362364044,
+              "errors": 0,
+              "latency_ns": {
+                "max": 41708,
+                "p50": 5084,
+                "p95": 6042,
+                "p99": 7250,
+                "p99.9": 16625
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.052816667
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 189530.19293680863,
+              "errors": 0,
+              "latency_ns": {
+                "max": 25375,
+                "p50": 5042,
+                "p95": 6250,
+                "p99": 8208,
+                "p99.9": 13292
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.052762042
+            }
+          ],
+          "work": "owner",
+          "writer": "indexed"
+        }
+      },
+      {
+        "process": {
+          "wall_ns": 340190709,
+          "cpu_s": 0.337396,
+          "peak_rss_kib": 42960
+        },
+        "run": {
+          "bookings_retained": 30000,
+          "total": {
+            "admitted": 60000,
+            "business_rejection_fraction": 0.0,
+            "business_rejections": 0,
+            "completed": 60000,
+            "completed_per_s": 183575.17256303338,
+            "errors": 0,
+            "latency_ns": {
+              "max": 547125,
+              "p50": 5250,
+              "p95": 6250,
+              "p99": 8083,
+              "p99.9": 18541
+            },
+            "offered": 60000,
+            "overloaded": 0,
+            "queue_depth": 0,
+            "wall_s": 0.326841583
+          },
+          "windows": [
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 187170.55175333138,
+              "errors": 0,
+              "latency_ns": {
+                "max": 33292,
+                "p50": 5125,
+                "p95": 6125,
+                "p99": 8208,
+                "p99.9": 16541
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.053427208
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 178025.56087442522,
+              "errors": 0,
+              "latency_ns": {
+                "max": 547125,
+                "p50": 5250,
+                "p95": 6666,
+                "p99": 10916,
+                "p99.9": 20292
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.056171709
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 179658.6037382464,
+              "errors": 0,
+              "latency_ns": {
+                "max": 24375,
+                "p50": 5375,
+                "p95": 6375,
+                "p99": 8625,
+                "p99.9": 13958
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.055661125
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 180004.23009940734,
+              "errors": 0,
+              "latency_ns": {
+                "max": 30125,
+                "p50": 5416,
+                "p95": 6250,
+                "p99": 7125,
+                "p99.9": 9958
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.05555425
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 189208.04607215922,
+              "errors": 0,
+              "latency_ns": {
+                "max": 40792,
+                "p50": 5125,
+                "p95": 5917,
+                "p99": 6708,
+                "p99.9": 12875
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.052851875
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 188056.82686149553,
+              "errors": 0,
+              "latency_ns": {
+                "max": 49333,
+                "p50": 5084,
+                "p95": 6125,
+                "p99": 7250,
+                "p99.9": 16708
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.053175416
+            }
+          ],
+          "work": "owner",
+          "writer": "indexed"
+        }
+      },
+      {
+        "process": {
+          "wall_ns": 334176167,
+          "cpu_s": 0.33223400000000003,
+          "peak_rss_kib": 42832
+        },
+        "run": {
+          "bookings_retained": 30000,
+          "total": {
+            "admitted": 60000,
+            "business_rejection_fraction": 0.0,
+            "business_rejections": 0,
+            "completed": 60000,
+            "completed_per_s": 187325.67531194745,
+            "errors": 0,
+            "latency_ns": {
+              "max": 280250,
+              "p50": 5166,
+              "p95": 6042,
+              "p99": 7250,
+              "p99.9": 15292
+            },
+            "offered": 60000,
+            "overloaded": 0,
+            "queue_depth": 0,
+            "wall_s": 0.320297791
+          },
+          "windows": [
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 185271.9610822165,
+              "errors": 0,
+              "latency_ns": {
+                "max": 37750,
+                "p50": 5209,
+                "p95": 6083,
+                "p99": 7209,
+                "p99.9": 16375
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.053974708
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 183788.19748218256,
+              "errors": 0,
+              "latency_ns": {
+                "max": 48500,
+                "p50": 5250,
+                "p95": 6166,
+                "p99": 7208,
+                "p99.9": 16875
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.054410458
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 182450.53879924738,
+              "errors": 0,
+              "latency_ns": {
+                "max": 37791,
+                "p50": 5250,
+                "p95": 6542,
+                "p99": 8500,
+                "p99.9": 15542
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.054809375
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 185686.65262244237,
+              "errors": 0,
+              "latency_ns": {
+                "max": 42625,
+                "p50": 5208,
+                "p95": 6083,
+                "p99": 7083,
+                "p99.9": 15292
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.053854167
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 194323.9603502946,
+              "errors": 0,
+              "latency_ns": {
+                "max": 40041,
+                "p50": 4959,
+                "p95": 5750,
+                "p99": 6584,
+                "p99.9": 14500
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.051460458
+            },
+            {
+              "admitted": 10000,
+              "business_rejection_fraction": 0.0,
+              "business_rejections": 0,
+              "completed": 10000,
+              "completed_per_s": 193092.5951403421,
+              "errors": 0,
+              "latency_ns": {
+                "max": 280250,
+                "p50": 4959,
+                "p95": 5833,
+                "p99": 6666,
+                "p99.9": 14334
+              },
+              "offered": 10000,
+              "overloaded": 0,
+              "queue_depth": 0,
+              "wall_s": 0.051788625
+            }
+          ],
+          "work": "owner",
+          "writer": "indexed"
+        }
+      }
+    ]
+  }
+}
