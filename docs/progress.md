@@ -1,8 +1,39 @@
-# Meridian progress · 2026-12-21
+# Meridian progress · 2026-12-23
 
 ## Planned after P8 · Meridian Studio
 
-The [P9 plan](../IMPLEMENTATION_PLAN.md#11-p9--meridian-studio) starts with a disposable simulator on Ithaca. Compare stock and slim profiles with and without streaming before choosing a pool size. The intended demo rewinds a lost checkout across native iOS and web. No Mac measurements have been collected for this plan.
+The [P9 plan](../IMPLEMENTATION_PLAN.md#11-p9--meridian-studio) starts with a disposable simulator on Ithaca. Compare stock and slim profiles with and without streaming before choosing a pool size. The intended demo rewinds a lost checkout across native iOS and web. The first Mac acceptance evidence is below. Capacity measurements still need Ithaca.
+
+## P9 · First Mac evidence
+
+Starting at main `0af925c`, a shared developer Mac ran the P9.1, P9.2 and P9.3 acceptance paths against real iOS simulators. It was an M5 Max with 64 GB, macOS 27.3 and Xcode 27.1 RC (27A9275). Up to five unrelated simulators were booted and swap was nearly full, so these timings are not capacity evidence. Xcode 27 needed two fixes:
+
+- [#15](https://github.com/ajevans99/meridian/pull/15) bumps TCA to 1.27.1, because 1.22.3 fails with `cannot form key path to main actor-isolated subscript`.
+- [#16](https://github.com/ajevans99/meridian/pull/16) captures screenshots to a temporary file, because `simctl io … screenshot --type=png -` now writes a file named `-` instead of stdout. Before #16, Focus deleted the device and stayed in Screenshot mode with no frame and no error.
+
+**Demonstration** — With #15, `bash clients/apple/simulator.sh` exited 0 on iOS 27.3. Swift and Rust traces agreed, the build succeeded, and the lost reply reached `unknown`. Termination and relaunch reached `confirmed`, the recovery video was written and MeridianCI was deleted. `STUDIO_LINK=1` printed eight matching semantic frames between SwiftUI and the web Lab. The clients use different copy (“Check order” and “Check purchase”), but semantic parity holds.
+
+**P9.1** — `studio-host measure` on iOS 27.0 finished in 44 s. Boot took 20.7 s, the lost reply 4.46 s and confirmation 2.09 s, then the device was deleted. `recover` refused a live run with `studio-host: Benchmark still running`. After SIGKILL, it deleted the orphaned device. The matrix did not run because no qualified slim runtime, SimSlim or Appium was available.
+
+**P9.2** — With #15 and #16 in Screenshot mode on iOS 27.0, the helper digest was deliberately unapproved. A headless driver paired a controller. A reused pairing link showed Disconnected, and a second tab became a read-only observer.
+
+- Lost and recover each started on a fresh device and deleted the previous one.
+- Idle release came after 121 s. The checkpoint held session `confirmed` with draft 12A and world `{"remote": false, "decision": "confirmed"}`. Focus restored it on a new device at `confirmed`.
+- Stop exited 0 with no `MeridianStudio-*` devices left, and pre-existing devices were untouched.
+- After SIGKILL, the booted device and `owned.json` survived, and the next start deleted both.
+- `swift test` passed, as did eight host tests.
+
+`probe_browser.py` now reaches Live over loopback, delivers a key and recovers from a killed helper, but it fails after reload. The new socket pairs before the old one closes, `pair` refuses the grant still held by the old viewer, and the page shows “Pair again from the Mac menu”. All six runs failed this way. The Screenshot-mode reload test passes.
+
+**Missing evidence** — This run did not cover:
+
+- Simulator video, HID input and rotation through the reviewed helper.
+- StudioMenu startup.
+- The SimSlim and Appium matrix.
+- Xcode 16.4 with TCA 1.27.1, which #15's CI covers.
+- Dedicated-host timings.
+
+Next, merge #15 and #16, then decide how a reloaded tab reclaims its grant without allowing duplicated tabs. On Ithaca, run the stock and slim matrix before choosing a profile or pool size. P8 [expiry and claim indexes](decisions/0008-capacity.md) remain unblocked.
 
 ## P8 · Resilience and performance
 
