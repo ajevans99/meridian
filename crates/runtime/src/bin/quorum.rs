@@ -1,5 +1,7 @@
 //! Local durability drill. The driver controls elections and the transport schedule.
 //! Three independently restartable storage voters communicate over private pipes.
+#[path = "quorum/admission.rs"]
+mod admission;
 #[path = "quorum/group.rs"]
 mod group;
 #[path = "quorum/load.rs"]
@@ -296,7 +298,7 @@ fn main() -> Result<()> {
     let mut args = std::env::args_os().skip(1);
     let mode = args
         .next()
-        .context("pass drill, load, group or voter and a fresh directory")?;
+        .context("pass drill, load, group, admission or voter and a fresh directory")?;
     let path = args.next().context("missing directory")?;
     let root = Path::new(&path);
     let mut number = |default: f64| -> Result<f64> {
@@ -310,6 +312,7 @@ fn main() -> Result<()> {
         Some("load") => load::bench(root)?,
         // Optional seconds of arrivals per trial and rounds of every pairing.
         Some("group") => group::bench(root, number(5.0)?, number(3.0)? as usize)?,
+        Some("admission") => admission::bench(root, number(5.0)?, number(3.0)? as usize)?,
         _ => anyhow::bail!("unknown mode {mode:?}"),
     };
     println!("{}", serde_json::to_string_pretty(&result)?);

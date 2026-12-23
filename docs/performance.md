@@ -92,6 +92,47 @@ target/release/quorum group runs/group-01 > runs/group-01.json
 
 Two optional arguments after the directory set the seconds of arrivals per trial and the number of rounds. The defaults are 5 and 3.
 
+## Does reserved admission protect cleanup?
+
+**Keeping 16 of 64 queue slots for cleanup shed no releases in 18 trials. A shared queue shed up to 81% of them and left every seat in the market held.** These [admission trials](evidence/admission.json) answer the third item in [decision 0008](decisions/0008-capacity.md), and [decision 0011](decisions/0011-admission.md) records the result.
+
+`quorum admission` reuses the committer, calibration and Poisson arrivals from the group trial above. The market has a hot SEA–DTW–JFK departure with two seats and an unrelated MSP–DTW leg with one. In every ten arrivals, four hold a hot seat, two per seat, and one holds the other seat. The next five release those holds in the same order. Every hold that wins a seat therefore gives it back unless its release is shed. A shed release strands the seat until its hold expires, which is after the trial ends. The same arrivals at 2, 4 and 8 times the single-record rate reach two queues:
+
+- **Shared.** One first-come queue of 64 commands.
+- **Reserved.** A hold joins only while fewer than 48 commands are queued. A hot-departure hold also needs fewer than 16 hot holds queued. A release joins whenever the queue has room.
+
+Each queue runs with single-record commits and with groups of up to eight without a deliberate wait. Three rounds rotate the order. A shed command is an overload error and never reaches the writer. Accepted holds count seats won in five seconds of arrivals.
+
+| Offered | Commit | Queue | Releases shed | Hot holds shed | Other holds shed | Stranded seats | Accepted hot · other | p99 ms |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2× · 250/s | Single | Shared | 26.4–34.7% | 31.3–33.7% | 36.4–42.6% | 3 | 28–32 · 13–22 | 515–551 |
+| | | Reserved | 0% | 50.9–53.0% | 13.1–15.1% | 0 | 162–172 · 106–112 | 394–408 |
+| | Group ≤8 | Shared | 0% | 0% | 0% | 0 | 245–258 · 122–129 | 16.1–16.5 |
+| | | Reserved | 0% | 0% | 0% | 0 | 245–258 · 122–129 | 17.1–20.0 |
+| 4× · 501/s | Single | Shared | 51.8–58.0% | 58.4–61.0% | 69.3–71.7% | 3 | 18–20 · 9–12 | 513–566 |
+| | | Reserved | 0% | 75.7–77.7% | 50.2–54.3% | 0 | 194–203 · 116–125 | 379–422 |
+| | Group ≤8 | Shared | 0% | 0% | 0% | 0 | 502–508 · 251–254 | 16.4–21.4 |
+| | | Reserved | 0% | 0% | 0% | 0 | 502–508 · 251–254 | 17.1–24.1 |
+| 8× · 1,001/s | Single | Shared | 75.9–81.4% | 73.1–75.3% | 85.2–88.1% | 3 | 16–17 · 8 | 509–565 |
+| | | Reserved | 0% | 88.4–88.9% | 76.3–77.0% | 0 | 207–216 · 116–118 | 399–421 |
+| | Group ≤8 | Shared | 0–1.2% | 0–1.8% | 0–1.2% | 0–3 | 336–1,000 · 143–500 | 36.0–120.8 |
+| | | Reserved | 0% | 0.2–4.4% | 0% | 0 | 985–995 · 497–505 | 44.4–58.3 |
+
+- **A shed release cost more than one command.** With single-record commits, the shared queue stranded all three seats in every trial. Both markets then rejected every later hold. At 8× with groups, one shared round shed 29 of 2,480 releases and accepted 336 hot and 143 other holds. Every other 8× group trial accepted 985–1,000 and 497–505.
+- **The cap moved shedding to the hot departure.** With single-record commits, the reserved queue shed more hot holds and fewer holds in the other market. Capping shopping at 48 slots also cut p99 from 509–566 ms to 379–422 ms, because fewer commands could wait ahead. At 8× with groups the cap shed 3, 18 and 88 hot holds, including 3 in a round where the shared queue shed nothing. That is the price of the reserve.
+- **Groups removed most of the difference.** At 2× and 4× neither queue shed anything, and both admitted the same commands. Releases stayed within the 0.1% error budget in all 18 reserved trials and in 8 of 18 shared trials.
+- **Decisions matched.** All 36 journals read back from disk matched the acknowledged logs, and every online decision matched a scanning replay. Six pairings where both queues admitted every arrival had identical journals and decisions, covering 12 runs and 11,343 scheduled commands. At p99, every batch started within 20 µs of its deadline.
+
+The [group trial's](#does-group-commit-hold-under-continuous-demand) Mac ran these trials. A single-command record took 7.99 ms at p50 and 11.60 ms at p99, about 125/s. The load average was 4.6–6.5, two simulators were booted, about 26 of 27 GiB swap was in use and the data volume was 96% full. The run took 192 seconds with a 20 MiB peak RSS. The market has only three seats, so one stranded seat removes a third of the inventory. Count stranded seats rather than accepted holds when transferring this result. The workload has no expiry, provider callbacks or retries.
+
+```sh
+cargo build --locked --release -p meridian-runtime --bin quorum
+mkdir -p runs
+target/release/quorum admission runs/admission-01 > runs/admission-01.json
+```
+
+The optional seconds and rounds arguments match `quorum group`.
+
 ## Operational triage
 
 * If demand outruns service, compare admission losses, business reasons and time waiting with per-batch commit and application times. Preserve checkout lookups and effect reconciliation. Stop increasing traffic when the queue or launch lag grows.

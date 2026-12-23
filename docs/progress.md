@@ -1,5 +1,22 @@
 # Meridian progress · 2026-12-23
 
+## P8 · Reserved admission in shadow
+
+Stacked on the group-commit trial below, the `quorum` test binary has an admission trial for the third item in [decision 0008](decisions/0008-capacity.md). [Decision 0011](decisions/0011-admission.md) records the result. The P7 owner, its channel, its journal and every record format are unchanged.
+
+**Demonstration** — `target/release/quorum admission runs/admission-02` timed single-command records at 7.99 ms p50, about 125/s. It then offered the same Poisson arrivals at 2, 4 and 8 times that rate to a shared 64-command queue and to one that keeps 16 slots for releases and caps queued holds on the hot departure at 16. The market had a two-seat hot departure and a one-seat unrelated leg. Each hold was later released.
+
+- **With single-record commits** the shared queue shed 26.4–81.4% of releases and stranded all three seats in all nine trials. Only 16–32 hot and 8–22 other holds then won seats. The reserved queue shed no releases, stranded nothing and accepted 162–216 hot and 106–125 other holds. The cap moved shedding onto the hot departure: 50.9–88.9% of its holds, against 31.3–75.3% shared.
+- **With groups of up to eight** neither queue shed anything at 2× and 4×. At 8× one shared round shed 29 releases (1.17%) and stranded all three seats. It accepted 336 hot and 143 other holds, against at least 985 and 497 in every other 8× group trial. The reserved queue shed no releases, but its cap shed 3–88 hot holds per round.
+
+All 36 journals read back from disk matched the acknowledged logs, and every online decision matched a scanning replay. Six pairings where both queues admitted every arrival were identical: 12 runs and 11,343 scheduled commands. See [the table and conditions](performance.md#does-reserved-admission-protect-cleanup).
+
+**Checks** — On macOS 27.3 with Rust 1.90.0, `sh scripts/check.sh` exited 0, covering 73 Rust tests, WASM, the CLI build and 54 restores. A simulated-clock burst matches an independent Python model of both queues exactly. Further tests cover sustained overload, agreement when nothing is shed and a real-disk smoke trial. Each of three deliberate admission defects failed at least one test: confining releases to the shopping slots, ignoring the hot cap and never releasing the hot count. The group-commit tests still pass after the trial was generalized over workloads.
+
+**Limits** — The market has three seats, so accepted-hold counts overstate the effect of one stranded seat. Holds outlast each trial. The workload has no expiry, provider callbacks, capture reconciliation or client retries. It ran on one shared Mac and its internal SSD, without Linux, quorum or HTTP. The reserve and cap of 16 are untuned.
+
+Next, merge group commit ([#20](https://github.com/ajevans99/meridian/pull/20)) and retarget this trial to main. Then version a batch journal entry in the host, with the reader shipped before the writer and kill tests around the rename. Class-aware admission in the host follows from the checklist in decision 0011. A connected replay of P7 journals through indexed owner views and regional stale-resource diversion (decision 0008 item 4) remain unblocked.
+
 ## P8 · Group commit in shadow
 
 Starting at main `e43fcc9`, the `quorum` test binary has a continuous-demand group-commit trial for the second item in [decision 0008](decisions/0008-capacity.md). [Decision 0010](decisions/0010-group-commit.md) records the result. The P7 owner, its journal and every record format are unchanged.
