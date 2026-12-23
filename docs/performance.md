@@ -14,8 +14,8 @@ All tests used synthetic data. No cloud infrastructure was provisioned. Results 
 | Mixed 250,000 searches, 10,000 holds and 2,000 checkouts per second | Untested at scale | Two 60-second runs at 250, 10 and 2 per second with simulated origin delays. |
 | Search p99 under 120 ms per origin | Inconsistent at reduced rate | Missed at all origins in trial one. Met at all three in the repeat with lower launch lag. |
 | Hold and checkout p99 under 500 ms per origin | Met at reduced rate | Both runs passed. Only four successful checkouts per run. Most attempts were business rejections. |
-| Operational errors at most 0.1% per endpoint per origin | Missed for London search | 6.44% then 6.60% from suppressed offers. Other search and write endpoints met the reduced-rate budget. |
-| Availability lag p99 under two seconds | Missed on the hot key | About 28 s during a forced feed pause. The other route stayed below 300 ms. |
+| Operational errors at most 0.1% per endpoint per origin | Missed for London search | 6.44% then 6.60% from suppressed offers. Other search and write endpoints met the reduced-rate budget. [Shadow diversion](regional.md#divert-stale-routes-before-suppressing) to a current replica removed every suppression on a Mac. |
+| Availability lag p99 under two seconds | Missed on the hot key | About 28 s during a forced feed pause. The other route stayed below 300 ms. Shadow diversion kept the hot key at 262–265 ms. |
 | Suppress offers older than 30 seconds | Met in both trials | The oldest delivered hot-route view was under 30 seconds. |
 | Single-node recovery, fenced quorum and current reads | Met for injected cases | Lost replies, restarts, incomplete transfer, minority partition and simulated disk exhaustion. No acknowledged losses, duplicate captures or duplicate seat assignments. |
 | Reference airline, 100 million people, 20 billion events, five nines | Untested | The history benchmark measures repeated 10,000-person synthetic weeks. No year-long availability or geography claim. |

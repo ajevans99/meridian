@@ -1,5 +1,22 @@
 # Meridian progress · 2026-12-23
 
+## P8 · Regional diversion in shadow
+
+Starting at main `e43fcc9`, the loopback regional harness can divert a stale key to a current replica, for the fourth item in [decision 0008](decisions/0008-capacity.md). [Decision 0012](decisions/0012-regional-diversion.md) records the result. Suppression remains the default, and no runtime code changed.
+
+**Demonstration** — `python3 scripts/regional.py --compare 3` ran the existing 60-second schedule three times under each policy on this Mac. Each run included London's frozen DTW–SEA feed and Seattle's outage.
+
+- **Suppression after 30 s** reproduced the Linux runs: 28.13 s lag p99 on the hot route, 317–319 suppressed London searches (6.34–6.38%) and 125–131 holds that lost a seat they had been shown.
+- **Diversion after 1 s** sent 2,492–2,493 London hot-route searches to Detroit. Hot-route lag p99 fell to 262–265 ms with no suppression. Holds that lost a seat after a stale offer fell to 61–69. London search p99 rose from about 9 ms to 98 ms.
+
+False sellouts rose from 1,293–1,305 to 1,585–1,660. The frozen view had hidden ordinary turnover. DTW–MSP, Seattle's fallback and the four captures were unchanged. Simulated shoppers hold on a fixed schedule, so the trial does not measure lost sales. See [the table and conditions](regional.md#divert-stale-routes-before-suppressing).
+
+**Checks** — `--smoke` passed under both policies, and all six full trials passed the harness's assertions. These cover four captures, every hold released, final feeds matching the writer, Seattle failover and recovery, DTW–MSP isolation, and diversion actually exercised. The harness now runs on macOS. Linux host reporting is unchanged. On macOS 27.3, `sh scripts/check.sh` exited 0 with 64 Rust tests, WASM, the CLI build and 54 restores.
+
+**Limits** — Loopback with injected trip times at one thousandth of the §18 rate, with the generator on the serving host. The one-second threshold is untuned. The extra load diversion puts on the writer region was not stressed. Snapshot age does not detect a feed that refreshes from a lagging source.
+
+Next, merge the group commit, owner views and admission trials ([#20](https://github.com/ajevans99/meridian/pull/20), [#21](https://github.com/ajevans99/meridian/pull/21), [#22](https://github.com/ajevans99/meridian/pull/22)). After that, version a batch journal entry in the host with the reader shipped first, and replay P7 journals through indexed owner views. A regional repeat needs a separate generator host and a shopper model that reacts to what it sees.
+
 ## P8 · Indexed writer in shadow
 
 Starting at main `165c2f4`, the airline Writer has an opt-in index from [decision 0009](decisions/0009-writer-index.md). `Writer::with_index` keeps an expiry queue and live claims by leg instead of visiting every retained booking on each event. `Writer::new`, the P7 owner, the journal and every record format are unchanged.
