@@ -43,7 +43,8 @@ class DeviceTest(unittest.IsolatedAsyncioTestCase):
                 if command == "launch":
                     (data / "Documents/studio-ready").write_text(args[3] + " browsing")
                 if command == "io":
-                    return b"\x89PNG\r\n\x1a\nfixture"
+                    Path(args[-1]).write_bytes(b"\x89PNG\r\n\x1a\nfixture")
+                    return b""
 
             with patch("device.sim", sim):
                 lab = Device(root, app, "fixture")

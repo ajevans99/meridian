@@ -201,7 +201,12 @@ class Studio:
             if not self.stopping:
                 raise
             return
-        except (OSError, TimeoutError, ValueError, RuntimeError):
+        except (OSError, TimeoutError, ValueError, RuntimeError) as error:
+            print(
+                f"studio: focus failed: {type(error).__name__}: {error}",
+                file=sys.stderr,
+                flush=True,
+            )
             await self.device.cleanup()
             await self.invalidate("Screenshot")
             return

@@ -1,5 +1,7 @@
 import asyncio
+import contextlib
 import hashlib
+import io
 import os
 import shutil
 import subprocess
@@ -59,6 +61,20 @@ class TestStudio(unittest.IsolatedAsyncioTestCase):
         self.host.device.cleanup.assert_awaited_once()
         self.assertIsNone(self.host.job)
         self.assertIsNone(self.host.pair(Mock(), self.host.ticket))
+
+    async def test_focus_failure_is_reported(self):
+        self.host.device.focus = AsyncMock(
+            side_effect=ValueError("invalid simulator image")
+        )
+        self.host.device.cleanup = AsyncMock()
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            await self.host.focus("lost")
+        self.host.device.cleanup.assert_awaited_once()
+        self.assertEqual(self.host.mode, "Screenshot")
+        self.assertIsNone(self.host.job)
+        self.assertIn(
+            "focus failed: ValueError: invalid simulator image", err.getvalue()
+        )
 
     async def test_roles(self):
         h = self.host
