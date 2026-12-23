@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import plistlib
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -171,7 +172,10 @@ class Device:
         return nonce
 
     async def snapshot(self, revision=None):
-        png = await sim("io", self.udid, "screenshot", "--type=png", "-")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "frame.png"
+            await sim("io", self.udid, "screenshot", "--type=png", str(path))
+            png = path.read_bytes()
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError("invalid simulator image")
         self.revision = revision or uuid.uuid4().hex
