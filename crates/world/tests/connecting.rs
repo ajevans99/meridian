@@ -280,3 +280,120 @@ fn check_trace(ops: Vec<(u8, usize, u8)>) -> Result<(), TestCaseError> {
     }
     Ok(())
 }
+fn route(path: &[u32], party: &[u32], seat: Option<String>) -> Trip {
+    let mut t = Trip {
+        from: "DTW".into(),
+        to: if path.contains(&4) { "SIN" } else { "HND" }.into(),
+        party: party.iter().copied().map(Passenger).collect(),
+        legs: path
+            .iter()
+            .map(|&i| Segment {
+                leg: resource(i),
+                layout: 1,
+                claims: vec![],
+            })
+            .collect(),
+        price_version: 1,
+        cents: 50000 * party.len() as u64,
+    };
+    if let Some(seat) = seat {
+        t.legs[0].claims.push((Passenger(party[0]), seat));
+    }
+    t
+}
+proptest! {
+ #[test]
+ fn indexed_shadow(ops in prop::collection::vec((0u8..20,0usize..8,0u8..6),1..120), switch in 0usize..120){
+     check_shadow(ops, switch)?;
+ }
+}
+/// The indexed candidate must match the scanning writer on every decision.
+fn check_shadow(ops: Vec<(u8, usize, u8)>, switch: usize) -> Result<(), TestCaseError> {
+    let mut base = network(7, 3);
+    let mut candidate = network(7, 3);
+    let mut now = 0;
+    let mut trips = std::collections::BTreeMap::<Id, Trip>::new();
+    let mut history = vec![];
+    for (i, (op, slot, delay)) in ops.into_iter().enumerate() {
+        if i == switch {
+            candidate = candidate.with_index();
+        }
+        let key = i as Id + 1;
+        now += u64::from(delay);
+        let ids: Vec<Id> = trips.keys().copied().collect();
+        let id = ids.get(slot % ids.len().max(1)).copied().unwrap_or(0);
+        let seat = (slot % 3 != 0).then(|| format!("12{}", (b'A' + (slot % 5) as u8) as char));
+        let input = match op {
+            0..=3 => {
+                let path: &[u32] = [&[1, 2][..], &[1, 3], &[1, 2, 4]][slot % 3];
+                let party: &[u32] = if delay % 2 == 0 {
+                    &[key as u32]
+                } else {
+                    &[key as u32, key as u32 + 1000]
+                };
+                Reserve(route(path, party, seat), Tick(now + 15))
+            }
+            4 => Release(id),
+            5 | 6 => Checkout(id),
+            7..=11 => Report(
+                ActionId(id, if op < 10 { Authorize } else { Capture }),
+                match delay {
+                    0 => Failure,
+                    1 => Unknown,
+                    _ => Success(id),
+                },
+            ),
+            12 => Report(ActionId(id, Void), Success(id)),
+            13..=15 => match trips.get(&id) {
+                Some(old) => {
+                    let mut next = old.clone();
+                    if next.legs.len() == 2 {
+                        let other = if next.legs[1].leg == resource(2) {
+                            3
+                        } else {
+                            2
+                        };
+                        next.legs[1] = Segment {
+                            leg: resource(other),
+                            layout: 1,
+                            claims: vec![],
+                        };
+                    }
+                    Rebook(id, next)
+                }
+                None => Timer,
+            },
+            16 => Change(
+                resource(slot as u32 % 4 + 1),
+                (delay % 2 == 0).then(|| layout(2, 7)),
+            ),
+            _ => Timer,
+        };
+        let e = event(key, now, input);
+        let decision = base.apply(e.clone());
+        prop_assert_eq!(candidate.apply(e.clone()), decision);
+        if decision.is_ok() {
+            match &e.input {
+                Reserve(t, _) => {
+                    trips.insert(key, t.clone());
+                }
+                Rebook(id, t) => {
+                    trips.insert(*id, t.clone());
+                }
+                _ => {}
+            }
+        }
+        history.push(e);
+        let prior = history[slot % history.len()].clone();
+        prop_assert_eq!(candidate.apply(prior.clone()), base.apply(prior));
+        prop_assert!(base == candidate);
+        prop_assert_eq!(candidate.indexed(), i >= switch);
+        prop_assert!(candidate.index_consistent());
+        for r in (1..=4).map(resource) {
+            prop_assert_eq!(candidate.used(r), base.used(r));
+            prop_assert_eq!(candidate.deficit(r), base.deficit(r));
+            prop_assert_eq!(candidate.displaced(r), base.displaced(r));
+        }
+    }
+    Ok(())
+}

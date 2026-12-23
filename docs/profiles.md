@@ -27,7 +27,7 @@ For every row offered = admitted = completed, queue depth zero, with zero overlo
 | Soak | 55,872 | 30.020 | 1,861 | 0% | 296.12 | 1,425.00 | 3,679.90 | 16,899.01 |
 | Lookup | 100,000 | 3.445 | 29,032 | 0% | 14.27 | 39.32 | 305.44 | 3,217.93 |
 
-**Writer target.** Each short trial exceeded 100,000 commands/s and stayed under 100 μs p99 in memory. Every five-second soak window missed both thresholds. The [authority](../crates/airline/src/booking.rs) visits all retained bookings when advancing time and scans for live claims when checking availability. Profile expiry and per-leg claim indexes under the identical soak first. The writer path excludes disk and replication, so faster consensus alone cannot eliminate this slowdown. The changing passenger mix between short and long trials prevents using the ratio between those trials as a causal estimate of one particular cost.
+**Writer target.** Each short trial exceeded 100,000 commands/s and stayed under 100 μs p99 in memory. Every five-second soak window missed both thresholds. The [authority](../crates/airline/src/booking.rs) visits all retained bookings when advancing time and scans for live claims when checking availability. The [indexed shadow candidate](#indexed-writer-comparison) removes both scans and stayed flat over the same growing sequence on another host. The writer path excludes disk and replication, so faster consensus alone cannot eliminate this slowdown. The changing passenger mix between short and long trials prevents using the ratio between those trials as a causal estimate of one particular cost.
 
 **Search target.** One reader achieved 24,339 to 43,364 lookups/s, below the 250,000/s stress input even on two keys. A 60-second test across 3.65 million timetable entries remains untested. No per-origin latency or regional capacity claim follows from a local lookup.
 
@@ -60,3 +60,46 @@ Percentiles use nearest rank over individually timed operations. All three short
 **Search.** Two prebuilt indicative availability snapshots each contain 175 synthetic seat labels. Nine of every ten requests target DTW–JFK, the remainder SEA–DTW. One thread reads the real projection and encodes a JSON snapshot 100,000 times per trial following 10,000 warm-up requests. Timings include locking, lookup, response materialization, JSON serialization and buffer release. They exclude HTTP, authentication, timetable construction, connection enumeration, dynamic pricing, concurrent index replacement and network delivery.
 
 **World.** Each command runs the real history CLI from a cold January 8, 2024 start through January 14, with 10,000 synthetic people, seed 42, 6,250 demand basis points, V1 market mix and one worker. Two discarded process launches precede 20 measured weekly runs per condition. The storm cancels the second MSP rotation on the final day. The normal condition disables storms. Each condition must reproduce one canonical event digest, and the two digests must differ. Wall time includes process startup, simulation, Parquet output and checkpoint writes. It excludes cleanup, downstream SQL verification and a prior-year warm-up. A completed operation is one entire simulation. Passenger choices do not count as rejected simulations. With 20 samples, p95 is the second slowest result and both tail percentiles are the maximum. Treat them as samples only.
+
+## Indexed writer comparison
+
+[Decision 0009](decisions/0009-writer-index.md) adds an opt-in expiry queue and live claims by leg. To compare it with the scanning writer on identical work, the soak's reserve-and-release sequence runs as six fixed windows of 10,000 commands. That retains 30,000 released bookings and 60,000 receipts, slightly more than the 30-second soak above. The sequence never lets a hold lapse. A separate shadow run covers lapses.
+
+```sh
+cargo build --locked --release -p meridian-runtime --bin profile
+python3 scripts/writer_index.py --out runs/writer-index.json
+```
+
+The script first runs `profile shadow`, which feeds each event to both writers and stops on the first differing decision or final state. Then it alternates `profile growth baseline` and `profile growth indexed` for three rounds. The [recorded run](evidence/writer-index.json) is from an Apple M5 Max with 18 logical CPUs and 64 GiB, running macOS 27.3, Rust 1.90.0 release and Python 3.15.3. It was a shared developer machine. Two unrelated iOS simulators were booted, the load average was about 8 and swap was nearly full. No CPU affinity was available. The rates are only a paired comparison on that host, not capacity.
+
+**Shadow.** Every decision and final state matched:
+
+| Workload | Decisions |
+|---|---:|
+| Burst | 1,050 |
+| Sale | 2,250 |
+| Storm | 1,201 |
+| Lapse | 26,666 |
+| Growth | 60,000 |
+
+In the lapse workload, 19,925 of 20,000 holds expired through the queue, and every third hold had checked out first.
+
+**Growth.** Each row is one process. Completed/s covers all 60,000 commands.
+
+| Writer | Round | Completed/s | First window/s | Last window/s | p50 µs | p99 µs | p99.9 µs | Last-window p99 µs | Peak RSS KiB | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Scanning | 1 | 10,088 | 91,716 | 4,306 | 73.00 | 434.54 | 758.29 | 639.96 | 42,848 | 5.83 |
+| Scanning | 2 | 13,728 | 100,980 | 7,159 | 62.04 | 227.04 | 317.46 | 282.12 | 42,880 | 4.34 |
+| Scanning | 3 | 13,934 | 102,556 | 6,827 | 57.83 | 232.62 | 339.92 | 290.46 | 42,864 | 4.28 |
+| Indexed | 1 | 2,900,460 | 2,851,847 | 3,047,581 | 0.29 | 1.29 | 2.25 | 1.17 | 42,848 | 0.03 |
+| Indexed | 2 | 2,827,421 | 2,725,105 | 2,962,816 | 0.29 | 1.33 | 4.00 | 1.17 | 42,784 | 0.03 |
+| Indexed | 3 | 2,704,154 | 2,643,230 | 2,836,913 | 0.29 | 1.38 | 4.21 | 1.21 | 42,720 | 0.03 |
+
+The scanning writer lost 93–95% of its throughput between the first and last windows. The indexed writer did not degrade. The opposite trend is within this host's noise. Peak memory was the same, because retained bookings and receipts dominate and the soak keeps at most one live claim. Memory still grows with history.
+
+**Limits.**
+- The macOS clock ticks every 41.67 ns, so sub-microsecond percentiles are quantized.
+- Wall time includes the same discarded burst warm-up in every process.
+- The workload exercises one leg and one live hold. Wide live inventories and many legs per booking are covered only by the shadow and property tests, without timing.
+- The writer excludes disk, replication, admission and the P7 owner's own projection and expiry scans.
+- These results do not assign separate costs to the expiry scan and the claim scan.
