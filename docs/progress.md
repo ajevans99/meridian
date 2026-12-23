@@ -23,17 +23,18 @@ Starting at main `0af925c`, a shared developer Mac ran the P9.1, P9.2 and P9.3 a
 - After SIGKILL, the booted device and `owned.json` survived, and the next start deleted both.
 - `swift test` passed, as did eight host tests.
 
-`probe_browser.py` now reaches Live over loopback, delivers a key and recovers from a killed helper, but it fails after reload. The new socket pairs before the old one closes, `pair` refuses the grant still held by the old viewer, and the page shows “Pair again from the Mac menu”. All six runs failed this way. The Screenshot-mode reload test passes.
+`probe_browser.py` reached Live over loopback, delivered a key and recovered from a killed helper, then failed after reload in all six runs. The new socket paired before the old one closed, `pair` refused the grant still held by the old viewer, and the page showed “Pair again from the Mac menu”. A reconnect now waits up to three seconds for the previous holder to leave. With that change the probe passed six of six runs, and nine host tests passed, including a duplicated grant that is still refused while the original stays open. The Screenshot-mode reload test also passes.
 
-**Missing evidence** — This run did not cover:
+**Missing evidence** — These runs did not cover:
 
 - Simulator video, HID input and rotation through the reviewed helper.
 - StudioMenu startup.
 - The SimSlim and Appium matrix.
-- Xcode 16.4 with TCA 1.27.1, which #15's CI covers.
 - Dedicated-host timings.
 
-Next, merge #15 and #16, then decide how a reloaded tab reclaims its grant without allowing duplicated tabs. On Ithaca, run the stock and slim matrix before choosing a profile or pool size. P8 [expiry and claim indexes](decisions/0008-capacity.md) remain unblocked.
+The hosted `simulator` job for #15 built TCA 1.27.1 with Xcode 16.4.
+
+Next, on Ithaca, run the stock and slim matrix before choosing a profile or pool size. P8 [expiry and claim indexes](decisions/0008-capacity.md) remain unblocked.
 
 ## P8 · Resilience and performance
 
