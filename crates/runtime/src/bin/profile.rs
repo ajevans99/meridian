@@ -201,6 +201,103 @@ fn soak(seconds: u64) -> Value {
     json!({"total":overall.summary(),"windows":windows,"bookings_retained":w.bookings().len()})
 }
 
+/// The soak's reserve and release sequence in fixed command windows, so the
+/// baseline and indexed writers process identical work.
+fn growth_events(commands: u64) -> impl Iterator<Item = Event> {
+    (1..=commands).map(|key| Event {
+        key,
+        at: Tick(key),
+        input: if key % 2 == 1 {
+            reservation(1, 1)
+        } else {
+            Input::Release(key - 1)
+        },
+    })
+}
+
+fn growth(indexed: bool, windows: u64, per_window: u64) -> Value {
+    let mut w = if indexed {
+        writer().with_index()
+    } else {
+        writer()
+    };
+    let mut events = growth_events(windows * per_window);
+    let mut summaries = Vec::new();
+    let mut overall = Samples::default();
+    for _ in 0..windows {
+        let mut samples = Samples::default();
+        let start = Instant::now();
+        for e in events.by_ref().take(per_window as usize) {
+            let t = Instant::now();
+            samples.record(t, black_box(w.apply(e)));
+        }
+        samples.elapsed = start.elapsed();
+        assert_eq!(samples.rejected, 0);
+        overall.elapsed += samples.elapsed;
+        overall.ns.extend_from_slice(&samples.ns);
+        summaries.push(samples.summary());
+    }
+    assert_eq!(w.used(leg(2)), 0);
+    assert_eq!(w.bookings().len() as u64, windows * per_window / 2);
+    assert!(w.index_consistent());
+    json!({"writer":if indexed {"indexed"} else {"baseline"},"total":overall.summary(),"windows":summaries,"bookings_retained":w.bookings().len()})
+}
+
+/// Holds that lapse on their own, with every third one checking out first.
+fn lapse_events(holds: u32) -> Vec<Event> {
+    let mut events = Vec::new();
+    for n in 1..=holds {
+        let key = events.len() as u64 + 1;
+        let input = Input::Reserve(trip(n % SEATS + 1, 2, n), Tick(key + 100));
+        events.push(Event {
+            key,
+            at: Tick(key),
+            input,
+        });
+        if n.is_multiple_of(3) {
+            events.push(Event {
+                key: key + 1,
+                at: Tick(key + 1),
+                input: Input::Checkout(key),
+            });
+        }
+    }
+    events
+}
+
+/// Shadow mode: feed each event to both writers and require equal decisions.
+fn shadow(growth_commands: u64, holds: u32) -> Value {
+    let mut workloads = vec![
+        ("burst", fixture("burst")),
+        ("sale", fixture("sale")),
+        ("storm", fixture("storm")),
+        ("lapse", lapse_events(holds)),
+    ];
+    workloads.push(("growth", growth_events(growth_commands).collect()));
+    let mut report = json!({});
+    for (name, events) in workloads {
+        let mut base = writer();
+        let mut candidate = writer().with_index();
+        let mut rejected = 0;
+        for (i, e) in events.iter().enumerate() {
+            let decision = base.apply(e.clone());
+            assert_eq!(candidate.apply(e.clone()), decision, "{name} event {i}");
+            rejected += usize::from(decision.is_err());
+        }
+        assert!(
+            base == candidate && candidate.index_consistent(),
+            "{name} state"
+        );
+        let expired = candidate
+            .bookings()
+            .values()
+            .filter(|b| b.status.hold == Some(Hold::Expired))
+            .count();
+        report[name] = json!({"events":events.len(),"identical_decisions":events.len(),"rejected":rejected,"expired":expired,"bookings":candidate.bookings().len()});
+    }
+    report
+}
+
 fn search(count: usize) -> Value {
     let f = Feed::new(1);
     for k in [HOT, OTHER] {
@@ -242,7 +339,17 @@ fn main() {
                 json!((0..3).map(|_| search(100000)).collect::<Vec<_>>())
             );
         }
-        _ => panic!("expected writer or search"),
+        Some("growth") => {
+            let indexed = match std::env::args().nth(2).as_deref() {
+                Some("baseline") => false,
+                Some("indexed") => true,
+                _ => panic!("expected baseline or indexed"),
+            };
+            black_box(batch("burst", 4));
+            println!("{}", growth(indexed, 6, 10_000));
+        }
+        Some("shadow") => println!("{}", shadow(60_000, 20_000)),
+        _ => panic!("expected writer, search, growth or shadow"),
     }
 }
 
@@ -256,6 +363,18 @@ mod tests {
             assert_eq!(results["completed"], fixture(scenario).len());
         }
         assert_eq!(search(10)["completed"], 10);
+    }
+    #[test]
+    fn shadow_and_growth_agree_across_writers() {
+        let report = shadow(2_000, 400);
+        assert_eq!(report["growth"]["identical_decisions"], 2_000);
+        assert_eq!(report["lapse"]["rejected"], 0);
+        assert!(report["lapse"]["expired"].as_u64().unwrap() > 0);
+        for indexed in [false, true] {
+            let run = growth(indexed, 2, 100);
+            assert_eq!(run["total"]["completed"], 200);
+            assert_eq!(run["bookings_retained"], 100);
+        }
     }
     #[test]
     fn percentiles_use_nearest_rank() {

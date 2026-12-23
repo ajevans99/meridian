@@ -8,8 +8,8 @@ All tests used synthetic data. No cloud infrastructure was provisioned. Results 
 
 | Target | Result | Evidence |
 |---|---|---|
-| In-memory writer 100,000 commands/s | Met briefly, missed over time | 453,699/s burst, 332,247/s skewed sale, 330,727/s storm. 1,861/s across the 30-second soak. |
-| In-memory application p99 under 100 μs | Met briefly, missed over time | Burst 5.79 μs, sale 9.87 μs, storm 10.63 μs. Soak 3,680 μs. |
+| In-memory writer 100,000 commands/s | Met briefly, missed over time | 453,699/s burst, 332,247/s skewed sale, 330,727/s storm. 1,861/s across the 30-second soak. The opt-in [indexed shadow writer](profiles.md#indexed-writer-comparison) held 2.6–3.0 million/s over a 60,000-command growing run on a shared Mac. The P7 path still scans. |
+| In-memory application p99 under 100 μs | Met briefly, missed over time | Burst 5.79 μs, sale 9.87 μs, storm 10.63 μs. Soak 3,680 μs. Indexed shadow p99 1.29–1.38 μs on the Mac. |
 | 250,000 timetable searches/s on 3.65 million legs | Untested | Snapshot lookup and JSON encoding reached 29,032/s on two keys. No full timetable or route enumeration. |
 | Mixed 250,000 searches, 10,000 holds and 2,000 checkouts per second | Untested at scale | Two 60-second runs at 250, 10 and 2 per second with simulated origin delays. |
 | Search p99 under 120 ms per origin | Inconsistent at reduced rate | Missed at all origins in trial one. Met at all three in the repeat with lower launch lag. |

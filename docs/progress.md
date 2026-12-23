@@ -1,5 +1,33 @@
 # Meridian progress · 2026-12-23
 
+## P8 · Indexed writer in shadow
+
+Starting at main `165c2f4`, the airline Writer has an opt-in index from [decision 0009](decisions/0009-writer-index.md). `Writer::with_index` keeps an expiry queue and live claims by leg instead of visiting every retained booking on each event. `Writer::new`, the P7 owner, the journal and every record format are unchanged.
+
+**Demonstration** — `target/release/profile shadow` fed the following workloads to both writers with identical decisions and final state:
+
+| Workload | Decisions |
+|---|---:|
+| Burst | 1,050 |
+| Sale | 2,250 |
+| Storm | 1,201 |
+| Lapse (19,925 lapsed holds) | 26,666 |
+| 60,000-command growth sequence | 60,000 |
+
+`python3 scripts/writer_index.py --out runs/writer-index.json` then alternated the [growth comparison](profiles.md#indexed-writer-comparison) for three rounds. The scanning writer fell from 91,716–102,556 commands/s in the first window to 4,306–7,159 in the last. The indexed writer stayed between 2.6 and 3.0 million in every window, with p99 at 1.29–1.38 µs. Peak RSS was 42.7–42.9 MiB for both. This was a shared M5 Max with two simulators booted and swap nearly full, so treat the rates as a paired comparison only.
+
+**Checks** — On macOS 27.3 with Rust 1.90.0, `sh scripts/check.sh` exited 0:
+
+- Fixtures, boundaries, formatting and Clippy.
+- 64 Rust tests, WASM and the CLI build.
+- 54 restores with fork, tamper, immutability and timing checks.
+
+The new paired property test enables the index at a random step and checks decisions, state, `used`, `deficit`, `displaced` and an index rebuild after every event. It passed with 1,024 cases. Each of four deliberate index defects failed it: skipped expiry, no reindex after rebooking, uncleared stopped-leg claims and unindexed holds.
+
+**Limits** — The timed workload has one leg and one live hold. Wide inventories are covered only by the shadow and property tests, without timing. Retained bookings and receipts still grow memory. The P7 owner still scans every booking to project availability, find due holds and dispatch effects, so switching it is not yet useful or approved.
+
+Next, measure bounded group commit in shadow mode under continuous demand with a maximum wait, as decision 0008 requires. Separately, give the owner indexed projection, next-expiry and pending-effect views before any connected comparison.
+
 ## Planned after P8 · Meridian Studio
 
 The [P9 plan](../IMPLEMENTATION_PLAN.md#11-p9--meridian-studio) starts with a disposable simulator on Ithaca. Compare stock and slim profiles with and without streaming before choosing a pool size. The intended demo rewinds a lost checkout across native iOS and web. The first Mac acceptance evidence is below. Capacity measurements still need Ithaca.
@@ -34,7 +62,7 @@ Starting at main `0af925c`, a shared developer Mac ran the P9.1, P9.2 and P9.3 a
 
 The hosted `simulator` job for #15 built TCA 1.27.1 with Xcode 16.4.
 
-Next, on Ithaca, run the stock and slim matrix before choosing a profile or pool size. P8 [expiry and claim indexes](decisions/0008-capacity.md) remain unblocked.
+Next, on Ithaca, run the stock and slim matrix before choosing a profile or pool size. The P8 [expiry and claim indexes](decisions/0009-writer-index.md) are now a shadow candidate (above).
 
 ## P8 · Resilience and performance
 
