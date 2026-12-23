@@ -5,7 +5,7 @@ use super::*;
 use meridian_runtime::store::Store;
 use std::{collections::VecDeque, time::Duration};
 
-const DEPTH: usize = 64;
+pub(super) const DEPTH: usize = 64;
 const SEED: u64 = 0x4d45_5249_4449_414e;
 const LOADS: [f64; 4] = [0.5, 2.0, 4.0, 8.0];
 const POLICIES: [Policy; 3] = [
@@ -26,15 +26,41 @@ const POLICIES: [Policy; 3] = [
 /// Close a batch at `limit` commands, or once the oldest has waited `wait_ns`
 /// while the committer is idle. A busy committer takes the backlog when free.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct Policy {
-    limit: usize,
-    wait_ns: u64,
+pub(super) struct Policy {
+    pub limit: usize,
+    pub wait_ns: u64,
 }
-trait Clock {
+/// Who an arrival serves. Cleanup frees inventory or settles state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Class {
+    Cleanup,
+    Hot,
+    Other,
+}
+/// Queue slots open to new shopping and to the hot departure. Cleanup may
+/// always use the whole queue.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct Admission {
+    pub shopping: usize,
+    pub hot: usize,
+}
+pub(super) const FIFO: Admission = Admission {
+    shopping: DEPTH,
+    hot: DEPTH,
+};
+/// The arrivals a trial offers, by position in the schedule.
+pub(super) trait Workload {
+    fn catalogue(&self) -> Writer;
+    fn class(&self, i: usize) -> Class;
+    /// The earlier arrival whose booking this one acts on.
+    fn target(&self, i: usize) -> Option<usize>;
+    fn input(&self, i: usize, keys: &[Option<u64>]) -> Input;
+}
+pub(super) trait Clock {
     fn now(&self) -> u64;
     fn wait_until(&mut self, at: u64);
 }
-struct Real(Instant);
+pub(super) struct Real(pub Instant);
 impl Clock for Real {
     fn now(&self) -> u64 {
         self.0.elapsed().as_nanos() as u64
@@ -52,7 +78,7 @@ impl Clock for Real {
     }
 }
 
-fn distribution(times: Vec<u64>) -> Value {
+pub(super) fn distribution(times: Vec<u64>) -> Value {
     match times.is_empty() {
         true => Value::Null,
         false => load::distribution(times),
@@ -60,7 +86,7 @@ fn distribution(times: Vec<u64>) -> Value {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Fate {
+pub(super) enum Fate {
     /// The queue was full at arrival. Never counted as completed.
     Shed,
     /// A release whose hold was shed. The client never received a booking.
@@ -85,30 +111,44 @@ struct Batch {
     late: u64,
 }
 #[derive(Debug)]
-struct Run {
-    log: Vec<Event>,
-    decisions: Vec<Decision>,
-    fates: Vec<Fate>,
+pub(super) struct Run {
+    pub log: Vec<Event>,
+    /// The arrival behind each journal entry.
+    pub order: Vec<usize>,
+    pub decisions: Vec<Decision>,
+    pub fates: Vec<Fate>,
     batches: Vec<Batch>,
-    finished: u64,
+    pub finished: u64,
 }
 
-// Eight arrivals: three holds on 12A, two on 12B, releases of the first hold
-// on each seat and a timer. Every hold spans both legs.
-fn target(i: usize) -> Option<usize> {
-    matches!(i % 8, 4 | 6).then(|| i - 4)
-}
-fn input(i: usize, keys: &[Option<u64>]) -> Input {
-    let id = i as u32 + 1;
-    match i % 8 {
-        0 | 1 | 3 => hold(id, "12A"),
-        2 | 5 => hold(id, "12B"),
-        4 | 6 => Input::Release(keys[i - 4].expect("released hold commits first")),
-        _ => Input::Timer,
+/// Eight arrivals: three holds on 12A, two on 12B, releases of the first hold
+/// on each seat and a timer. Every hold spans both legs of the hot departure.
+pub(super) struct Sale;
+impl Workload for Sale {
+    fn catalogue(&self) -> Writer {
+        catalogue()
+    }
+    fn class(&self, i: usize) -> Class {
+        match i % 8 {
+            4 | 6 | 7 => Class::Cleanup,
+            _ => Class::Hot,
+        }
+    }
+    fn target(&self, i: usize) -> Option<usize> {
+        matches!(i % 8, 4 | 6).then(|| i - 4)
+    }
+    fn input(&self, i: usize, keys: &[Option<u64>]) -> Input {
+        let id = i as u32 + 1;
+        match i % 8 {
+            0 | 1 | 3 => hold(id, "12A"),
+            2 | 5 => hold(id, "12B"),
+            4 | 6 => Input::Release(keys[i - 4].expect("released hold commits first")),
+            _ => Input::Timer,
+        }
     }
 }
 /// Poisson arrivals in nanoseconds from a fixed seed.
-fn arrivals(rate: f64, seconds: f64, seed: u64) -> Vec<u64> {
+pub(super) fn arrivals(rate: f64, seconds: f64, seed: u64) -> Vec<u64> {
     let (mut state, mut t, mut out) = (seed, 0.0, vec![]);
     loop {
         state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
@@ -125,28 +165,39 @@ fn arrivals(rate: f64, seconds: f64, seed: u64) -> Vec<u64> {
     }
 }
 
-fn run<C: Clock>(
+pub(super) fn run<C: Clock>(
+    work: &impl Workload,
+    admission: Admission,
     arrivals: &[u64],
     policy: Policy,
     clock: &mut C,
     mut commit: impl FnMut(&mut C, u64, &[Event]) -> Result<()>,
 ) -> Result<Run> {
     ensure!(policy.limit >= 1 && policy.limit <= DEPTH);
-    let mut writer = catalogue().with_index();
-    let (mut log, mut decisions, mut batches) = (Vec::new(), Vec::new(), Vec::new());
+    ensure!(admission.hot <= admission.shopping && admission.shopping <= DEPTH);
+    let mut writer = work.catalogue().with_index();
+    let (mut log, mut order, mut decisions, mut batches) =
+        (Vec::new(), Vec::new(), Vec::new(), Vec::new());
     let mut fates = vec![None; arrivals.len()];
     let mut keys = vec![None; arrivals.len()];
     let mut queue = VecDeque::new();
-    let (mut next, mut free) = (0, 0);
+    let (mut next, mut free, mut hot) = (0, 0, 0);
     loop {
         let now = clock.now();
         while next < arrivals.len() && arrivals[next] <= now {
             let i = next;
             next += 1;
-            if target(i).is_some_and(|t| fates[t] == Some(Fate::Shed)) {
+            let class = work.class(i);
+            let open = match class {
+                Class::Cleanup => DEPTH,
+                Class::Hot if hot >= admission.hot => 0,
+                Class::Hot | Class::Other => admission.shopping,
+            };
+            if work.target(i).is_some_and(|t| fates[t] == Some(Fate::Shed)) {
                 fates[i] = Some(Fate::Withdrawn);
-            } else if queue.len() < DEPTH {
+            } else if queue.len() < open {
                 queue.push_back(i);
+                hot += usize::from(class == Class::Hot);
             } else {
                 fates[i] = Some(Fate::Shed);
             }
@@ -183,10 +234,12 @@ fn run<C: Clock>(
         for &i in &batch {
             let key = log.len() as u64 + 1;
             keys[i] = Some(key);
+            hot -= usize::from(work.class(i) == Class::Hot);
+            order.push(i);
             log.push(Event {
                 key,
                 at: Tick(key),
-                input: input(i, &keys),
+                input: work.input(i, &keys),
             });
         }
         commit(clock, batches.len() as u64 + 1, &log[prior..])?;
@@ -207,7 +260,7 @@ fn run<C: Clock>(
             late,
         });
     }
-    let mut replayed = catalogue();
+    let mut replayed = work.catalogue();
     let expected: Vec<_> = log.iter().map(|e| replayed.apply(e.clone())).collect();
     ensure!(
         writer == replayed && decisions == expected,
@@ -215,6 +268,7 @@ fn run<C: Clock>(
     );
     Ok(Run {
         log,
+        order,
         decisions,
         fates: fates.into_iter().map(Option::unwrap).collect(),
         batches,
@@ -222,7 +276,13 @@ fn run<C: Clock>(
     })
 }
 
-fn summary(load: f64, rate: f64, policy: Policy, run: &Run, bytes: u64) -> Result<Value> {
+pub(super) fn summary(
+    load: f64,
+    rate: f64,
+    policy: Policy,
+    run: &Run,
+    bytes: u64,
+) -> Result<Value> {
     let count = |f: Fate| run.fates.iter().filter(|x| **x == f).count();
     let (shed, withdrawn) = (count(Fate::Shed), count(Fate::Withdrawn));
     let (queue, latency): (Vec<_>, Vec<_>) = run
@@ -253,7 +313,7 @@ fn summary(load: f64, rate: f64, policy: Policy, run: &Run, bytes: u64) -> Resul
     }))
 }
 
-fn calibrate(dir: &Path) -> Result<Vec<u64>> {
+pub(super) fn calibrate(dir: &Path) -> Result<Vec<u64>> {
     let disk = Store::open(dir)?;
     let mut times = Vec::new();
     for n in 1..=220 {
@@ -273,12 +333,49 @@ fn calibrate(dir: &Path) -> Result<Vec<u64>> {
     Ok(times)
 }
 
+/// One real trial in a fresh journal. Returns the run and its record bytes
+/// after checking the journal read back from disk.
+pub(super) fn trial(
+    dir: &Path,
+    work: &impl Workload,
+    admission: Admission,
+    schedule: &[u64],
+    policy: Policy,
+) -> Result<(Run, u64)> {
+    let disk = Store::open(dir)?;
+    let result = run(
+        work,
+        admission,
+        schedule,
+        policy,
+        &mut Real(Instant::now()),
+        |_, n, events| disk.commit(n, &events),
+    )?;
+    ensure!(
+        disk.load::<Vec<Event>>()?
+            .into_iter()
+            .flatten()
+            .eq(result.log.iter().cloned()),
+        "journal differs from acknowledged log"
+    );
+    let mut bytes = 0;
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        if entry.path().extension().is_some_and(|e| e == "record") {
+            bytes += entry.metadata()?.len();
+        }
+    }
+    drop(disk);
+    fs::remove_dir_all(dir)?;
+    Ok((result, bytes))
+}
+
 pub fn bench(root: &Path, seconds: f64, rounds: usize) -> Result<Value> {
     fs::create_dir(root)?;
     let single = calibrate(&root.join("calibration"))?;
     let median = distribution(single.clone())["p50"].as_u64().unwrap();
     let capacity = 1e9 / median as f64;
-    let (mut rows, mut pairs, mut trial) = (Vec::new(), Vec::new(), 0);
+    let (mut rows, mut pairs, mut serial) = (Vec::new(), Vec::new(), 0);
     for round in 0..rounds {
         for (n, &load) in LOADS.iter().enumerate() {
             let rate = capacity * load;
@@ -287,31 +384,9 @@ pub fn bench(root: &Path, seconds: f64, rounds: usize) -> Result<Value> {
             // Rotate the order so no policy always runs first.
             for k in 0..POLICIES.len() {
                 let policy = POLICIES[(k + round) % POLICIES.len()];
-                trial += 1;
-                let dir = root.join(format!("trial-{trial:03}"));
-                let disk = Store::open(&dir)?;
-                let result = run(
-                    &schedule,
-                    policy,
-                    &mut Real(Instant::now()),
-                    |_, n, events| disk.commit(n, &events),
-                )?;
-                ensure!(
-                    disk.load::<Vec<Event>>()?
-                        .into_iter()
-                        .flatten()
-                        .eq(result.log.iter().cloned()),
-                    "journal differs from acknowledged log"
-                );
-                let mut bytes = 0;
-                for entry in fs::read_dir(&dir)? {
-                    let entry = entry?;
-                    if entry.path().extension().is_some_and(|e| e == "record") {
-                        bytes += entry.metadata()?.len();
-                    }
-                }
-                drop(disk);
-                fs::remove_dir_all(&dir)?;
+                serial += 1;
+                let dir = root.join(format!("trial-{serial:03}"));
+                let (result, bytes) = trial(&dir, &Sale, FIFO, &schedule, policy)?;
                 let mut row = summary(load, rate, policy, &result, bytes)?;
                 row["round"] = json!(round);
                 row["order"] = json!(k);
@@ -345,10 +420,10 @@ pub fn bench(root: &Path, seconds: f64, rounds: usize) -> Result<Value> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
-    const MS: u64 = 1_000_000;
-    struct Sim(u64);
+    pub const MS: u64 = 1_000_000;
+    pub struct Sim(pub u64);
     impl Clock for Sim {
         fn now(&self) -> u64 {
             self.0
@@ -360,7 +435,7 @@ mod tests {
     /// Each record takes a fixed time to become durable.
     fn simulate(arrivals: &[u64], limit: usize, wait_ns: u64, cost: u64) -> Run {
         let policy = Policy { limit, wait_ns };
-        run(arrivals, policy, &mut Sim(0), |c, _, _| {
+        run(&Sale, FIFO, arrivals, policy, &mut Sim(0), |c, _, _| {
             c.0 += cost;
             Ok(())
         })

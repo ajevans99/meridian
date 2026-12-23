@@ -21,7 +21,7 @@ The limit bounds record size, the number of replies waiting on one sync and appl
 - Keep record numbering contiguous and checksum the whole batch. A crash before the rename loses the batch without acknowledgment. After the rename, the replies must be recoverable through the idempotency history. Add kill tests at both points.
 - Order timers and provider callbacks with commands in the same batches. Reply only after the record is durable and applied.
 - Export batch size, close reason, commit time per batch and queue wait as telemetry outside semantic hashes.
-- Reserve admission capacity for release, expiry and capture reconciliation (decision 0008 item 3). Grouping raises the ceiling but does not remove it.
+- Reserve admission capacity for release, expiry and capture reconciliation, as [decision 0011](0011-admission.md) measures. Grouping raises the ceiling but does not remove it.
 - Repeat the same arrivals on the intended host storage and on Linux. Leave replicated commit for an incremental replicated log. The current voters install a full prefix on every commit.
 
 ## Release and rollback

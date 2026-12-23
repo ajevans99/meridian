@@ -1,0 +1,4576 @@
+{
+  "admissions": [
+    {
+      "hot_slots": 64,
+      "name": "shared",
+      "shopping_slots": 64
+    },
+    {
+      "hot_slots": 16,
+      "name": "reserved",
+      "shopping_slots": 48
+    }
+  ],
+  "arch": "aarch64",
+  "logical_cpus": 18,
+  "os": "macos",
+  "pairs": [
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "shared",
+          "limit": 8
+        },
+        {
+          "admission": "reserved",
+          "limit": 8
+        }
+      ],
+      "load": 2.0,
+      "round": 0,
+      "scheduled": 1260
+    },
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "shared",
+          "limit": 8
+        },
+        {
+          "admission": "reserved",
+          "limit": 8
+        }
+      ],
+      "load": 4.0,
+      "round": 0,
+      "scheduled": 2537
+    },
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "shared",
+          "limit": 8
+        }
+      ],
+      "load": 8.0,
+      "round": 0,
+      "scheduled": 4970
+    },
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "shared",
+          "limit": 8
+        },
+        {
+          "admission": "reserved",
+          "limit": 8
+        }
+      ],
+      "load": 2.0,
+      "round": 1,
+      "scheduled": 1284
+    },
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "shared",
+          "limit": 8
+        },
+        {
+          "admission": "reserved",
+          "limit": 8
+        }
+      ],
+      "load": 4.0,
+      "round": 1,
+      "scheduled": 2508
+    },
+    {
+      "identical_complete_runs": [],
+      "load": 8.0,
+      "round": 1,
+      "scheduled": 4994
+    },
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "reserved",
+          "limit": 8
+        },
+        {
+          "admission": "shared",
+          "limit": 8
+        }
+      ],
+      "load": 2.0,
+      "round": 2,
+      "scheduled": 1221
+    },
+    {
+      "identical_complete_runs": [
+        {
+          "admission": "reserved",
+          "limit": 8
+        },
+        {
+          "admission": "shared",
+          "limit": 8
+        }
+      ],
+      "load": 4.0,
+      "round": 2,
+      "scheduled": 2533
+    },
+    {
+      "identical_complete_runs": [],
+      "load": 8.0,
+      "round": 2,
+      "scheduled": 5047
+    }
+  ],
+  "queue_limit": 64,
+  "rounds": 3,
+  "rows": [
+    {
+      "admission": "shared",
+      "admitted": 681,
+      "apply_per_batch_ns": {
+        "n": 681,
+        "p50": 3958,
+        "p95": 9167,
+        "p99": 21750,
+        "p999": 63834
+      },
+      "batch_size": {
+        "n": 681,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 681,
+      "business_rejections": 600,
+      "classes": {
+        "cleanup": {
+          "accepted": 39,
+          "business_rejections": 230,
+          "completed": 269,
+          "latency_ns": {
+            "n": 269,
+            "p50": 513908163,
+            "p95": 545581279,
+            "p99": 550067603,
+            "p999": 552702432
+          },
+          "offered": 412,
+          "shed": 143,
+          "shed_fraction": 0.3470873786407767,
+          "stranded_holds": 3,
+          "withdrawn": 218,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 29,
+          "business_rejections": 305,
+          "completed": 334,
+          "latency_ns": {
+            "n": 334,
+            "p50": 515520443,
+            "p95": 542297748,
+            "p99": 550699818,
+            "p999": 551703664
+          },
+          "offered": 504,
+          "shed": 170,
+          "shed_fraction": 0.3373015873015873,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 13,
+          "business_rejections": 65,
+          "completed": 78,
+          "latency_ns": {
+            "n": 78,
+            "p50": 515475168,
+            "p95": 549444047,
+            "p99": 551387400,
+            "p999": 551387400
+          },
+          "offered": 126,
+          "shed": 48,
+          "shed_fraction": 0.38095238095238093,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 681,
+      "commit_per_batch_ns": {
+        "n": 681,
+        "p50": 7994666,
+        "p95": 9515000,
+        "p99": 12091583,
+        "p999": 14255250
+      },
+      "completed": 681,
+      "completed_per_second": 123,
+      "finished_ns": 5511675458,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 681,
+        "p50": 292,
+        "p95": 542,
+        "p99": 1375,
+        "p999": 69133
+      },
+      "latency_ns": {
+        "n": 681,
+        "p50": 514833288,
+        "p95": 544273643,
+        "p99": 550699818,
+        "p999": 552702432
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1042,
+      "offered_per_second": 250.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 681,
+        "p50": 506808062,
+        "p95": 535675448,
+        "p99": 542601943,
+        "p999": 544672557
+      },
+      "record_bytes": 145302,
+      "round": 0,
+      "scheduled": 1260,
+      "shed": 361,
+      "shopping_slots": 64,
+      "withdrawn": 218
+    },
+    {
+      "admission": "shared",
+      "admitted": 1260,
+      "apply_per_batch_ns": {
+        "n": 616,
+        "p50": 5208,
+        "p95": 10625,
+        "p99": 17958,
+        "p999": 494333
+      },
+      "batch_size": {
+        "n": 616,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 7
+      },
+      "batches": 616,
+      "business_rejections": 504,
+      "classes": {
+        "cleanup": {
+          "accepted": 378,
+          "business_rejections": 252,
+          "completed": 630,
+          "latency_ns": {
+            "n": 630,
+            "p50": 11094174,
+            "p95": 15406947,
+            "p99": 16258097,
+            "p999": 20063115
+          },
+          "offered": 630,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 252,
+          "business_rejections": 252,
+          "completed": 504,
+          "latency_ns": {
+            "n": 504,
+            "p50": 11020431,
+            "p95": 15201726,
+            "p99": 16461234,
+            "p999": 19369996
+          },
+          "offered": 504,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 126,
+          "business_rejections": 0,
+          "completed": 126,
+          "latency_ns": {
+            "n": 126,
+            "p50": 11514136,
+            "p95": 15385629,
+            "p99": 16752364,
+            "p999": 17841550
+          },
+          "offered": 126,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 525,
+      "closed_deadline": 91,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 616,
+        "p50": 7897625,
+        "p95": 8117542,
+        "p99": 10174459,
+        "p999": 13023917
+      },
+      "completed": 1260,
+      "completed_per_second": 251,
+      "finished_ns": 5010837916,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 616,
+        "p50": 209,
+        "p95": 542,
+        "p99": 4958,
+        "p999": 411247
+      },
+      "latency_ns": {
+        "n": 1260,
+        "p50": 11122164,
+        "p95": 15379792,
+        "p99": 16469142,
+        "p999": 19369996
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1260,
+      "offered_per_second": 250.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 1260,
+        "p50": 3497381,
+        "p95": 7349947,
+        "p99": 7964455,
+        "p999": 11375621
+      },
+      "record_bytes": 218361,
+      "round": 0,
+      "scheduled": 1260,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 688,
+      "apply_per_batch_ns": {
+        "n": 688,
+        "p50": 4000,
+        "p95": 7958,
+        "p99": 10292,
+        "p999": 58583
+      },
+      "batch_size": {
+        "n": 688,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 688,
+      "business_rejections": 150,
+      "classes": {
+        "cleanup": {
+          "accepted": 269,
+          "business_rejections": 75,
+          "completed": 344,
+          "latency_ns": {
+            "n": 344,
+            "p50": 369145892,
+            "p95": 400731226,
+            "p99": 412469961,
+            "p999": 420599422
+          },
+          "offered": 344,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 286,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 162,
+          "business_rejections": 75,
+          "completed": 237,
+          "latency_ns": {
+            "n": 237,
+            "p50": 365835168,
+            "p95": 392396573,
+            "p99": 400455079,
+            "p999": 406277761
+          },
+          "offered": 504,
+          "shed": 267,
+          "shed_fraction": 0.5297619047619048,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 107,
+          "business_rejections": 0,
+          "completed": 107,
+          "latency_ns": {
+            "n": 107,
+            "p50": 370192145,
+            "p95": 394216386,
+            "p99": 401155553,
+            "p999": 404447225
+          },
+          "offered": 126,
+          "shed": 19,
+          "shed_fraction": 0.15079365079365079,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 688,
+      "commit_per_batch_ns": {
+        "n": 688,
+        "p50": 7967791,
+        "p95": 8529458,
+        "p99": 11917958,
+        "p999": 16071375
+      },
+      "completed": 688,
+      "completed_per_second": 127,
+      "finished_ns": 5385981792,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 688,
+        "p50": 250,
+        "p95": 500,
+        "p99": 792,
+        "p999": 5542
+      },
+      "latency_ns": {
+        "n": 688,
+        "p50": 368184947,
+        "p95": 396841563,
+        "p99": 407669815,
+        "p999": 420599422
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 974,
+      "offered_per_second": 250.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 688,
+        "p50": 360164697,
+        "p95": 388869732,
+        "p99": 399635124,
+        "p999": 412615922
+      },
+      "record_bytes": 127293,
+      "round": 0,
+      "scheduled": 1260,
+      "shed": 286,
+      "shopping_slots": 48,
+      "withdrawn": 286
+    },
+    {
+      "admission": "reserved",
+      "admitted": 1260,
+      "apply_per_batch_ns": {
+        "n": 591,
+        "p50": 6500,
+        "p95": 15750,
+        "p99": 29583,
+        "p999": 497542
+      },
+      "batch_size": {
+        "n": 591,
+        "p50": 2,
+        "p95": 5,
+        "p99": 6,
+        "p999": 7
+      },
+      "batches": 591,
+      "business_rejections": 504,
+      "classes": {
+        "cleanup": {
+          "accepted": 378,
+          "business_rejections": 252,
+          "completed": 630,
+          "latency_ns": {
+            "n": 630,
+            "p50": 11799882,
+            "p95": 15885289,
+            "p99": 19918810,
+            "p999": 22855488
+          },
+          "offered": 630,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 252,
+          "business_rejections": 252,
+          "completed": 504,
+          "latency_ns": {
+            "n": 504,
+            "p50": 11771025,
+            "p95": 15916689,
+            "p99": 19507281,
+            "p999": 24086913
+          },
+          "offered": 504,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 126,
+          "business_rejections": 0,
+          "completed": 126,
+          "latency_ns": {
+            "n": 126,
+            "p50": 12452618,
+            "p95": 15970582,
+            "p99": 20003224,
+            "p999": 24033527
+          },
+          "offered": 126,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 508,
+      "closed_deadline": 83,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 591,
+        "p50": 7979041,
+        "p95": 9304792,
+        "p99": 12195959,
+        "p999": 18388375
+      },
+      "completed": 1260,
+      "completed_per_second": 251,
+      "finished_ns": 5004919000,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 591,
+        "p50": 250,
+        "p95": 625,
+        "p99": 19381,
+        "p999": 1058472
+      },
+      "latency_ns": {
+        "n": 1260,
+        "p50": 11835368,
+        "p95": 15903288,
+        "p99": 19995166,
+        "p999": 24033527
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1260,
+      "offered_per_second": 250.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 1260,
+        "p50": 3842419,
+        "p95": 7707353,
+        "p99": 10815075,
+        "p999": 15891110
+      },
+      "record_bytes": 217536,
+      "round": 0,
+      "scheduled": 1260,
+      "shed": 0,
+      "shopping_slots": 48,
+      "withdrawn": 0
+    },
+    {
+      "admission": "shared",
+      "admitted": 724,
+      "apply_per_batch_ns": {
+        "n": 724,
+        "p50": 3625,
+        "p95": 6875,
+        "p99": 8667,
+        "p999": 42542
+      },
+      "batch_size": {
+        "n": 724,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 724,
+      "business_rejections": 669,
+      "classes": {
+        "cleanup": {
+          "accepted": 26,
+          "business_rejections": 203,
+          "completed": 229,
+          "latency_ns": {
+            "n": 229,
+            "p50": 486109965,
+            "p95": 513193953,
+            "p99": 525703226,
+            "p999": 526333653
+          },
+          "offered": 495,
+          "shed": 266,
+          "shed_fraction": 0.5373737373737374,
+          "stranded_holds": 3,
+          "withdrawn": 772,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 20,
+          "business_rejections": 403,
+          "completed": 423,
+          "latency_ns": {
+            "n": 423,
+            "p50": 487426669,
+            "p95": 514904725,
+            "p99": 525258866,
+            "p999": 526790862
+          },
+          "offered": 1016,
+          "shed": 593,
+          "shed_fraction": 0.5836614173228346,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 9,
+          "business_rejections": 63,
+          "completed": 72,
+          "latency_ns": {
+            "n": 72,
+            "p50": 489606355,
+            "p95": 514523646,
+            "p99": 521042605,
+            "p999": 521042605
+          },
+          "offered": 254,
+          "shed": 182,
+          "shed_fraction": 0.7165354330708661,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 724,
+      "commit_per_batch_ns": {
+        "n": 724,
+        "p50": 7626375,
+        "p95": 8102167,
+        "p99": 11915541,
+        "p999": 13060250
+      },
+      "completed": 724,
+      "completed_per_second": 131,
+      "finished_ns": 5492099625,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 724,
+        "p50": 250,
+        "p95": 459,
+        "p99": 667,
+        "p999": 1375
+      },
+      "latency_ns": {
+        "n": 724,
+        "p50": 486950326,
+        "p95": 514523646,
+        "p99": 525258866,
+        "p999": 526790862
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 1765,
+      "offered_per_second": 501.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 724,
+        "p50": 479304340,
+        "p95": 506910725,
+        "p99": 516582008,
+        "p999": 519366224
+      },
+      "record_bytes": 169571,
+      "round": 0,
+      "scheduled": 2537,
+      "shed": 1041,
+      "shopping_slots": 64,
+      "withdrawn": 772
+    },
+    {
+      "admission": "shared",
+      "admitted": 2537,
+      "apply_per_batch_ns": {
+        "n": 640,
+        "p50": 7000,
+        "p95": 12750,
+        "p99": 15875,
+        "p999": 5276791
+      },
+      "batch_size": {
+        "n": 640,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 640,
+      "business_rejections": 1015,
+      "classes": {
+        "cleanup": {
+          "accepted": 760,
+          "business_rejections": 507,
+          "completed": 1267,
+          "latency_ns": {
+            "n": 1267,
+            "p50": 11781538,
+            "p95": 16275948,
+            "p99": 18760785,
+            "p999": 26077785
+          },
+          "offered": 1267,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 508,
+          "business_rejections": 508,
+          "completed": 1016,
+          "latency_ns": {
+            "n": 1016,
+            "p50": 11624526,
+            "p95": 15975217,
+            "p99": 18559090,
+            "p999": 20777049
+          },
+          "offered": 1016,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 254,
+          "business_rejections": 0,
+          "completed": 254,
+          "latency_ns": {
+            "n": 254,
+            "p50": 11398061,
+            "p95": 16822698,
+            "p99": 18449796,
+            "p999": 20760638
+          },
+          "offered": 254,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 578,
+      "closed_deadline": 19,
+      "closed_full": 43,
+      "commit_per_batch_ns": {
+        "n": 640,
+        "p50": 7952125,
+        "p95": 8829542,
+        "p99": 11563042,
+        "p999": 15761250
+      },
+      "completed": 2537,
+      "completed_per_second": 506,
+      "finished_ns": 5010914583,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 640,
+        "p50": 250,
+        "p95": 500,
+        "p99": 1250,
+        "p999": 4115886
+      },
+      "latency_ns": {
+        "n": 2537,
+        "p50": 11693027,
+        "p95": 16173165,
+        "p99": 18585875,
+        "p999": 25727359
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2537,
+      "offered_per_second": 501.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 2537,
+        "p50": 3852908,
+        "p95": 7814012,
+        "p99": 9732424,
+        "p999": 12702008
+      },
+      "record_bytes": 424577,
+      "round": 0,
+      "scheduled": 2537,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 694,
+      "apply_per_batch_ns": {
+        "n": 694,
+        "p50": 3750,
+        "p95": 7625,
+        "p99": 10167,
+        "p999": 83583
+      },
+      "batch_size": {
+        "n": 694,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 694,
+      "business_rejections": 68,
+      "classes": {
+        "cleanup": {
+          "accepted": 313,
+          "business_rejections": 34,
+          "completed": 347,
+          "latency_ns": {
+            "n": 347,
+            "p50": 376207745,
+            "p95": 408902257,
+            "p99": 423609511,
+            "p999": 425935940
+          },
+          "offered": 347,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 920,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 197,
+          "business_rejections": 34,
+          "completed": 231,
+          "latency_ns": {
+            "n": 231,
+            "p50": 370563450,
+            "p95": 401040229,
+            "p99": 419276844,
+            "p999": 423329931
+          },
+          "offered": 1016,
+          "shed": 785,
+          "shed_fraction": 0.7726377952755905,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 116,
+          "business_rejections": 0,
+          "completed": 116,
+          "latency_ns": {
+            "n": 116,
+            "p50": 372374218,
+            "p95": 407084620,
+            "p99": 416843659,
+            "p999": 422362987
+          },
+          "offered": 254,
+          "shed": 138,
+          "shed_fraction": 0.5433070866141733,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 694,
+      "commit_per_batch_ns": {
+        "n": 694,
+        "p50": 7935291,
+        "p95": 9067583,
+        "p99": 11969750,
+        "p999": 13940916
+      },
+      "completed": 694,
+      "completed_per_second": 129,
+      "finished_ns": 5367949042,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 694,
+        "p50": 167,
+        "p95": 416,
+        "p99": 708,
+        "p999": 10792
+      },
+      "latency_ns": {
+        "n": 694,
+        "p50": 373763955,
+        "p95": 406819717,
+        "p99": 422362987,
+        "p999": 425935940
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 1617,
+      "offered_per_second": 501.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 694,
+        "p50": 365855933,
+        "p95": 398901579,
+        "p99": 414446101,
+        "p999": 418841065
+      },
+      "record_bytes": 128150,
+      "round": 0,
+      "scheduled": 2537,
+      "shed": 923,
+      "shopping_slots": 48,
+      "withdrawn": 920
+    },
+    {
+      "admission": "reserved",
+      "admitted": 2537,
+      "apply_per_batch_ns": {
+        "n": 654,
+        "p50": 6292,
+        "p95": 13667,
+        "p99": 26750,
+        "p999": 1791334
+      },
+      "batch_size": {
+        "n": 654,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 654,
+      "business_rejections": 1015,
+      "classes": {
+        "cleanup": {
+          "accepted": 760,
+          "business_rejections": 507,
+          "completed": 1267,
+          "latency_ns": {
+            "n": 1267,
+            "p50": 11544161,
+            "p95": 15689825,
+            "p99": 16946615,
+            "p999": 19822066
+          },
+          "offered": 1267,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 508,
+          "business_rejections": 508,
+          "completed": 1016,
+          "latency_ns": {
+            "n": 1016,
+            "p50": 11481013,
+            "p95": 15732452,
+            "p99": 17225912,
+            "p999": 19089413
+          },
+          "offered": 1016,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 254,
+          "business_rejections": 0,
+          "completed": 254,
+          "latency_ns": {
+            "n": 254,
+            "p50": 11661326,
+            "p95": 15670584,
+            "p99": 17518943,
+            "p999": 19833798
+          },
+          "offered": 254,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 599,
+      "closed_deadline": 18,
+      "closed_full": 37,
+      "commit_per_batch_ns": {
+        "n": 654,
+        "p50": 7940166,
+        "p95": 8156875,
+        "p99": 11012708,
+        "p999": 13307833
+      },
+      "completed": 2537,
+      "completed_per_second": 505,
+      "finished_ns": 5017873000,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 654,
+        "p50": 208,
+        "p95": 500,
+        "p99": 916,
+        "p999": 6451
+      },
+      "latency_ns": {
+        "n": 2537,
+        "p50": 11545484,
+        "p95": 15719669,
+        "p99": 17111165,
+        "p999": 19833798
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2537,
+      "offered_per_second": 501.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 2537,
+        "p50": 3921310,
+        "p95": 7714722,
+        "p99": 8971831,
+        "p999": 12035108
+      },
+      "record_bytes": 425039,
+      "round": 0,
+      "scheduled": 2537,
+      "shed": 0,
+      "shopping_slots": 48,
+      "withdrawn": 0
+    },
+    {
+      "admission": "shared",
+      "admitted": 747,
+      "apply_per_batch_ns": {
+        "n": 747,
+        "p50": 2917,
+        "p95": 6208,
+        "p99": 8166,
+        "p999": 10792
+      },
+      "batch_size": {
+        "n": 747,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 747,
+      "business_rejections": 700,
+      "classes": {
+        "cleanup": {
+          "accepted": 22,
+          "business_rejections": 123,
+          "completed": 145,
+          "latency_ns": {
+            "n": 145,
+            "p50": 457158289,
+            "p95": 502838402,
+            "p99": 511021063,
+            "p999": 514798858
+          },
+          "offered": 602,
+          "shed": 457,
+          "shed_fraction": 0.7591362126245847,
+          "stranded_holds": 3,
+          "withdrawn": 1883,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 17,
+          "business_rejections": 518,
+          "completed": 535,
+          "latency_ns": {
+            "n": 535,
+            "p50": 475071254,
+            "p95": 503199623,
+            "p99": 509086888,
+            "p999": 512677898
+          },
+          "offered": 1988,
+          "shed": 1453,
+          "shed_fraction": 0.7308853118712274,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 8,
+          "business_rejections": 59,
+          "completed": 67,
+          "latency_ns": {
+            "n": 67,
+            "p50": 466030965,
+            "p95": 502677031,
+            "p99": 504339913,
+            "p999": 504339913
+          },
+          "offered": 497,
+          "shed": 430,
+          "shed_fraction": 0.8651911468812877,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 747,
+      "commit_per_batch_ns": {
+        "n": 747,
+        "p50": 7119792,
+        "p95": 8141542,
+        "p99": 10774833,
+        "p999": 13974209
+      },
+      "completed": 747,
+      "completed_per_second": 135,
+      "finished_ns": 5495807500,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 747,
+        "p50": 208,
+        "p95": 417,
+        "p99": 750,
+        "p999": 3542
+      },
+      "latency_ns": {
+        "n": 747,
+        "p50": 468526562,
+        "p95": 503060456,
+        "p99": 509156020,
+        "p999": 514798858
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 3087,
+      "offered_per_second": 1001.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 747,
+        "p50": 461250913,
+        "p95": 495496738,
+        "p99": 502706682,
+        "p999": 506523814
+      },
+      "record_bytes": 197844,
+      "round": 0,
+      "scheduled": 4970,
+      "shed": 2340,
+      "shopping_slots": 64,
+      "withdrawn": 1883
+    },
+    {
+      "admission": "shared",
+      "admitted": 4970,
+      "apply_per_batch_ns": {
+        "n": 676,
+        "p50": 8375,
+        "p95": 13792,
+        "p99": 18875,
+        "p999": 1802875
+      },
+      "batch_size": {
+        "n": 676,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 676,
+      "business_rejections": 1988,
+      "classes": {
+        "cleanup": {
+          "accepted": 1491,
+          "business_rejections": 994,
+          "completed": 2485,
+          "latency_ns": {
+            "n": 2485,
+            "p50": 14867956,
+            "p95": 28059635,
+            "p99": 36983132,
+            "p999": 39710553
+          },
+          "offered": 2485,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 994,
+          "business_rejections": 994,
+          "completed": 1988,
+          "latency_ns": {
+            "n": 1988,
+            "p50": 14926260,
+            "p95": 28551814,
+            "p99": 35676697,
+            "p999": 37899317
+          },
+          "offered": 1988,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 497,
+          "business_rejections": 0,
+          "completed": 497,
+          "latency_ns": {
+            "n": 497,
+            "p50": 15098416,
+            "p95": 28924825,
+            "p99": 35604453,
+            "p999": 42085058
+          },
+          "offered": 497,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 163,
+      "closed_deadline": 1,
+      "closed_full": 512,
+      "commit_per_batch_ns": {
+        "n": 676,
+        "p50": 7291208,
+        "p95": 8136833,
+        "p99": 10659709,
+        "p999": 13406458
+      },
+      "completed": 4970,
+      "completed_per_second": 989,
+      "finished_ns": 5020710125,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 676,
+        "p50": 250,
+        "p95": 500,
+        "p99": 1042,
+        "p999": 7583
+      },
+      "latency_ns": {
+        "n": 4970,
+        "p50": 14910486,
+        "p95": 28387133,
+        "p99": 36048737,
+        "p999": 39710553
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4970,
+      "offered_per_second": 1001.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 4970,
+        "p50": 7419500,
+        "p95": 20964406,
+        "p99": 28254737,
+        "p999": 32454922
+      },
+      "record_bytes": 816167,
+      "round": 0,
+      "scheduled": 4970,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 698,
+      "apply_per_batch_ns": {
+        "n": 698,
+        "p50": 3791,
+        "p95": 7834,
+        "p99": 11416,
+        "p999": 51833
+      },
+      "batch_size": {
+        "n": 698,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 698,
+      "business_rejections": 32,
+      "classes": {
+        "cleanup": {
+          "accepted": 333,
+          "business_rejections": 16,
+          "completed": 349,
+          "latency_ns": {
+            "n": 349,
+            "p50": 377599384,
+            "p95": 396914138,
+            "p99": 400461152,
+            "p999": 412959413
+          },
+          "offered": 349,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 2136,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 215,
+          "business_rejections": 16,
+          "completed": 231,
+          "latency_ns": {
+            "n": 231,
+            "p50": 371744169,
+            "p95": 387063858,
+            "p99": 392407794,
+            "p999": 393278114
+          },
+          "offered": 1988,
+          "shed": 1757,
+          "shed_fraction": 0.8838028169014085,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 118,
+          "business_rejections": 0,
+          "completed": 118,
+          "latency_ns": {
+            "n": 118,
+            "p50": 372465307,
+            "p95": 388822588,
+            "p99": 391870725,
+            "p999": 393683685
+          },
+          "offered": 497,
+          "shed": 379,
+          "shed_fraction": 0.7625754527162978,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 698,
+      "commit_per_batch_ns": {
+        "n": 698,
+        "p50": 7956750,
+        "p95": 8146791,
+        "p99": 11928125,
+        "p999": 13054709
+      },
+      "completed": 698,
+      "completed_per_second": 129,
+      "finished_ns": 5372895792,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 698,
+        "p50": 208,
+        "p95": 458,
+        "p99": 875,
+        "p999": 1833
+      },
+      "latency_ns": {
+        "n": 698,
+        "p50": 374628226,
+        "p95": 392689567,
+        "p99": 399271026,
+        "p999": 412959413
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 2834,
+      "offered_per_second": 1001.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 698,
+        "p50": 366985352,
+        "p95": 385316823,
+        "p99": 391153202,
+        "p999": 405997871
+      },
+      "record_bytes": 128961,
+      "round": 0,
+      "scheduled": 4970,
+      "shed": 2136,
+      "shopping_slots": 48,
+      "withdrawn": 2136
+    },
+    {
+      "admission": "reserved",
+      "admitted": 4964,
+      "apply_per_batch_ns": {
+        "n": 644,
+        "p50": 8500,
+        "p95": 14292,
+        "p99": 17916,
+        "p999": 374542
+      },
+      "batch_size": {
+        "n": 644,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 644,
+      "business_rejections": 1982,
+      "classes": {
+        "cleanup": {
+          "accepted": 1491,
+          "business_rejections": 991,
+          "completed": 2482,
+          "latency_ns": {
+            "n": 2482,
+            "p50": 19533196,
+            "p95": 38644528,
+            "p99": 45584206,
+            "p999": 59497806
+          },
+          "offered": 2482,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 3,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 994,
+          "business_rejections": 991,
+          "completed": 1985,
+          "latency_ns": {
+            "n": 1985,
+            "p50": 19478121,
+            "p95": 38610215,
+            "p99": 43827819,
+            "p999": 60783150
+          },
+          "offered": 1988,
+          "shed": 3,
+          "shed_fraction": 0.0015090543259557343,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 497,
+          "business_rejections": 0,
+          "completed": 497,
+          "latency_ns": {
+            "n": 497,
+            "p50": 19126114,
+            "p95": 38160116,
+            "p99": 42926914,
+            "p999": 58326072
+          },
+          "offered": 497,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 69,
+      "closed_deadline": 1,
+      "closed_full": 574,
+      "commit_per_batch_ns": {
+        "n": 644,
+        "p50": 7967792,
+        "p95": 8208375,
+        "p99": 12047584,
+        "p999": 16022708
+      },
+      "completed": 4964,
+      "completed_per_second": 982,
+      "finished_ns": 5050672875,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 644,
+        "p50": 250,
+        "p95": 500,
+        "p99": 875,
+        "p999": 11167
+      },
+      "latency_ns": {
+        "n": 4964,
+        "p50": 19478121,
+        "p95": 38579923,
+        "p99": 44383846,
+        "p999": 59497806
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4967,
+      "offered_per_second": 1001.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 4964,
+        "p50": 11684394,
+        "p95": 30612894,
+        "p99": 36222927,
+        "p999": 47408012
+      },
+      "record_bytes": 814100,
+      "round": 0,
+      "scheduled": 4970,
+      "shed": 3,
+      "shopping_slots": 48,
+      "withdrawn": 3
+    },
+    {
+      "admission": "shared",
+      "admitted": 1284,
+      "apply_per_batch_ns": {
+        "n": 631,
+        "p50": 4208,
+        "p95": 9959,
+        "p99": 12250,
+        "p999": 18416
+      },
+      "batch_size": {
+        "n": 631,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 8
+      },
+      "batches": 631,
+      "business_rejections": 513,
+      "classes": {
+        "cleanup": {
+          "accepted": 384,
+          "business_rejections": 256,
+          "completed": 640,
+          "latency_ns": {
+            "n": 640,
+            "p50": 10589428,
+            "p95": 14915199,
+            "p99": 16168048,
+            "p999": 17107658
+          },
+          "offered": 640,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 258,
+          "business_rejections": 257,
+          "completed": 515,
+          "latency_ns": {
+            "n": 515,
+            "p50": 10732242,
+            "p95": 15048890,
+            "p99": 15899590,
+            "p999": 20995625
+          },
+          "offered": 515,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 129,
+          "business_rejections": 0,
+          "completed": 129,
+          "latency_ns": {
+            "n": 129,
+            "p50": 10984742,
+            "p95": 14854963,
+            "p99": 16978703,
+            "p999": 18829683
+          },
+          "offered": 129,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 535,
+      "closed_deadline": 95,
+      "closed_full": 1,
+      "commit_per_batch_ns": {
+        "n": 631,
+        "p50": 7079333,
+        "p95": 8111875,
+        "p99": 10018000,
+        "p999": 19584208
+      },
+      "completed": 1284,
+      "completed_per_second": 256,
+      "finished_ns": 5004864209,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 631,
+        "p50": 167,
+        "p95": 417,
+        "p99": 1166,
+        "p999": 65955
+      },
+      "latency_ns": {
+        "n": 1284,
+        "p50": 10659917,
+        "p95": 14957206,
+        "p99": 16168048,
+        "p999": 19590555
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1284,
+      "offered_per_second": 250.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 1284,
+        "p50": 3409217,
+        "p95": 7080813,
+        "p99": 7885222,
+        "p999": 10506908
+      },
+      "record_bytes": 223145,
+      "round": 1,
+      "scheduled": 1284,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 718,
+      "apply_per_batch_ns": {
+        "n": 718,
+        "p50": 3542,
+        "p95": 7791,
+        "p99": 12333,
+        "p999": 170459
+      },
+      "batch_size": {
+        "n": 718,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 718,
+      "business_rejections": 153,
+      "classes": {
+        "cleanup": {
+          "accepted": 281,
+          "business_rejections": 76,
+          "completed": 357,
+          "latency_ns": {
+            "n": 357,
+            "p50": 353385997,
+            "p95": 386421567,
+            "p99": 405046065,
+            "p999": 420103765
+          },
+          "offered": 357,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 283,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 172,
+          "business_rejections": 77,
+          "completed": 249,
+          "latency_ns": {
+            "n": 249,
+            "p50": 346597551,
+            "p95": 385892943,
+            "p99": 397009047,
+            "p999": 398071872
+          },
+          "offered": 515,
+          "shed": 266,
+          "shed_fraction": 0.516504854368932,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 112,
+          "business_rejections": 0,
+          "completed": 112,
+          "latency_ns": {
+            "n": 112,
+            "p50": 354372042,
+            "p95": 389801028,
+            "p99": 395282348,
+            "p999": 395307906
+          },
+          "offered": 129,
+          "shed": 17,
+          "shed_fraction": 0.13178294573643412,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 718,
+      "commit_per_batch_ns": {
+        "n": 718,
+        "p50": 7910750,
+        "p95": 8158042,
+        "p99": 11476209,
+        "p999": 13150375
+      },
+      "completed": 718,
+      "completed_per_second": 133,
+      "finished_ns": 5387724083,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 718,
+        "p50": 208,
+        "p95": 458,
+        "p99": 875,
+        "p999": 761667
+      },
+      "latency_ns": {
+        "n": 718,
+        "p50": 350767632,
+        "p95": 386421567,
+        "p99": 398071872,
+        "p999": 420103765
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1001,
+      "offered_per_second": 250.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 718,
+        "p50": 342939903,
+        "p95": 378442408,
+        "p99": 390216663,
+        "p999": 412089515
+      },
+      "record_bytes": 133314,
+      "round": 1,
+      "scheduled": 1284,
+      "shed": 283,
+      "shopping_slots": 48,
+      "withdrawn": 283
+    },
+    {
+      "admission": "reserved",
+      "admitted": 1284,
+      "apply_per_batch_ns": {
+        "n": 613,
+        "p50": 5042,
+        "p95": 10792,
+        "p99": 15959,
+        "p999": 39583
+      },
+      "batch_size": {
+        "n": 613,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 8
+      },
+      "batches": 613,
+      "business_rejections": 513,
+      "classes": {
+        "cleanup": {
+          "accepted": 384,
+          "business_rejections": 256,
+          "completed": 640,
+          "latency_ns": {
+            "n": 640,
+            "p50": 11318008,
+            "p95": 15632000,
+            "p99": 18389764,
+            "p999": 20737355
+          },
+          "offered": 640,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 258,
+          "business_rejections": 257,
+          "completed": 515,
+          "latency_ns": {
+            "n": 515,
+            "p50": 11382670,
+            "p95": 15472855,
+            "p99": 18057178,
+            "p999": 19741892
+          },
+          "offered": 515,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 129,
+          "business_rejections": 0,
+          "completed": 129,
+          "latency_ns": {
+            "n": 129,
+            "p50": 11096262,
+            "p95": 15470895,
+            "p99": 16016682,
+            "p999": 18096711
+          },
+          "offered": 129,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 535,
+      "closed_deadline": 77,
+      "closed_full": 1,
+      "commit_per_batch_ns": {
+        "n": 613,
+        "p50": 7960125,
+        "p95": 8167209,
+        "p99": 11589875,
+        "p999": 14053000
+      },
+      "completed": 1284,
+      "completed_per_second": 256,
+      "finished_ns": 5008700084,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 613,
+        "p50": 167,
+        "p95": 458,
+        "p99": 1583,
+        "p999": 9789
+      },
+      "latency_ns": {
+        "n": 1284,
+        "p50": 11340294,
+        "p95": 15575032,
+        "p99": 18198704,
+        "p999": 19943393
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1284,
+      "offered_per_second": 250.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 1284,
+        "p50": 3606954,
+        "p95": 7479653,
+        "p99": 8270734,
+        "p999": 11861768
+      },
+      "record_bytes": 222551,
+      "round": 1,
+      "scheduled": 1284,
+      "shed": 0,
+      "shopping_slots": 48,
+      "withdrawn": 0
+    },
+    {
+      "admission": "shared",
+      "admitted": 712,
+      "apply_per_batch_ns": {
+        "n": 712,
+        "p50": 2916,
+        "p95": 6833,
+        "p99": 11167,
+        "p999": 135584
+      },
+      "batch_size": {
+        "n": 712,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 712,
+      "business_rejections": 621,
+      "classes": {
+        "cleanup": {
+          "accepted": 44,
+          "business_rejections": 241,
+          "completed": 285,
+          "latency_ns": {
+            "n": 285,
+            "p50": 492333568,
+            "p95": 509373020,
+            "p99": 512497565,
+            "p999": 515336612
+          },
+          "offered": 424,
+          "shed": 139,
+          "shed_fraction": 0.3278301886792453,
+          "stranded_holds": 3,
+          "withdrawn": 216,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 32,
+          "business_rejections": 313,
+          "completed": 345,
+          "latency_ns": {
+            "n": 345,
+            "p50": 494091981,
+            "p95": 508987913,
+            "p99": 515473682,
+            "p999": 516096733
+          },
+          "offered": 515,
+          "shed": 170,
+          "shed_fraction": 0.3300970873786408,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 15,
+          "business_rejections": 67,
+          "completed": 82,
+          "latency_ns": {
+            "n": 82,
+            "p50": 493364857,
+            "p95": 510720149,
+            "p99": 516801764,
+            "p999": 516801764
+          },
+          "offered": 129,
+          "shed": 47,
+          "shed_fraction": 0.3643410852713178,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 712,
+      "commit_per_batch_ns": {
+        "n": 712,
+        "p50": 7962667,
+        "p95": 8165167,
+        "p99": 10495792,
+        "p999": 13102667
+      },
+      "completed": 712,
+      "completed_per_second": 129,
+      "finished_ns": 5508821542,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 712,
+        "p50": 209,
+        "p95": 459,
+        "p99": 792,
+        "p999": 5791
+      },
+      "latency_ns": {
+        "n": 712,
+        "p50": 492900865,
+        "p95": 509387685,
+        "p99": 515004803,
+        "p999": 516801764
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1068,
+      "offered_per_second": 250.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 712,
+        "p50": 485494393,
+        "p95": 501702595,
+        "p99": 506949136,
+        "p999": 508794473
+      },
+      "record_bytes": 151018,
+      "round": 1,
+      "scheduled": 1284,
+      "shed": 356,
+      "shopping_slots": 64,
+      "withdrawn": 216
+    },
+    {
+      "admission": "shared",
+      "admitted": 2508,
+      "apply_per_batch_ns": {
+        "n": 650,
+        "p50": 6458,
+        "p95": 12709,
+        "p99": 18291,
+        "p999": 38417
+      },
+      "batch_size": {
+        "n": 650,
+        "p50": 4,
+        "p95": 7,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 650,
+      "business_rejections": 1003,
+      "classes": {
+        "cleanup": {
+          "accepted": 752,
+          "business_rejections": 501,
+          "completed": 1253,
+          "latency_ns": {
+            "n": 1253,
+            "p50": 11624782,
+            "p95": 15516182,
+            "p99": 16439066,
+            "p999": 19142809
+          },
+          "offered": 1253,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 502,
+          "business_rejections": 502,
+          "completed": 1004,
+          "latency_ns": {
+            "n": 1004,
+            "p50": 11476542,
+            "p95": 15415517,
+            "p99": 16582611,
+            "p999": 18643524
+          },
+          "offered": 1004,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 251,
+          "business_rejections": 0,
+          "completed": 251,
+          "latency_ns": {
+            "n": 251,
+            "p50": 11001538,
+            "p95": 15457737,
+            "p99": 15937668,
+            "p999": 16061513
+          },
+          "offered": 251,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 607,
+      "closed_deadline": 12,
+      "closed_full": 31,
+      "commit_per_batch_ns": {
+        "n": 650,
+        "p50": 7951333,
+        "p95": 8139458,
+        "p99": 10163750,
+        "p999": 12922000
+      },
+      "completed": 2508,
+      "completed_per_second": 500,
+      "finished_ns": 5010779958,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 650,
+        "p50": 208,
+        "p95": 500,
+        "p99": 1334,
+        "p999": 8237
+      },
+      "latency_ns": {
+        "n": 2508,
+        "p50": 11498611,
+        "p95": 15457737,
+        "p99": 16396333,
+        "p999": 19142809
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2508,
+      "offered_per_second": 501.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 2508,
+        "p50": 3891703,
+        "p95": 7537035,
+        "p99": 8237349,
+        "p999": 11382152
+      },
+      "record_bytes": 420137,
+      "round": 1,
+      "scheduled": 2508,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 737,
+      "apply_per_batch_ns": {
+        "n": 737,
+        "p50": 3625,
+        "p95": 7458,
+        "p99": 9292,
+        "p999": 20666
+      },
+      "batch_size": {
+        "n": 737,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 737,
+      "business_rejections": 82,
+      "classes": {
+        "cleanup": {
+          "accepted": 327,
+          "business_rejections": 41,
+          "completed": 368,
+          "latency_ns": {
+            "n": 368,
+            "p50": 356029396,
+            "p95": 374144410,
+            "p99": 381246100,
+            "p999": 386186094
+          },
+          "offered": 368,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 885,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 203,
+          "business_rejections": 41,
+          "completed": 244,
+          "latency_ns": {
+            "n": 244,
+            "p50": 348358300,
+            "p95": 366608822,
+            "p99": 373226230,
+            "p999": 377273989
+          },
+          "offered": 1004,
+          "shed": 760,
+          "shed_fraction": 0.7569721115537849,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 125,
+          "business_rejections": 0,
+          "completed": 125,
+          "latency_ns": {
+            "n": 125,
+            "p50": 351630124,
+            "p95": 364685775,
+            "p99": 372239562,
+            "p999": 373098445
+          },
+          "offered": 251,
+          "shed": 126,
+          "shed_fraction": 0.50199203187251,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 737,
+      "commit_per_batch_ns": {
+        "n": 737,
+        "p50": 7059333,
+        "p95": 8142208,
+        "p99": 10434000,
+        "p999": 14085500
+      },
+      "completed": 737,
+      "completed_per_second": 137,
+      "finished_ns": 5368957958,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 737,
+        "p50": 167,
+        "p95": 417,
+        "p99": 667,
+        "p999": 4125
+      },
+      "latency_ns": {
+        "n": 737,
+        "p50": 352138662,
+        "p95": 372077900,
+        "p99": 378918961,
+        "p999": 386186094
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 1623,
+      "offered_per_second": 501.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 737,
+        "p50": 344931683,
+        "p95": 365028400,
+        "p99": 372087218,
+        "p999": 378170011
+      },
+      "record_bytes": 136083,
+      "round": 1,
+      "scheduled": 2508,
+      "shed": 886,
+      "shopping_slots": 48,
+      "withdrawn": 885
+    },
+    {
+      "admission": "reserved",
+      "admitted": 2508,
+      "apply_per_batch_ns": {
+        "n": 670,
+        "p50": 6042,
+        "p95": 12542,
+        "p99": 18708,
+        "p999": 110708
+      },
+      "batch_size": {
+        "n": 670,
+        "p50": 4,
+        "p95": 7,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 670,
+      "business_rejections": 1003,
+      "classes": {
+        "cleanup": {
+          "accepted": 752,
+          "business_rejections": 501,
+          "completed": 1253,
+          "latency_ns": {
+            "n": 1253,
+            "p50": 11174592,
+            "p95": 15482140,
+            "p99": 17650155,
+            "p999": 19129834
+          },
+          "offered": 1253,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 502,
+          "business_rejections": 502,
+          "completed": 1004,
+          "latency_ns": {
+            "n": 1004,
+            "p50": 11177009,
+            "p95": 15332353,
+            "p99": 17297662,
+            "p999": 19223664
+          },
+          "offered": 1004,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 251,
+          "business_rejections": 0,
+          "completed": 251,
+          "latency_ns": {
+            "n": 251,
+            "p50": 11148371,
+            "p95": 15130812,
+            "p99": 16689061,
+            "p999": 17021548
+          },
+          "offered": 251,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 619,
+      "closed_deadline": 22,
+      "closed_full": 29,
+      "commit_per_batch_ns": {
+        "n": 670,
+        "p50": 7625208,
+        "p95": 8164084,
+        "p99": 11910375,
+        "p999": 13107084
+      },
+      "completed": 2508,
+      "completed_per_second": 500,
+      "finished_ns": 5008815250,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 670,
+        "p50": 208,
+        "p95": 500,
+        "p99": 1458,
+        "p999": 5992
+      },
+      "latency_ns": {
+        "n": 2508,
+        "p50": 11167902,
+        "p95": 15428726,
+        "p99": 17418543,
+        "p999": 19197106
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2508,
+      "offered_per_second": 501.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 2508,
+        "p50": 3710229,
+        "p95": 7541054,
+        "p99": 8947607,
+        "p999": 11594414
+      },
+      "record_bytes": 420797,
+      "round": 1,
+      "scheduled": 2508,
+      "shed": 0,
+      "shopping_slots": 48,
+      "withdrawn": 0
+    },
+    {
+      "admission": "shared",
+      "admitted": 723,
+      "apply_per_batch_ns": {
+        "n": 723,
+        "p50": 2958,
+        "p95": 6500,
+        "p99": 9875,
+        "p999": 18208
+      },
+      "batch_size": {
+        "n": 723,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 723,
+      "business_rejections": 668,
+      "classes": {
+        "cleanup": {
+          "accepted": 26,
+          "business_rejections": 209,
+          "completed": 235,
+          "latency_ns": {
+            "n": 235,
+            "p50": 483609689,
+            "p95": 509408905,
+            "p99": 513225764,
+            "p999": 514955826
+          },
+          "offered": 487,
+          "shed": 252,
+          "shed_fraction": 0.5174537987679672,
+          "stranded_holds": 3,
+          "withdrawn": 766,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 20,
+          "business_rejections": 391,
+          "completed": 411,
+          "latency_ns": {
+            "n": 411,
+            "p50": 489353940,
+            "p95": 511423190,
+            "p99": 513856364,
+            "p999": 516007447
+          },
+          "offered": 1004,
+          "shed": 593,
+          "shed_fraction": 0.5906374501992032,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 9,
+          "business_rejections": 68,
+          "completed": 77,
+          "latency_ns": {
+            "n": 77,
+            "p50": 485698317,
+            "p95": 511899955,
+            "p99": 513158798,
+            "p999": 513158798
+          },
+          "offered": 251,
+          "shed": 174,
+          "shed_fraction": 0.6932270916334662,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 723,
+      "commit_per_batch_ns": {
+        "n": 723,
+        "p50": 7923125,
+        "p95": 8143667,
+        "p99": 10659750,
+        "p999": 13337875
+      },
+      "completed": 723,
+      "completed_per_second": 131,
+      "finished_ns": 5484908625,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 723,
+        "p50": 208,
+        "p95": 417,
+        "p99": 791,
+        "p999": 9750
+      },
+      "latency_ns": {
+        "n": 723,
+        "p50": 488031638,
+        "p95": 511028602,
+        "p99": 513225764,
+        "p999": 516007447
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 1742,
+      "offered_per_second": 501.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 723,
+        "p50": 480528931,
+        "p95": 503445398,
+        "p99": 505756677,
+        "p999": 507792489
+      },
+      "record_bytes": 167399,
+      "round": 1,
+      "scheduled": 2508,
+      "shed": 1019,
+      "shopping_slots": 64,
+      "withdrawn": 766
+    },
+    {
+      "admission": "shared",
+      "admitted": 4984,
+      "apply_per_batch_ns": {
+        "n": 643,
+        "p50": 9333,
+        "p95": 17458,
+        "p99": 38250,
+        "p999": 83667
+      },
+      "batch_size": {
+        "n": 643,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 643,
+      "business_rejections": 1987,
+      "classes": {
+        "cleanup": {
+          "accepted": 1497,
+          "business_rejections": 993,
+          "completed": 2490,
+          "latency_ns": {
+            "n": 2490,
+            "p50": 22331858,
+            "p95": 58861258,
+            "p99": 67830443,
+            "p999": 70840712
+          },
+          "offered": 2490,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 5,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 1000,
+          "business_rejections": 994,
+          "completed": 1994,
+          "latency_ns": {
+            "n": 1994,
+            "p50": 22740691,
+            "p95": 60149325,
+            "p99": 66845586,
+            "p999": 71105809
+          },
+          "offered": 1999,
+          "shed": 5,
+          "shed_fraction": 0.0025012506253126563,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 500,
+          "business_rejections": 0,
+          "completed": 500,
+          "latency_ns": {
+            "n": 500,
+            "p50": 22147881,
+            "p95": 58977178,
+            "p99": 66395419,
+            "p999": 71190480
+          },
+          "offered": 500,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 66,
+      "closed_deadline": 1,
+      "closed_full": 576,
+      "commit_per_batch_ns": {
+        "n": 643,
+        "p50": 7960167,
+        "p95": 8209750,
+        "p99": 10100000,
+        "p999": 12072750
+      },
+      "completed": 4984,
+      "completed_per_second": 990,
+      "finished_ns": 5030774209,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 643,
+        "p50": 250,
+        "p95": 500,
+        "p99": 709,
+        "p999": 4708
+      },
+      "latency_ns": {
+        "n": 4984,
+        "p50": 22436438,
+        "p95": 59505189,
+        "p99": 67440164,
+        "p999": 71017564
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4989,
+      "offered_per_second": 1001.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 4984,
+        "p50": 14608044,
+        "p95": 51659059,
+        "p99": 59431127,
+        "p999": 63077939
+      },
+      "record_bytes": 817682,
+      "round": 1,
+      "scheduled": 4994,
+      "shed": 5,
+      "shopping_slots": 64,
+      "withdrawn": 5
+    },
+    {
+      "admission": "reserved",
+      "admitted": 691,
+      "apply_per_batch_ns": {
+        "n": 691,
+        "p50": 4083,
+        "p95": 8084,
+        "p99": 12625,
+        "p999": 65416
+      },
+      "batch_size": {
+        "n": 691,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 691,
+      "business_rejections": 28,
+      "classes": {
+        "cleanup": {
+          "accepted": 331,
+          "business_rejections": 14,
+          "completed": 345,
+          "latency_ns": {
+            "n": 345,
+            "p50": 382225341,
+            "p95": 415122537,
+            "p99": 422821970,
+            "p999": 426818051
+          },
+          "offered": 345,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 2150,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 216,
+          "business_rejections": 14,
+          "completed": 230,
+          "latency_ns": {
+            "n": 230,
+            "p50": 377809858,
+            "p95": 405051257,
+            "p99": 413664514,
+            "p999": 414456539
+          },
+          "offered": 1999,
+          "shed": 1769,
+          "shed_fraction": 0.8849424712356178,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 116,
+          "business_rejections": 0,
+          "completed": 116,
+          "latency_ns": {
+            "n": 116,
+            "p50": 377125986,
+            "p95": 411988819,
+            "p99": 415846060,
+            "p999": 417029909
+          },
+          "offered": 500,
+          "shed": 384,
+          "shed_fraction": 0.768,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 691,
+      "commit_per_batch_ns": {
+        "n": 691,
+        "p50": 7960167,
+        "p95": 8190000,
+        "p99": 10978583,
+        "p999": 27916833
+      },
+      "completed": 691,
+      "completed_per_second": 128,
+      "finished_ns": 5367005542,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 691,
+        "p50": 208,
+        "p95": 417,
+        "p99": 916,
+        "p999": 105785
+      },
+      "latency_ns": {
+        "n": 691,
+        "p50": 379564170,
+        "p95": 411315402,
+        "p99": 421026008,
+        "p999": 426818051
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 2844,
+      "offered_per_second": 1001.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 691,
+        "p50": 371623659,
+        "p95": 403079436,
+        "p99": 413010591,
+        "p999": 418749551
+      },
+      "record_bytes": 127838,
+      "round": 1,
+      "scheduled": 4994,
+      "shed": 2153,
+      "shopping_slots": 48,
+      "withdrawn": 2150
+    },
+    {
+      "admission": "reserved",
+      "admitted": 4958,
+      "apply_per_batch_ns": {
+        "n": 645,
+        "p50": 9041,
+        "p95": 15625,
+        "p99": 22833,
+        "p999": 1834833
+      },
+      "batch_size": {
+        "n": 645,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 645,
+      "business_rejections": 1971,
+      "classes": {
+        "cleanup": {
+          "accepted": 1492,
+          "business_rejections": 985,
+          "completed": 2477,
+          "latency_ns": {
+            "n": 2477,
+            "p50": 20387608,
+            "p95": 41041022,
+            "p99": 47963317,
+            "p999": 50905736
+          },
+          "offered": 2477,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 18,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 995,
+          "business_rejections": 986,
+          "completed": 1981,
+          "latency_ns": {
+            "n": 1981,
+            "p50": 20172372,
+            "p95": 40958994,
+            "p99": 45933345,
+            "p999": 50007074
+          },
+          "offered": 1999,
+          "shed": 18,
+          "shed_fraction": 0.009004502251125562,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 500,
+          "business_rejections": 0,
+          "completed": 500,
+          "latency_ns": {
+            "n": 500,
+            "p50": 20176543,
+            "p95": 41393432,
+            "p99": 46324034,
+            "p999": 53340376
+          },
+          "offered": 500,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 75,
+      "closed_deadline": 2,
+      "closed_full": 568,
+      "commit_per_batch_ns": {
+        "n": 645,
+        "p50": 7968333,
+        "p95": 8201709,
+        "p99": 10998375,
+        "p999": 14508125
+      },
+      "completed": 4958,
+      "completed_per_second": 986,
+      "finished_ns": 5025004250,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 645,
+        "p50": 250,
+        "p95": 500,
+        "p99": 959,
+        "p999": 2292
+      },
+      "latency_ns": {
+        "n": 4958,
+        "p50": 20242444,
+        "p95": 41055340,
+        "p99": 46788586,
+        "p999": 50905736
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4976,
+      "offered_per_second": 1001.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 4958,
+        "p50": 12520418,
+        "p95": 33274899,
+        "p99": 39392715,
+        "p999": 43747258
+      },
+      "record_bytes": 813367,
+      "round": 1,
+      "scheduled": 4994,
+      "shed": 18,
+      "shopping_slots": 48,
+      "withdrawn": 18
+    },
+    {
+      "admission": "shared",
+      "admitted": 690,
+      "apply_per_batch_ns": {
+        "n": 690,
+        "p50": 3250,
+        "p95": 6583,
+        "p99": 11583,
+        "p999": 23500
+      },
+      "batch_size": {
+        "n": 690,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 690,
+      "business_rejections": 643,
+      "classes": {
+        "cleanup": {
+          "accepted": 22,
+          "business_rejections": 86,
+          "completed": 108,
+          "latency_ns": {
+            "n": 108,
+            "p50": 513062596,
+            "p95": 525338733,
+            "p99": 540793099,
+            "p999": 540833394
+          },
+          "offered": 580,
+          "shed": 472,
+          "shed_fraction": 0.8137931034482758,
+          "stranded_holds": 3,
+          "withdrawn": 1915,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 17,
+          "business_rejections": 491,
+          "completed": 508,
+          "latency_ns": {
+            "n": 508,
+            "p50": 515505486,
+            "p95": 537811171,
+            "p99": 541867578,
+            "p999": 542681205
+          },
+          "offered": 1999,
+          "shed": 1491,
+          "shed_fraction": 0.7458729364682342,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 8,
+          "business_rejections": 66,
+          "completed": 74,
+          "latency_ns": {
+            "n": 74,
+            "p50": 516233636,
+            "p95": 538632841,
+            "p99": 542128795,
+            "p999": 542128795
+          },
+          "offered": 500,
+          "shed": 426,
+          "shed_fraction": 0.852,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 690,
+      "commit_per_batch_ns": {
+        "n": 690,
+        "p50": 7990583,
+        "p95": 8528334,
+        "p99": 11943417,
+        "p999": 13983292
+      },
+      "completed": 690,
+      "completed_per_second": 125,
+      "finished_ns": 5511946542,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 690,
+        "p50": 250,
+        "p95": 459,
+        "p99": 1125,
+        "p999": 3535
+      },
+      "latency_ns": {
+        "n": 690,
+        "p50": 515481185,
+        "p95": 537811171,
+        "p99": 541867578,
+        "p999": 542681205
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 3079,
+      "offered_per_second": 1001.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 690,
+        "p50": 507480269,
+        "p95": 529732199,
+        "p99": 534115222,
+        "p999": 534693664
+      },
+      "record_bytes": 188014,
+      "round": 1,
+      "scheduled": 4994,
+      "shed": 2389,
+      "shopping_slots": 64,
+      "withdrawn": 1915
+    },
+    {
+      "admission": "reserved",
+      "admitted": 691,
+      "apply_per_batch_ns": {
+        "n": 691,
+        "p50": 3833,
+        "p95": 8458,
+        "p99": 12584,
+        "p999": 1185208
+      },
+      "batch_size": {
+        "n": 691,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 691,
+      "business_rejections": 142,
+      "classes": {
+        "cleanup": {
+          "accepted": 274,
+          "business_rejections": 71,
+          "completed": 345,
+          "latency_ns": {
+            "n": 345,
+            "p50": 361227749,
+            "p95": 389658375,
+            "p99": 395117125,
+            "p999": 405934747
+          },
+          "offered": 345,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 265,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 169,
+          "business_rejections": 71,
+          "completed": 240,
+          "latency_ns": {
+            "n": 240,
+            "p50": 356089787,
+            "p95": 385319159,
+            "p99": 387372178,
+            "p999": 392338047
+          },
+          "offered": 489,
+          "shed": 249,
+          "shed_fraction": 0.50920245398773,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 106,
+          "business_rejections": 0,
+          "completed": 106,
+          "latency_ns": {
+            "n": 106,
+            "p50": 362871364,
+            "p95": 384249783,
+            "p99": 388368927,
+            "p999": 394319291
+          },
+          "offered": 122,
+          "shed": 16,
+          "shed_fraction": 0.13114754098360656,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 691,
+      "commit_per_batch_ns": {
+        "n": 691,
+        "p50": 7969000,
+        "p95": 8155708,
+        "p99": 11227250,
+        "p999": 19017708
+      },
+      "completed": 691,
+      "completed_per_second": 128,
+      "finished_ns": 5357812708,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 691,
+        "p50": 208,
+        "p95": 417,
+        "p99": 958,
+        "p999": 4542
+      },
+      "latency_ns": {
+        "n": 691,
+        "p50": 359875315,
+        "p95": 386936515,
+        "p99": 394319291,
+        "p999": 405934747
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 956,
+      "offered_per_second": 250.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 691,
+        "p50": 351816512,
+        "p95": 379310406,
+        "p99": 386321499,
+        "p999": 397828039
+      },
+      "record_bytes": 128063,
+      "round": 2,
+      "scheduled": 1221,
+      "shed": 265,
+      "shopping_slots": 48,
+      "withdrawn": 265
+    },
+    {
+      "admission": "reserved",
+      "admitted": 1221,
+      "apply_per_batch_ns": {
+        "n": 608,
+        "p50": 5000,
+        "p95": 11459,
+        "p99": 17083,
+        "p999": 40334
+      },
+      "batch_size": {
+        "n": 608,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 8
+      },
+      "batches": 608,
+      "business_rejections": 488,
+      "classes": {
+        "cleanup": {
+          "accepted": 366,
+          "business_rejections": 244,
+          "completed": 610,
+          "latency_ns": {
+            "n": 610,
+            "p50": 10805162,
+            "p95": 15376273,
+            "p99": 17959731,
+            "p999": 20527368
+          },
+          "offered": 610,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 245,
+          "business_rejections": 244,
+          "completed": 489,
+          "latency_ns": {
+            "n": 489,
+            "p50": 11083057,
+            "p95": 15403641,
+            "p99": 16727139,
+            "p999": 18848948
+          },
+          "offered": 489,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 122,
+          "business_rejections": 0,
+          "completed": 122,
+          "latency_ns": {
+            "n": 122,
+            "p50": 10930609,
+            "p95": 15052283,
+            "p99": 16234110,
+            "p999": 17489263
+          },
+          "offered": 122,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 508,
+      "closed_deadline": 98,
+      "closed_full": 2,
+      "commit_per_batch_ns": {
+        "n": 608,
+        "p50": 7882625,
+        "p95": 8213625,
+        "p99": 10173166,
+        "p999": 13172917
+      },
+      "completed": 1221,
+      "completed_per_second": 243,
+      "finished_ns": 5004360083,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 608,
+        "p50": 167,
+        "p95": 458,
+        "p99": 3268,
+        "p999": 5218
+      },
+      "latency_ns": {
+        "n": 1221,
+        "p50": 10933114,
+        "p95": 15376273,
+        "p99": 17089905,
+        "p999": 18848948
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1221,
+      "offered_per_second": 250.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 1221,
+        "p50": 3388848,
+        "p95": 7456479,
+        "p99": 8472808,
+        "p999": 10654916
+      },
+      "record_bytes": 211962,
+      "round": 2,
+      "scheduled": 1221,
+      "shed": 0,
+      "shopping_slots": 48,
+      "withdrawn": 0
+    },
+    {
+      "admission": "shared",
+      "admitted": 704,
+      "apply_per_batch_ns": {
+        "n": 704,
+        "p50": 3125,
+        "p95": 7208,
+        "p99": 10791,
+        "p999": 17041
+      },
+      "batch_size": {
+        "n": 704,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 704,
+      "business_rejections": 607,
+      "classes": {
+        "cleanup": {
+          "accepted": 47,
+          "business_rejections": 251,
+          "completed": 298,
+          "latency_ns": {
+            "n": 298,
+            "p50": 496875227,
+            "p95": 515443219,
+            "p99": 522704653,
+            "p999": 525866414
+          },
+          "offered": 405,
+          "shed": 107,
+          "shed_fraction": 0.2641975308641975,
+          "stranded_holds": 3,
+          "withdrawn": 205,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 28,
+          "business_rejections": 308,
+          "completed": 336,
+          "latency_ns": {
+            "n": 336,
+            "p50": 496701241,
+            "p95": 514012419,
+            "p99": 522676450,
+            "p999": 523444124
+          },
+          "offered": 489,
+          "shed": 153,
+          "shed_fraction": 0.3128834355828221,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 22,
+          "business_rejections": 48,
+          "completed": 70,
+          "latency_ns": {
+            "n": 70,
+            "p50": 498772604,
+            "p95": 513303034,
+            "p99": 516045418,
+            "p999": 516045418
+          },
+          "offered": 122,
+          "shed": 52,
+          "shed_fraction": 0.4262295081967213,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 704,
+      "commit_per_batch_ns": {
+        "n": 704,
+        "p50": 7973500,
+        "p95": 8146042,
+        "p99": 10317875,
+        "p999": 15480208
+      },
+      "completed": 704,
+      "completed_per_second": 128,
+      "finished_ns": 5488086500,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 704,
+        "p50": 208,
+        "p95": 458,
+        "p99": 958,
+        "p999": 4125
+      },
+      "latency_ns": {
+        "n": 704,
+        "p50": 497018759,
+        "p95": 514904594,
+        "p99": 521425425,
+        "p999": 525866414
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1016,
+      "offered_per_second": 250.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 704,
+        "p50": 489331572,
+        "p95": 507019557,
+        "p99": 512771283,
+        "p999": 520203535
+      },
+      "record_bytes": 146269,
+      "round": 2,
+      "scheduled": 1221,
+      "shed": 312,
+      "shopping_slots": 64,
+      "withdrawn": 205
+    },
+    {
+      "admission": "shared",
+      "admitted": 1221,
+      "apply_per_batch_ns": {
+        "n": 597,
+        "p50": 4750,
+        "p95": 10917,
+        "p99": 26542,
+        "p999": 62583
+      },
+      "batch_size": {
+        "n": 597,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 8
+      },
+      "batches": 597,
+      "business_rejections": 488,
+      "classes": {
+        "cleanup": {
+          "accepted": 366,
+          "business_rejections": 244,
+          "completed": 610,
+          "latency_ns": {
+            "n": 610,
+            "p50": 11389108,
+            "p95": 15554450,
+            "p99": 16011156,
+            "p999": 18670607
+          },
+          "offered": 610,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 245,
+          "business_rejections": 244,
+          "completed": 489,
+          "latency_ns": {
+            "n": 489,
+            "p50": 11603523,
+            "p95": 15606344,
+            "p99": 16055278,
+            "p999": 20705429
+          },
+          "offered": 489,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 122,
+          "business_rejections": 0,
+          "completed": 122,
+          "latency_ns": {
+            "n": 122,
+            "p50": 12418479,
+            "p95": 15798230,
+            "p99": 16704827,
+            "p999": 19610501
+          },
+          "offered": 122,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 504,
+      "closed_deadline": 92,
+      "closed_full": 1,
+      "commit_per_batch_ns": {
+        "n": 597,
+        "p50": 7967250,
+        "p95": 8156042,
+        "p99": 10756834,
+        "p999": 13068750
+      },
+      "completed": 1221,
+      "completed_per_second": 244,
+      "finished_ns": 5003720458,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 597,
+        "p50": 167,
+        "p95": 458,
+        "p99": 5072,
+        "p999": 12484
+      },
+      "latency_ns": {
+        "n": 1221,
+        "p50": 11603523,
+        "p95": 15609969,
+        "p99": 16078374,
+        "p999": 19610501
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1221,
+      "offered_per_second": 250.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 1221,
+        "p50": 3691364,
+        "p95": 7578907,
+        "p99": 7911711,
+        "p999": 9264733
+      },
+      "record_bytes": 211599,
+      "round": 2,
+      "scheduled": 1221,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 683,
+      "apply_per_batch_ns": {
+        "n": 683,
+        "p50": 4125,
+        "p95": 8167,
+        "p99": 15500,
+        "p999": 90125
+      },
+      "batch_size": {
+        "n": 683,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 683,
+      "business_rejections": 64,
+      "classes": {
+        "cleanup": {
+          "accepted": 309,
+          "business_rejections": 32,
+          "completed": 341,
+          "latency_ns": {
+            "n": 341,
+            "p50": 384308534,
+            "p95": 402096410,
+            "p99": 408934505,
+            "p999": 414749280
+          },
+          "offered": 341,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 924,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 194,
+          "business_rejections": 32,
+          "completed": 226,
+          "latency_ns": {
+            "n": 226,
+            "p50": 380609689,
+            "p95": 393799883,
+            "p99": 396046535,
+            "p999": 396898650
+          },
+          "offered": 1015,
+          "shed": 789,
+          "shed_fraction": 0.7773399014778325,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 116,
+          "business_rejections": 0,
+          "completed": 116,
+          "latency_ns": {
+            "n": 116,
+            "p50": 381066428,
+            "p95": 393000410,
+            "p99": 394695934,
+            "p999": 394930815
+          },
+          "offered": 253,
+          "shed": 137,
+          "shed_fraction": 0.541501976284585,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 683,
+      "commit_per_batch_ns": {
+        "n": 683,
+        "p50": 7988333,
+        "p95": 8161458,
+        "p99": 10055875,
+        "p999": 12980417
+      },
+      "completed": 683,
+      "completed_per_second": 126,
+      "finished_ns": 5379515250,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 683,
+        "p50": 208,
+        "p95": 459,
+        "p99": 1167,
+        "p999": 7875
+      },
+      "latency_ns": {
+        "n": 683,
+        "p50": 382506016,
+        "p95": 398648527,
+        "p99": 407111062,
+        "p999": 414749280
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 1609,
+      "offered_per_second": 501.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 683,
+        "p50": 374614489,
+        "p95": 390594699,
+        "p99": 399133520,
+        "p999": 406756030
+      },
+      "record_bytes": 126097,
+      "round": 2,
+      "scheduled": 2533,
+      "shed": 926,
+      "shopping_slots": 48,
+      "withdrawn": 924
+    },
+    {
+      "admission": "reserved",
+      "admitted": 2533,
+      "apply_per_batch_ns": {
+        "n": 578,
+        "p50": 13000,
+        "p95": 37875,
+        "p99": 104542,
+        "p999": 1249833
+      },
+      "batch_size": {
+        "n": 578,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 578,
+      "business_rejections": 1013,
+      "classes": {
+        "cleanup": {
+          "accepted": 759,
+          "business_rejections": 506,
+          "completed": 1265,
+          "latency_ns": {
+            "n": 1265,
+            "p50": 12661832,
+            "p95": 18517590,
+            "p99": 23647857,
+            "p999": 31471385
+          },
+          "offered": 1265,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 508,
+          "business_rejections": 507,
+          "completed": 1015,
+          "latency_ns": {
+            "n": 1015,
+            "p50": 13208174,
+            "p95": 19712035,
+            "p99": 24302499,
+            "p999": 29221366
+          },
+          "offered": 1015,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 253,
+          "business_rejections": 0,
+          "completed": 253,
+          "latency_ns": {
+            "n": 253,
+            "p50": 13594917,
+            "p95": 19383735,
+            "p99": 23025858,
+            "p999": 24879612
+          },
+          "offered": 253,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 521,
+      "closed_deadline": 5,
+      "closed_full": 52,
+      "commit_per_batch_ns": {
+        "n": 578,
+        "p50": 8077459,
+        "p95": 11014375,
+        "p99": 15444667,
+        "p999": 21282542
+      },
+      "completed": 2533,
+      "completed_per_second": 505,
+      "finished_ns": 5007136166,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 578,
+        "p50": 375,
+        "p95": 667,
+        "p99": 2250,
+        "p999": 96125
+      },
+      "latency_ns": {
+        "n": 2533,
+        "p50": 12970223,
+        "p95": 19129184,
+        "p99": 24140352,
+        "p999": 31426233
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2533,
+      "offered_per_second": 501.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 2533,
+        "p50": 4407028,
+        "p95": 9201904,
+        "p99": 12645062,
+        "p999": 18440187
+      },
+      "record_bytes": 421936,
+      "round": 2,
+      "scheduled": 2533,
+      "shed": 0,
+      "shopping_slots": 48,
+      "withdrawn": 0
+    },
+    {
+      "admission": "shared",
+      "admitted": 666,
+      "apply_per_batch_ns": {
+        "n": 666,
+        "p50": 6250,
+        "p95": 11208,
+        "p99": 35458,
+        "p999": 61250
+      },
+      "batch_size": {
+        "n": 666,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 666,
+      "business_rejections": 609,
+      "classes": {
+        "cleanup": {
+          "accepted": 27,
+          "business_rejections": 169,
+          "completed": 196,
+          "latency_ns": {
+            "n": 196,
+            "p50": 529237253,
+            "p95": 562332075,
+            "p99": 565554108,
+            "p999": 566985572
+          },
+          "offered": 467,
+          "shed": 271,
+          "shed_fraction": 0.5802997858672377,
+          "stranded_holds": 3,
+          "withdrawn": 798,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 18,
+          "business_rejections": 378,
+          "completed": 396,
+          "latency_ns": {
+            "n": 396,
+            "p50": 532642874,
+            "p95": 560455729,
+            "p99": 566786436,
+            "p999": 568652442
+          },
+          "offered": 1015,
+          "shed": 619,
+          "shed_fraction": 0.6098522167487684,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 12,
+          "business_rejections": 62,
+          "completed": 74,
+          "latency_ns": {
+            "n": 74,
+            "p50": 532922552,
+            "p95": 560199518,
+            "p99": 565282737,
+            "p999": 565282737
+          },
+          "offered": 253,
+          "shed": 179,
+          "shed_fraction": 0.7075098814229249,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 666,
+      "commit_per_batch_ns": {
+        "n": 666,
+        "p50": 8016542,
+        "p95": 10333709,
+        "p99": 13702917,
+        "p999": 16435625
+      },
+      "completed": 666,
+      "completed_per_second": 120,
+      "finished_ns": 5534414291,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 666,
+        "p50": 375,
+        "p95": 583,
+        "p99": 1375,
+        "p999": 12083
+      },
+      "latency_ns": {
+        "n": 666,
+        "p50": 531983461,
+        "p95": 560865441,
+        "p99": 566255121,
+        "p999": 568652442
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 1735,
+      "offered_per_second": 501.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 666,
+        "p50": 523577651,
+        "p95": 552939310,
+        "p99": 558035436,
+        "p999": 559928006
+      },
+      "record_bytes": 158887,
+      "round": 2,
+      "scheduled": 2533,
+      "shed": 1069,
+      "shopping_slots": 64,
+      "withdrawn": 798
+    },
+    {
+      "admission": "shared",
+      "admitted": 2533,
+      "apply_per_batch_ns": {
+        "n": 617,
+        "p50": 7250,
+        "p95": 13375,
+        "p99": 23333,
+        "p999": 107125
+      },
+      "batch_size": {
+        "n": 617,
+        "p50": 4,
+        "p95": 7,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 617,
+      "business_rejections": 1013,
+      "classes": {
+        "cleanup": {
+          "accepted": 759,
+          "business_rejections": 506,
+          "completed": 1265,
+          "latency_ns": {
+            "n": 1265,
+            "p50": 11964356,
+            "p95": 17622592,
+            "p99": 21940572,
+            "p999": 27103989
+          },
+          "offered": 1265,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 508,
+          "business_rejections": 507,
+          "completed": 1015,
+          "latency_ns": {
+            "n": 1015,
+            "p50": 12319022,
+            "p95": 17423747,
+            "p99": 21284380,
+            "p999": 24956351
+          },
+          "offered": 1015,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        },
+        "other": {
+          "accepted": 253,
+          "business_rejections": 0,
+          "completed": 253,
+          "latency_ns": {
+            "n": 253,
+            "p50": 12581523,
+            "p95": 16400013,
+            "p99": 22374749,
+            "p999": 23513254
+          },
+          "offered": 253,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 576,
+      "closed_deadline": 11,
+      "closed_full": 30,
+      "commit_per_batch_ns": {
+        "n": 617,
+        "p50": 7979542,
+        "p95": 10453417,
+        "p99": 14864333,
+        "p999": 16212875
+      },
+      "completed": 2533,
+      "completed_per_second": 505,
+      "finished_ns": 5010865667,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 617,
+        "p50": 209,
+        "p95": 500,
+        "p99": 917,
+        "p999": 13424
+      },
+      "latency_ns": {
+        "n": 2533,
+        "p50": 12171163,
+        "p95": 17365408,
+        "p99": 21396415,
+        "p999": 26779200
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2533,
+      "offered_per_second": 501.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 2533,
+        "p50": 4190986,
+        "p95": 7997267,
+        "p99": 11992633,
+        "p999": 14390816
+      },
+      "record_bytes": 423223,
+      "round": 2,
+      "scheduled": 2533,
+      "shed": 0,
+      "shopping_slots": 64,
+      "withdrawn": 0
+    },
+    {
+      "admission": "reserved",
+      "admitted": 681,
+      "apply_per_batch_ns": {
+        "n": 681,
+        "p50": 4166,
+        "p95": 8792,
+        "p99": 16333,
+        "p999": 57542
+      },
+      "batch_size": {
+        "n": 681,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 681,
+      "business_rejections": 36,
+      "classes": {
+        "cleanup": {
+          "accepted": 322,
+          "business_rejections": 18,
+          "completed": 340,
+          "latency_ns": {
+            "n": 340,
+            "p50": 385783586,
+            "p95": 408264804,
+            "p99": 419587138,
+            "p999": 425409704
+          },
+          "offered": 340,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 2182,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 207,
+          "business_rejections": 18,
+          "completed": 225,
+          "latency_ns": {
+            "n": 225,
+            "p50": 379749419,
+            "p95": 400854746,
+            "p99": 409449652,
+            "p999": 413034135
+          },
+          "offered": 2020,
+          "shed": 1795,
+          "shed_fraction": 0.8886138613861386,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 116,
+          "business_rejections": 0,
+          "completed": 116,
+          "latency_ns": {
+            "n": 116,
+            "p50": 379861252,
+            "p95": 400133356,
+            "p99": 407755435,
+            "p999": 413134012
+          },
+          "offered": 505,
+          "shed": 389,
+          "shed_fraction": 0.7702970297029703,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 681,
+      "commit_per_batch_ns": {
+        "n": 681,
+        "p50": 7949875,
+        "p95": 9291000,
+        "p99": 12972167,
+        "p999": 16182083
+      },
+      "completed": 681,
+      "completed_per_second": 127,
+      "finished_ns": 5361698792,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 681,
+        "p50": 250,
+        "p95": 500,
+        "p99": 875,
+        "p999": 91209
+      },
+      "latency_ns": {
+        "n": 681,
+        "p50": 383244683,
+        "p95": 404394114,
+        "p99": 415684236,
+        "p999": 425409704
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 2865,
+      "offered_per_second": 1001.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 681,
+        "p50": 375321815,
+        "p95": 396706037,
+        "p99": 407826278,
+        "p999": 418380787
+      },
+      "record_bytes": 125869,
+      "round": 2,
+      "scheduled": 5047,
+      "shed": 2184,
+      "shopping_slots": 48,
+      "withdrawn": 2182
+    },
+    {
+      "admission": "reserved",
+      "admitted": 4871,
+      "apply_per_batch_ns": {
+        "n": 622,
+        "p50": 9125,
+        "p95": 14542,
+        "p99": 22167,
+        "p999": 159084
+      },
+      "batch_size": {
+        "n": 622,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 622,
+      "business_rejections": 1893,
+      "classes": {
+        "cleanup": {
+          "accepted": 1488,
+          "business_rejections": 946,
+          "completed": 2434,
+          "latency_ns": {
+            "n": 2434,
+            "p50": 30213801,
+            "p95": 52214831,
+            "p99": 58640806,
+            "p999": 63270464
+          },
+          "offered": 2434,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 88,
+          "within_0_1_percent": true
+        },
+        "hot": {
+          "accepted": 985,
+          "business_rejections": 947,
+          "completed": 1932,
+          "latency_ns": {
+            "n": 1932,
+            "p50": 29842021,
+            "p95": 51602919,
+            "p99": 58009040,
+            "p999": 62101478
+          },
+          "offered": 2020,
+          "shed": 88,
+          "shed_fraction": 0.04356435643564356,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 505,
+          "business_rejections": 0,
+          "completed": 505,
+          "latency_ns": {
+            "n": 505,
+            "p50": 30904959,
+            "p95": 52470627,
+            "p99": 58254042,
+            "p999": 61975961
+          },
+          "offered": 505,
+          "shed": 0,
+          "shed_fraction": 0.0,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": true
+        }
+      },
+      "closed_backlog": 37,
+      "closed_deadline": 1,
+      "closed_full": 584,
+      "commit_per_batch_ns": {
+        "n": 622,
+        "p50": 7973125,
+        "p95": 10042875,
+        "p99": 16782125,
+        "p999": 18934584
+      },
+      "completed": 4871,
+      "completed_per_second": 963,
+      "finished_ns": 5053820292,
+      "hot_slots": 16,
+      "late_start_ns": {
+        "n": 622,
+        "p50": 250,
+        "p95": 500,
+        "p99": 750,
+        "p999": 3625
+      },
+      "latency_ns": {
+        "n": 4871,
+        "p50": 30104263,
+        "p95": 51993781,
+        "p99": 58254042,
+        "p999": 62906939
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4959,
+      "offered_per_second": 1001.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 4871,
+        "p50": 22153645,
+        "p95": 43092492,
+        "p99": 49917534,
+        "p999": 54871697
+      },
+      "record_bytes": 797433,
+      "round": 2,
+      "scheduled": 5047,
+      "shed": 88,
+      "shopping_slots": 48,
+      "withdrawn": 88
+    },
+    {
+      "admission": "shared",
+      "admitted": 675,
+      "apply_per_batch_ns": {
+        "n": 675,
+        "p50": 3458,
+        "p95": 7250,
+        "p99": 10375,
+        "p999": 158792
+      },
+      "batch_size": {
+        "n": 675,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 675,
+      "business_rejections": 630,
+      "classes": {
+        "cleanup": {
+          "accepted": 21,
+          "business_rejections": 95,
+          "completed": 116,
+          "latency_ns": {
+            "n": 116,
+            "p50": 517232696,
+            "p95": 561216162,
+            "p99": 563418174,
+            "p999": 563550060
+          },
+          "offered": 559,
+          "shed": 443,
+          "shed_fraction": 0.7924865831842576,
+          "stranded_holds": 3,
+          "withdrawn": 1963,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 16,
+          "business_rejections": 483,
+          "completed": 499,
+          "latency_ns": {
+            "n": 499,
+            "p50": 525237581,
+            "p95": 560690994,
+            "p99": 564639481,
+            "p999": 565641654
+          },
+          "offered": 2020,
+          "shed": 1521,
+          "shed_fraction": 0.752970297029703,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 8,
+          "business_rejections": 52,
+          "completed": 60,
+          "latency_ns": {
+            "n": 60,
+            "p50": 531238521,
+            "p95": 563772492,
+            "p99": 565316104,
+            "p999": 565316104
+          },
+          "offered": 505,
+          "shed": 445,
+          "shed_fraction": 0.8811881188118812,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 675,
+      "commit_per_batch_ns": {
+        "n": 675,
+        "p50": 7970541,
+        "p95": 11089875,
+        "p99": 16040334,
+        "p999": 18264958
+      },
+      "completed": 675,
+      "completed_per_second": 122,
+      "finished_ns": 5500817417,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 675,
+        "p50": 250,
+        "p95": 500,
+        "p99": 917,
+        "p999": 4167
+      },
+      "latency_ns": {
+        "n": 675,
+        "p50": 525187420,
+        "p95": 561099269,
+        "p99": 564639481,
+        "p999": 565641654
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 3084,
+      "offered_per_second": 1001.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 675,
+        "p50": 517138937,
+        "p95": 552835121,
+        "p99": 556564171,
+        "p999": 557872012
+      },
+      "record_bytes": 182399,
+      "round": 2,
+      "scheduled": 5047,
+      "shed": 2409,
+      "shopping_slots": 64,
+      "withdrawn": 1963
+    },
+    {
+      "admission": "shared",
+      "admitted": 4934,
+      "apply_per_batch_ns": {
+        "n": 623,
+        "p50": 7833,
+        "p95": 15791,
+        "p99": 27750,
+        "p999": 310375
+      },
+      "batch_size": {
+        "n": 623,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 623,
+      "business_rejections": 3979,
+      "classes": {
+        "cleanup": {
+          "accepted": 476,
+          "business_rejections": 1975,
+          "completed": 2451,
+          "latency_ns": {
+            "n": 2451,
+            "p50": 37299142,
+            "p95": 66899849,
+            "p99": 117118454,
+            "p999": 131313015
+          },
+          "offered": 2480,
+          "shed": 29,
+          "shed_fraction": 0.011693548387096775,
+          "stranded_holds": 3,
+          "withdrawn": 42,
+          "within_0_1_percent": false
+        },
+        "hot": {
+          "accepted": 336,
+          "business_rejections": 1648,
+          "completed": 1984,
+          "latency_ns": {
+            "n": 1984,
+            "p50": 37306256,
+            "p95": 67073614,
+            "p99": 121418632,
+            "p999": 130958479
+          },
+          "offered": 2020,
+          "shed": 36,
+          "shed_fraction": 0.01782178217821782,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        },
+        "other": {
+          "accepted": 143,
+          "business_rejections": 356,
+          "completed": 499,
+          "latency_ns": {
+            "n": 499,
+            "p50": 37352794,
+            "p95": 66971660,
+            "p99": 127411850,
+            "p999": 132545250
+          },
+          "offered": 505,
+          "shed": 6,
+          "shed_fraction": 0.011881188118811881,
+          "stranded_holds": 0,
+          "withdrawn": 0,
+          "within_0_1_percent": false
+        }
+      },
+      "closed_backlog": 16,
+      "closed_deadline": 1,
+      "closed_full": 606,
+      "commit_per_batch_ns": {
+        "n": 623,
+        "p50": 7982167,
+        "p95": 9498750,
+        "p99": 16043833,
+        "p999": 34133792
+      },
+      "completed": 4934,
+      "completed_per_second": 974,
+      "finished_ns": 5064184500,
+      "hot_slots": 64,
+      "late_start_ns": {
+        "n": 623,
+        "p50": 250,
+        "p95": 500,
+        "p99": 1042,
+        "p999": 2667
+      },
+      "latency_ns": {
+        "n": 4934,
+        "p50": 37306256,
+        "p95": 66921906,
+        "p99": 120832956,
+        "p999": 131313015
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 5005,
+      "offered_per_second": 1001.0,
+      "order": 3,
+      "queue_ns": {
+        "n": 4934,
+        "p50": 29308995,
+        "p95": 58918210,
+        "p99": 106167855,
+        "p999": 123161987
+      },
+      "record_bytes": 812050,
+      "round": 2,
+      "scheduled": 5047,
+      "shed": 71,
+      "shopping_slots": 64,
+      "withdrawn": 42
+    }
+  ],
+  "seconds": 5.0,
+  "seed": 4702968888207558991,
+  "single_capacity_per_second": 125.0,
+  "single_commit_ns": {
+    "n": 200,
+    "p50": 7992000,
+    "p95": 9971166,
+    "p99": 11598875,
+    "p999": 13583625
+  },
+  "storage": "local",
+  "version": 1
+}
