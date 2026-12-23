@@ -1,5 +1,23 @@
 # Meridian progress · 2026-12-23
 
+## P8 · Group commit in shadow
+
+Starting at main `e43fcc9`, the `quorum` test binary has a continuous-demand group-commit trial for the second item in [decision 0008](decisions/0008-capacity.md). [Decision 0010](decisions/0010-group-commit.md) records the result. The P7 owner, its journal and every record format are unchanged.
+
+**Demonstration** — `target/release/quorum group runs/group-01` timed single-command records on this Mac at 8.01 ms p50, about 125/s. It then offered Poisson arrivals at 0.5, 2, 4 and 8 times that rate to three policies over three rounds:
+
+- **Single-record commits** shed 35–40% of offered commands at 2×, 65–69% at 4× and 80–82% at 8×. Admitted commands waited about half a second.
+- **Groups of up to eight** shed nothing at 2× and 4× and completed 242–510 commands/s with p99 at 15.8–24.2 ms. One 4× trial reached 77 ms during host contention. At 8× the limit became the ceiling: about 1,000/s, 0–2.5% shed and p99 47–101 ms.
+- **A 1 ms maximum wait** did not form larger batches. At low load it raised median latency by 0.7–1.3 ms in two of three rounds.
+
+All 36 journals read back from disk matched the acknowledged logs, and every online decision matched a scanning replay. Policies that admitted every arrival produced identical journals and decisions in 10 pairings: 23 runs and 17,262 scheduled commands. See [the table and conditions](performance.md#does-group-commit-hold-under-continuous-demand).
+
+**Checks** — On macOS 27.3 with Rust 1.90.0, `sh scripts/check.sh` exited 0, covering 69 Rust tests, WASM, the CLI build and 54 restores. Simulated-clock tests fix batch sizes, deadline and backlog closes, shedding, dependent-release withdrawal and paired decisions. A real-disk smoke trial is part of `cargo test`. Each of five deliberate scheduler defects failed at least one test: ignoring the wait, ignoring the limit, never shedding, never withdrawing releases and filling one arrival late.
+
+**Limits** — One shared Mac and its internal SSD. There is no Linux or intended-host run. Quorum is untested under continuous demand, because the voters install a full prefix on every commit. The workload omits HTTP, feed publication, provider effects and the owner's idempotency history.
+
+Next, add a batch journal entry to the host that still reads existing single-entry records, with kill tests before and after the rename. Keep it in shadow until review. Admission reservation for release, expiry and reconciliation (decision 0008 item 3) and indexed owner views remain unblocked.
+
 ## P8 · Indexed writer in shadow
 
 Starting at main `165c2f4`, the airline Writer has an opt-in index from [decision 0009](decisions/0009-writer-index.md). `Writer::with_index` keeps an expiry queue and live claims by leg instead of visiting every retained booking on each event. `Writer::new`, the P7 owner, the journal and every record format are unchanged.
@@ -26,7 +44,7 @@ The new paired property test enables the index at a random step and checks decis
 
 **Limits** — The timed workload has one leg and one live hold. Wide inventories are covered only by the shadow and property tests, without timing. Retained bookings and receipts still grow memory. The P7 owner still scans every booking to project availability, find due holds and dispatch effects, so switching it is not yet useful or approved.
 
-Next, measure bounded group commit in shadow mode under continuous demand with a maximum wait, as decision 0008 requires. Separately, give the owner indexed projection, next-expiry and pending-effect views before any connected comparison.
+Bounded group commit is now measured (above). Separately, give the owner indexed projection, next-expiry and pending-effect views before any connected comparison.
 
 ## Planned after P8 · Meridian Studio
 

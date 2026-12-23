@@ -4,7 +4,7 @@ use meridian_runtime::store::Store;
 
 const WAVE: usize = 64;
 const SAMPLES: usize = 32;
-fn distribution(mut times: Vec<u64>) -> Value {
+pub fn distribution(mut times: Vec<u64>) -> Value {
     times.sort_unstable();
     let p = |m: usize| times[(m * times.len()).div_ceil(1000) - 1];
     json!({"p50":p(500),"p95":p(950),"p99":p(990),"p999":p(999),"n":times.len()})

@@ -1,0 +1,2520 @@
+{
+  "arch": "aarch64",
+  "logical_cpus": 18,
+  "os": "macos",
+  "pairs": [
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 1,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        }
+      ],
+      "load": 0.5,
+      "round": 0,
+      "scheduled": 326
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        }
+      ],
+      "load": 2.0,
+      "round": 0,
+      "scheduled": 1258
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        }
+      ],
+      "load": 4.0,
+      "round": 0,
+      "scheduled": 2487
+    },
+    {
+      "identical_complete_policies": [],
+      "load": 8.0,
+      "round": 0,
+      "scheduled": 4992
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        },
+        {
+          "limit": 1,
+          "max_wait_ns": 0
+        }
+      ],
+      "load": 0.5,
+      "round": 1,
+      "scheduled": 289
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        }
+      ],
+      "load": 2.0,
+      "round": 1,
+      "scheduled": 1296
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        }
+      ],
+      "load": 4.0,
+      "round": 1,
+      "scheduled": 2559
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        }
+      ],
+      "load": 8.0,
+      "round": 1,
+      "scheduled": 4908
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        },
+        {
+          "limit": 1,
+          "max_wait_ns": 0
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        }
+      ],
+      "load": 0.5,
+      "round": 2,
+      "scheduled": 304
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        }
+      ],
+      "load": 2.0,
+      "round": 2,
+      "scheduled": 1215
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        }
+      ],
+      "load": 4.0,
+      "round": 2,
+      "scheduled": 2497
+    },
+    {
+      "identical_complete_policies": [
+        {
+          "limit": 8,
+          "max_wait_ns": 1000000
+        },
+        {
+          "limit": 8,
+          "max_wait_ns": 0
+        }
+      ],
+      "load": 8.0,
+      "round": 2,
+      "scheduled": 5031
+    }
+  ],
+  "policies": [
+    {
+      "limit": 1,
+      "max_wait_ns": 0
+    },
+    {
+      "limit": 8,
+      "max_wait_ns": 0
+    },
+    {
+      "limit": 8,
+      "max_wait_ns": 1000000
+    }
+  ],
+  "queue_limit": 64,
+  "rounds": 3,
+  "rows": [
+    {
+      "admitted": 326,
+      "apply_per_batch_ns": {
+        "n": 326,
+        "p50": 4084,
+        "p95": 10167,
+        "p99": 17792,
+        "p999": 36209
+      },
+      "batch_size": {
+        "n": 326,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 326,
+      "business_rejections": 123,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 326,
+      "commit_per_batch_ns": {
+        "n": 326,
+        "p50": 7952125,
+        "p95": 11912042,
+        "p99": 14205750,
+        "p999": 14579209
+      },
+      "completed": 326,
+      "completed_per_second": 65,
+      "finished_ns": 4975547083,
+      "late_start_ns": {
+        "n": 326,
+        "p50": 157,
+        "p95": 709,
+        "p99": 5948,
+        "p999": 18497
+      },
+      "latency_ns": {
+        "n": 326,
+        "p50": 11092250,
+        "p95": 33096364,
+        "p99": 44736709,
+        "p999": 49264766
+      },
+      "limit": 1,
+      "load": 0.5,
+      "max_wait_ns": 0,
+      "offered": 326,
+      "offered_per_second": 62.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 326,
+        "p50": 1101496,
+        "p95": 25000734,
+        "p99": 36715668,
+        "p999": 39979941
+      },
+      "record_bytes": 73651,
+      "round": 0,
+      "scheduled": 326,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 326,
+      "apply_per_batch_ns": {
+        "n": 282,
+        "p50": 4625,
+        "p95": 9292,
+        "p99": 14625,
+        "p999": 19541
+      },
+      "batch_size": {
+        "n": 282,
+        "p50": 1,
+        "p95": 2,
+        "p99": 3,
+        "p999": 4
+      },
+      "batches": 282,
+      "business_rejections": 123,
+      "closed_backlog": 111,
+      "closed_deadline": 171,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 282,
+        "p50": 7916084,
+        "p95": 11074625,
+        "p99": 14062500,
+        "p999": 14922167
+      },
+      "completed": 326,
+      "completed_per_second": 65,
+      "finished_ns": 4954720416,
+      "late_start_ns": {
+        "n": 282,
+        "p50": 125,
+        "p95": 630,
+        "p99": 16343,
+        "p999": 551542
+      },
+      "latency_ns": {
+        "n": 326,
+        "p50": 8415531,
+        "p95": 14766238,
+        "p99": 17257572,
+        "p999": 18479652
+      },
+      "limit": 8,
+      "load": 0.5,
+      "max_wait_ns": 0,
+      "offered": 326,
+      "offered_per_second": 62.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 326,
+        "p50": 2926,
+        "p95": 6554873,
+        "p99": 7637701,
+        "p999": 8748639
+      },
+      "record_bytes": 72199,
+      "round": 0,
+      "scheduled": 326,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 326,
+      "apply_per_batch_ns": {
+        "n": 280,
+        "p50": 4792,
+        "p95": 9334,
+        "p99": 16833,
+        "p999": 52750
+      },
+      "batch_size": {
+        "n": 280,
+        "p50": 1,
+        "p95": 2,
+        "p99": 3,
+        "p999": 3
+      },
+      "batches": 280,
+      "business_rejections": 123,
+      "closed_backlog": 105,
+      "closed_deadline": 175,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 280,
+        "p50": 7874792,
+        "p95": 9490125,
+        "p99": 12726916,
+        "p999": 15130791
+      },
+      "completed": 326,
+      "completed_per_second": 65,
+      "finished_ns": 4955837375,
+      "late_start_ns": {
+        "n": 280,
+        "p50": 125,
+        "p95": 541,
+        "p99": 11512,
+        "p999": 51163
+      },
+      "latency_ns": {
+        "n": 326,
+        "p50": 9111582,
+        "p95": 15126935,
+        "p99": 17822368,
+        "p999": 19873243
+      },
+      "limit": 8,
+      "load": 0.5,
+      "max_wait_ns": 1000000,
+      "offered": 326,
+      "offered_per_second": 62.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 326,
+        "p50": 1000164,
+        "p95": 7244935,
+        "p99": 8752737,
+        "p999": 10100827
+      },
+      "record_bytes": 72133,
+      "round": 0,
+      "scheduled": 326,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 702,
+      "apply_per_batch_ns": {
+        "n": 702,
+        "p50": 2917,
+        "p95": 6583,
+        "p99": 9167,
+        "p999": 38000
+      },
+      "batch_size": {
+        "n": 702,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 702,
+      "business_rejections": 541,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 702,
+      "commit_per_batch_ns": {
+        "n": 702,
+        "p50": 7961792,
+        "p95": 9062042,
+        "p99": 11854083,
+        "p999": 12824500
+      },
+      "completed": 702,
+      "completed_per_second": 127,
+      "finished_ns": 5498083541,
+      "late_start_ns": {
+        "n": 702,
+        "p50": 167,
+        "p95": 458,
+        "p99": 792,
+        "p999": 4333
+      },
+      "latency_ns": {
+        "n": 702,
+        "p50": 504485722,
+        "p95": 529287772,
+        "p99": 541036056,
+        "p999": 548511274
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1138,
+      "offered_per_second": 250.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 702,
+        "p50": 496515975,
+        "p95": 520355475,
+        "p99": 533067848,
+        "p999": 541474232
+      },
+      "record_bytes": 169922,
+      "round": 0,
+      "scheduled": 1258,
+      "shed": 436,
+      "withdrawn": 120
+    },
+    {
+      "admitted": 1258,
+      "apply_per_batch_ns": {
+        "n": 588,
+        "p50": 5041,
+        "p95": 10959,
+        "p99": 19208,
+        "p999": 55542
+      },
+      "batch_size": {
+        "n": 588,
+        "p50": 2,
+        "p95": 5,
+        "p99": 6,
+        "p999": 7
+      },
+      "batches": 588,
+      "business_rejections": 472,
+      "closed_backlog": 511,
+      "closed_deadline": 77,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 588,
+        "p50": 7975708,
+        "p95": 9982500,
+        "p99": 11982250,
+        "p999": 12173084
+      },
+      "completed": 1258,
+      "completed_per_second": 251,
+      "finished_ns": 4998877875,
+      "late_start_ns": {
+        "n": 588,
+        "p50": 166,
+        "p95": 667,
+        "p99": 2218,
+        "p999": 8781
+      },
+      "latency_ns": {
+        "n": 1258,
+        "p50": 11684088,
+        "p95": 15991306,
+        "p99": 18752206,
+        "p999": 21135905
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1258,
+      "offered_per_second": 250.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 1258,
+        "p50": 3724000,
+        "p95": 7729161,
+        "p99": 9853838,
+        "p999": 11950675
+      },
+      "record_bytes": 263467,
+      "round": 0,
+      "scheduled": 1258,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 1258,
+      "apply_per_batch_ns": {
+        "n": 569,
+        "p50": 5667,
+        "p95": 11833,
+        "p99": 20125,
+        "p999": 53292
+      },
+      "batch_size": {
+        "n": 569,
+        "p50": 2,
+        "p95": 5,
+        "p99": 7,
+        "p999": 8
+      },
+      "batches": 569,
+      "business_rejections": 472,
+      "closed_backlog": 467,
+      "closed_deadline": 100,
+      "closed_full": 2,
+      "commit_per_batch_ns": {
+        "n": 569,
+        "p50": 7971958,
+        "p95": 10111459,
+        "p99": 14568625,
+        "p999": 21251958
+      },
+      "completed": 1258,
+      "completed_per_second": 251,
+      "finished_ns": 4996155584,
+      "late_start_ns": {
+        "n": 569,
+        "p50": 166,
+        "p95": 500,
+        "p99": 2833,
+        "p999": 16225
+      },
+      "latency_ns": {
+        "n": 1258,
+        "p50": 11589735,
+        "p95": 18008063,
+        "p99": 24178336,
+        "p999": 32289186
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 1000000,
+      "offered": 1258,
+      "offered_per_second": 250.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 1258,
+        "p50": 3497634,
+        "p95": 8005587,
+        "p99": 11829855,
+        "p999": 17304394
+      },
+      "record_bytes": 262840,
+      "round": 0,
+      "scheduled": 1258,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 722,
+      "apply_per_batch_ns": {
+        "n": 722,
+        "p50": 2917,
+        "p95": 6500,
+        "p99": 9167,
+        "p999": 33125
+      },
+      "batch_size": {
+        "n": 722,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 722,
+      "business_rejections": 540,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 722,
+      "commit_per_batch_ns": {
+        "n": 722,
+        "p50": 7931333,
+        "p95": 8092583,
+        "p99": 8195709,
+        "p999": 11967625
+      },
+      "completed": 722,
+      "completed_per_second": 131,
+      "finished_ns": 5495000416,
+      "late_start_ns": {
+        "n": 722,
+        "p50": 209,
+        "p95": 458,
+        "p99": 792,
+        "p999": 1833
+      },
+      "latency_ns": {
+        "n": 722,
+        "p50": 491025008,
+        "p95": 516489873,
+        "p99": 522709136,
+        "p999": 524570178
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2061,
+      "offered_per_second": 500.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 722,
+        "p50": 483517831,
+        "p95": 508508361,
+        "p99": 514118833,
+        "p999": 516232443
+      },
+      "record_bytes": 178998,
+      "round": 0,
+      "scheduled": 2487,
+      "shed": 1339,
+      "withdrawn": 426
+    },
+    {
+      "admitted": 2487,
+      "apply_per_batch_ns": {
+        "n": 652,
+        "p50": 7167,
+        "p95": 14333,
+        "p99": 22875,
+        "p999": 866125
+      },
+      "batch_size": {
+        "n": 652,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 652,
+      "business_rejections": 933,
+      "closed_backlog": 596,
+      "closed_deadline": 22,
+      "closed_full": 34,
+      "commit_per_batch_ns": {
+        "n": 652,
+        "p50": 7912417,
+        "p95": 8197833,
+        "p99": 11079584,
+        "p999": 14059084
+      },
+      "completed": 2487,
+      "completed_per_second": 496,
+      "finished_ns": 5008008209,
+      "late_start_ns": {
+        "n": 652,
+        "p50": 208,
+        "p95": 500,
+        "p99": 1125,
+        "p999": 4022
+      },
+      "latency_ns": {
+        "n": 2487,
+        "p50": 11615430,
+        "p95": 15649177,
+        "p99": 18775271,
+        "p999": 24854805
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2487,
+      "offered_per_second": 500.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 2487,
+        "p50": 3903626,
+        "p95": 7620546,
+        "p99": 9503396,
+        "p999": 12895472
+      },
+      "record_bytes": 508282,
+      "round": 0,
+      "scheduled": 2487,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 2487,
+      "apply_per_batch_ns": {
+        "n": 636,
+        "p50": 8875,
+        "p95": 16583,
+        "p99": 29334,
+        "p999": 47833
+      },
+      "batch_size": {
+        "n": 636,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 636,
+      "business_rejections": 933,
+      "closed_backlog": 560,
+      "closed_deadline": 35,
+      "closed_full": 41,
+      "commit_per_batch_ns": {
+        "n": 636,
+        "p50": 7963458,
+        "p95": 8172417,
+        "p99": 10118166,
+        "p999": 13045709
+      },
+      "completed": 2487,
+      "completed_per_second": 496,
+      "finished_ns": 5012147583,
+      "late_start_ns": {
+        "n": 636,
+        "p50": 250,
+        "p95": 542,
+        "p99": 1724,
+        "p999": 11379
+      },
+      "latency_ns": {
+        "n": 2487,
+        "p50": 11682578,
+        "p95": 15680517,
+        "p99": 17447458,
+        "p999": 19667434
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 1000000,
+      "offered": 2487,
+      "offered_per_second": 500.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 2487,
+        "p50": 3926875,
+        "p95": 7715084,
+        "p99": 9036733,
+        "p999": 11618392
+      },
+      "record_bytes": 507754,
+      "round": 0,
+      "scheduled": 2487,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 701,
+      "apply_per_batch_ns": {
+        "n": 701,
+        "p50": 4583,
+        "p95": 8833,
+        "p99": 20291,
+        "p999": 95875
+      },
+      "batch_size": {
+        "n": 701,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 701,
+      "business_rejections": 520,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 701,
+      "commit_per_batch_ns": {
+        "n": 701,
+        "p50": 7973667,
+        "p95": 8905875,
+        "p99": 10158208,
+        "p999": 12393709
+      },
+      "completed": 701,
+      "completed_per_second": 126,
+      "finished_ns": 5520135583,
+      "late_start_ns": {
+        "n": 701,
+        "p50": 250,
+        "p95": 500,
+        "p99": 1209,
+        "p999": 15167
+      },
+      "latency_ns": {
+        "n": 701,
+        "p50": 511217142,
+        "p95": 531314253,
+        "p99": 534651650,
+        "p999": 538897194
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 3931,
+      "offered_per_second": 999.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 701,
+        "p50": 503459377,
+        "p95": 523284920,
+        "p99": 526542482,
+        "p999": 530885777
+      },
+      "record_bytes": 179997,
+      "round": 0,
+      "scheduled": 4992,
+      "shed": 3230,
+      "withdrawn": 1061
+    },
+    {
+      "admitted": 4837,
+      "apply_per_batch_ns": {
+        "n": 621,
+        "p50": 11959,
+        "p95": 27583,
+        "p99": 57875,
+        "p999": 198792
+      },
+      "batch_size": {
+        "n": 621,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 621,
+      "business_rejections": 3106,
+      "closed_backlog": 46,
+      "closed_deadline": 1,
+      "closed_full": 574,
+      "commit_per_batch_ns": {
+        "n": 621,
+        "p50": 7980667,
+        "p95": 9870625,
+        "p99": 11494458,
+        "p999": 18799000
+      },
+      "completed": 4837,
+      "completed_per_second": 962,
+      "finished_ns": 5024803750,
+      "late_start_ns": {
+        "n": 621,
+        "p50": 375,
+        "p95": 584,
+        "p99": 1541,
+        "p999": 11083
+      },
+      "latency_ns": {
+        "n": 4837,
+        "p50": 55564504,
+        "p95": 74230396,
+        "p99": 80250210,
+        "p999": 85107756
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4959,
+      "offered_per_second": 999.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 4837,
+        "p50": 47400171,
+        "p95": 65322859,
+        "p99": 70830631,
+        "p999": 77128840
+      },
+      "record_bytes": 975771,
+      "round": 0,
+      "scheduled": 4992,
+      "shed": 122,
+      "withdrawn": 33
+    },
+    {
+      "admitted": 4951,
+      "apply_per_batch_ns": {
+        "n": 630,
+        "p50": 10625,
+        "p95": 18958,
+        "p99": 54292,
+        "p999": 498375
+      },
+      "batch_size": {
+        "n": 630,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 630,
+      "business_rejections": 2328,
+      "closed_backlog": 34,
+      "closed_deadline": 1,
+      "closed_full": 595,
+      "commit_per_batch_ns": {
+        "n": 630,
+        "p50": 7983834,
+        "p95": 9218583,
+        "p99": 11103250,
+        "p999": 19665166
+      },
+      "completed": 4951,
+      "completed_per_second": 978,
+      "finished_ns": 5062275625,
+      "late_start_ns": {
+        "n": 630,
+        "p50": 292,
+        "p95": 541,
+        "p99": 1167,
+        "p999": 14125
+      },
+      "latency_ns": {
+        "n": 4951,
+        "p50": 31350973,
+        "p95": 67270655,
+        "p99": 72104543,
+        "p999": 76362904
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 1000000,
+      "offered": 4983,
+      "offered_per_second": 999.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 4951,
+        "p50": 23339699,
+        "p95": 59099413,
+        "p99": 64006933,
+        "p999": 66826580
+      },
+      "record_bytes": 995633,
+      "round": 0,
+      "scheduled": 4992,
+      "shed": 32,
+      "withdrawn": 9
+    },
+    {
+      "admitted": 289,
+      "apply_per_batch_ns": {
+        "n": 250,
+        "p50": 7542,
+        "p95": 14708,
+        "p99": 61458,
+        "p999": 196292
+      },
+      "batch_size": {
+        "n": 250,
+        "p50": 1,
+        "p95": 2,
+        "p99": 3,
+        "p999": 4
+      },
+      "batches": 250,
+      "business_rejections": 108,
+      "closed_backlog": 95,
+      "closed_deadline": 155,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 250,
+        "p50": 8283125,
+        "p95": 10790750,
+        "p99": 13705334,
+        "p999": 17141167
+      },
+      "completed": 289,
+      "completed_per_second": 58,
+      "finished_ns": 4966941791,
+      "late_start_ns": {
+        "n": 250,
+        "p50": 375,
+        "p95": 3640014,
+        "p99": 9934651,
+        "p999": 9988110
+      },
+      "latency_ns": {
+        "n": 289,
+        "p50": 9839818,
+        "p95": 17923012,
+        "p99": 20844302,
+        "p999": 23101241
+      },
+      "limit": 8,
+      "load": 0.5,
+      "max_wait_ns": 0,
+      "offered": 289,
+      "offered_per_second": 62.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 289,
+        "p50": 848201,
+        "p95": 8651346,
+        "p99": 11698281,
+        "p999": 14234783
+      },
+      "record_bytes": 63774,
+      "round": 1,
+      "scheduled": 289,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 289,
+      "apply_per_batch_ns": {
+        "n": 252,
+        "p50": 5584,
+        "p95": 11917,
+        "p99": 17042,
+        "p999": 19958
+      },
+      "batch_size": {
+        "n": 252,
+        "p50": 1,
+        "p95": 2,
+        "p99": 2,
+        "p999": 3
+      },
+      "batches": 252,
+      "business_rejections": 108,
+      "closed_backlog": 78,
+      "closed_deadline": 174,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 252,
+        "p50": 7893125,
+        "p95": 9232167,
+        "p99": 10579709,
+        "p999": 12229583
+      },
+      "completed": 289,
+      "completed_per_second": 58,
+      "finished_ns": 4965928625,
+      "late_start_ns": {
+        "n": 252,
+        "p50": 138,
+        "p95": 2667,
+        "p99": 5879,
+        "p999": 23464
+      },
+      "latency_ns": {
+        "n": 289,
+        "p50": 9026137,
+        "p95": 14947486,
+        "p99": 16235041,
+        "p999": 19514919
+      },
+      "limit": 8,
+      "load": 0.5,
+      "max_wait_ns": 1000000,
+      "offered": 289,
+      "offered_per_second": 62.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 289,
+        "p50": 1000153,
+        "p95": 6993934,
+        "p99": 8234333,
+        "p999": 11280294
+      },
+      "record_bytes": 63840,
+      "round": 1,
+      "scheduled": 289,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 289,
+      "apply_per_batch_ns": {
+        "n": 289,
+        "p50": 4250,
+        "p95": 8375,
+        "p99": 12500,
+        "p999": 25375
+      },
+      "batch_size": {
+        "n": 289,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 289,
+      "business_rejections": 108,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 289,
+      "commit_per_batch_ns": {
+        "n": 289,
+        "p50": 7873250,
+        "p95": 8399625,
+        "p99": 9425000,
+        "p999": 13519667
+      },
+      "completed": 289,
+      "completed_per_second": 58,
+      "finished_ns": 4965868292,
+      "late_start_ns": {
+        "n": 289,
+        "p50": 138,
+        "p95": 459,
+        "p99": 4429,
+        "p999": 6749
+      },
+      "latency_ns": {
+        "n": 289,
+        "p50": 8278746,
+        "p95": 24794100,
+        "p99": 36254068,
+        "p999": 41972112
+      },
+      "limit": 1,
+      "load": 0.5,
+      "max_wait_ns": 0,
+      "offered": 289,
+      "offered_per_second": 62.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 289,
+        "p50": 267,
+        "p95": 16814297,
+        "p99": 28184318,
+        "p999": 34968112
+      },
+      "record_bytes": 65061,
+      "round": 1,
+      "scheduled": 289,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 1296,
+      "apply_per_batch_ns": {
+        "n": 627,
+        "p50": 4875,
+        "p95": 9833,
+        "p99": 12292,
+        "p999": 27875
+      },
+      "batch_size": {
+        "n": 627,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 7
+      },
+      "batches": 627,
+      "business_rejections": 486,
+      "closed_backlog": 544,
+      "closed_deadline": 83,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 627,
+        "p50": 7891500,
+        "p95": 8088292,
+        "p99": 8316625,
+        "p999": 11731959
+      },
+      "completed": 1296,
+      "completed_per_second": 258,
+      "finished_ns": 5007662959,
+      "late_start_ns": {
+        "n": 627,
+        "p50": 166,
+        "p95": 375,
+        "p99": 958,
+        "p999": 4624
+      },
+      "latency_ns": {
+        "n": 1296,
+        "p50": 11049691,
+        "p95": 15199085,
+        "p99": 15815197,
+        "p999": 18150525
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1296,
+      "offered_per_second": 250.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 1296,
+        "p50": 3488534,
+        "p95": 7365287,
+        "p99": 7803706,
+        "p999": 8466744
+      },
+      "record_bytes": 272076,
+      "round": 1,
+      "scheduled": 1296,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 1296,
+      "apply_per_batch_ns": {
+        "n": 606,
+        "p50": 7500,
+        "p95": 20708,
+        "p99": 56959,
+        "p999": 163500
+      },
+      "batch_size": {
+        "n": 606,
+        "p50": 2,
+        "p95": 4,
+        "p99": 6,
+        "p999": 7
+      },
+      "batches": 606,
+      "business_rejections": 486,
+      "closed_backlog": 480,
+      "closed_deadline": 126,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 606,
+        "p50": 7880125,
+        "p95": 9235125,
+        "p99": 11081959,
+        "p999": 25916792
+      },
+      "completed": 1296,
+      "completed_per_second": 258,
+      "finished_ns": 5012189041,
+      "late_start_ns": {
+        "n": 606,
+        "p50": 167,
+        "p95": 16720,
+        "p99": 810046,
+        "p999": 8698722
+      },
+      "latency_ns": {
+        "n": 1296,
+        "p50": 10951248,
+        "p95": 16233400,
+        "p99": 20473704,
+        "p999": 44445226
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 1000000,
+      "offered": 1296,
+      "offered_per_second": 250.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 1296,
+        "p50": 3398159,
+        "p95": 7828044,
+        "p99": 9875001,
+        "p999": 22978643
+      },
+      "record_bytes": 271383,
+      "round": 1,
+      "scheduled": 1296,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 688,
+      "apply_per_batch_ns": {
+        "n": 688,
+        "p50": 6500,
+        "p95": 14333,
+        "p99": 36750,
+        "p999": 130750
+      },
+      "batch_size": {
+        "n": 688,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 688,
+      "business_rejections": 501,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 688,
+      "commit_per_batch_ns": {
+        "n": 688,
+        "p50": 7929416,
+        "p95": 10963291,
+        "p99": 13639833,
+        "p999": 29626875
+      },
+      "completed": 688,
+      "completed_per_second": 124,
+      "finished_ns": 5510206625,
+      "late_start_ns": {
+        "n": 688,
+        "p50": 250,
+        "p95": 542,
+        "p99": 1125,
+        "p999": 3652683
+      },
+      "latency_ns": {
+        "n": 688,
+        "p50": 511245042,
+        "p95": 574667246,
+        "p99": 585040826,
+        "p999": 591636541
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1144,
+      "offered_per_second": 250.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 688,
+        "p50": 503456545,
+        "p95": 566623568,
+        "p99": 577921992,
+        "p999": 582269667
+      },
+      "record_bytes": 162004,
+      "round": 1,
+      "scheduled": 1296,
+      "shed": 456,
+      "withdrawn": 152
+    },
+    {
+      "admitted": 2559,
+      "apply_per_batch_ns": {
+        "n": 651,
+        "p50": 12875,
+        "p95": 65250,
+        "p99": 175417,
+        "p999": 246042
+      },
+      "batch_size": {
+        "n": 651,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 651,
+      "business_rejections": 960,
+      "closed_backlog": 591,
+      "closed_deadline": 13,
+      "closed_full": 47,
+      "commit_per_batch_ns": {
+        "n": 651,
+        "p50": 7500791,
+        "p95": 10795792,
+        "p99": 14088375,
+        "p999": 26139542
+      },
+      "completed": 2559,
+      "completed_per_second": 510,
+      "finished_ns": 5008904292,
+      "late_start_ns": {
+        "n": 651,
+        "p50": 292,
+        "p95": 625,
+        "p99": 50541,
+        "p999": 9756782
+      },
+      "latency_ns": {
+        "n": 2559,
+        "p50": 11504841,
+        "p95": 18753637,
+        "p99": 32027347,
+        "p999": 42691511
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2559,
+      "offered_per_second": 500.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 2559,
+        "p50": 4005448,
+        "p95": 9631725,
+        "p99": 19902294,
+        "p999": 32082165
+      },
+      "record_bytes": 522469,
+      "round": 1,
+      "scheduled": 2559,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 2559,
+      "apply_per_batch_ns": {
+        "n": 675,
+        "p50": 12708,
+        "p95": 40833,
+        "p99": 140834,
+        "p999": 738000
+      },
+      "batch_size": {
+        "n": 675,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 675,
+      "business_rejections": 960,
+      "closed_backlog": 597,
+      "closed_deadline": 37,
+      "closed_full": 41,
+      "commit_per_batch_ns": {
+        "n": 675,
+        "p50": 7575584,
+        "p95": 9412250,
+        "p99": 12756583,
+        "p999": 27153958
+      },
+      "completed": 2559,
+      "completed_per_second": 510,
+      "finished_ns": 5012240708,
+      "late_start_ns": {
+        "n": 675,
+        "p50": 292,
+        "p95": 1958,
+        "p99": 366114,
+        "p999": 9101817
+      },
+      "latency_ns": {
+        "n": 2559,
+        "p50": 10999977,
+        "p95": 16625985,
+        "p99": 22953823,
+        "p999": 30902284
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 1000000,
+      "offered": 2559,
+      "offered_per_second": 500.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 2559,
+        "p50": 3761559,
+        "p95": 8177822,
+        "p99": 13318854,
+        "p999": 21912451
+      },
+      "record_bytes": 523261,
+      "round": 1,
+      "scheduled": 2559,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 649,
+      "apply_per_batch_ns": {
+        "n": 649,
+        "p50": 7417,
+        "p95": 34125,
+        "p99": 180666,
+        "p999": 1643167
+      },
+      "batch_size": {
+        "n": 649,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 649,
+      "business_rejections": 469,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 649,
+      "commit_per_batch_ns": {
+        "n": 649,
+        "p50": 7902792,
+        "p95": 14052792,
+        "p99": 23076500,
+        "p999": 34062958
+      },
+      "completed": 649,
+      "completed_per_second": 119,
+      "finished_ns": 5447166667,
+      "late_start_ns": {
+        "n": 649,
+        "p50": 333,
+        "p95": 625,
+        "p99": 2292,
+        "p999": 4199158
+      },
+      "latency_ns": {
+        "n": 649,
+        "p50": 513235060,
+        "p95": 663286440,
+        "p99": 698499133,
+        "p999": 702637878
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2087,
+      "offered_per_second": 500.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 649,
+        "p50": 505808748,
+        "p95": 653313179,
+        "p99": 688974913,
+        "p999": 692449598
+      },
+      "record_bytes": 155728,
+      "round": 1,
+      "scheduled": 2559,
+      "shed": 1438,
+      "withdrawn": 472
+    },
+    {
+      "admitted": 4908,
+      "apply_per_batch_ns": {
+        "n": 698,
+        "p50": 16375,
+        "p95": 50792,
+        "p99": 109459,
+        "p999": 548291
+      },
+      "batch_size": {
+        "n": 698,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 698,
+      "business_rejections": 1841,
+      "closed_backlog": 237,
+      "closed_deadline": 1,
+      "closed_full": 460,
+      "commit_per_batch_ns": {
+        "n": 698,
+        "p50": 7453083,
+        "p95": 9087708,
+        "p99": 11147000,
+        "p999": 31642917
+      },
+      "completed": 4908,
+      "completed_per_second": 977,
+      "finished_ns": 5020578458,
+      "late_start_ns": {
+        "n": 698,
+        "p50": 375,
+        "p95": 625,
+        "p99": 2167,
+        "p999": 3144275
+      },
+      "latency_ns": {
+        "n": 4908,
+        "p50": 14202349,
+        "p95": 34668539,
+        "p99": 46858195,
+        "p999": 52526098
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 4908,
+      "offered_per_second": 999.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 4908,
+        "p50": 6871224,
+        "p95": 26917190,
+        "p99": 39539361,
+        "p999": 45462861
+      },
+      "record_bytes": 988155,
+      "round": 1,
+      "scheduled": 4908,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 4800,
+      "apply_per_batch_ns": {
+        "n": 695,
+        "p50": 11834,
+        "p95": 32959,
+        "p99": 140917,
+        "p999": 1049375
+      },
+      "batch_size": {
+        "n": 695,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 695,
+      "business_rejections": 2511,
+      "closed_backlog": 237,
+      "closed_deadline": 5,
+      "closed_full": 453,
+      "commit_per_batch_ns": {
+        "n": 695,
+        "p50": 7059459,
+        "p95": 11308750,
+        "p99": 14952375,
+        "p999": 25529750
+      },
+      "completed": 4800,
+      "completed_per_second": 958,
+      "finished_ns": 5006298917,
+      "late_start_ns": {
+        "n": 695,
+        "p50": 333,
+        "p95": 625,
+        "p99": 2292,
+        "p999": 6159566
+      },
+      "latency_ns": {
+        "n": 4800,
+        "p50": 15126165,
+        "p95": 79445565,
+        "p99": 101017013,
+        "p999": 108011491
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 1000000,
+      "offered": 4883,
+      "offered_per_second": 999.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 4800,
+        "p50": 7904153,
+        "p95": 70116506,
+        "p99": 89949893,
+        "p999": 96058060
+      },
+      "record_bytes": 969502,
+      "round": 1,
+      "scheduled": 4908,
+      "shed": 83,
+      "withdrawn": 25
+    },
+    {
+      "admitted": 778,
+      "apply_per_batch_ns": {
+        "n": 778,
+        "p50": 3792,
+        "p95": 7666,
+        "p99": 10625,
+        "p999": 25709
+      },
+      "batch_size": {
+        "n": 778,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 778,
+      "business_rejections": 575,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 778,
+      "commit_per_batch_ns": {
+        "n": 778,
+        "p50": 7836750,
+        "p95": 8192875,
+        "p99": 9215584,
+        "p999": 12674125
+      },
+      "completed": 778,
+      "completed_per_second": 140,
+      "finished_ns": 5525010459,
+      "late_start_ns": {
+        "n": 778,
+        "p50": 250,
+        "p95": 500,
+        "p99": 875,
+        "p999": 2250
+      },
+      "latency_ns": {
+        "n": 778,
+        "p50": 479080110,
+        "p95": 522248127,
+        "p99": 532695474,
+        "p999": 534658227
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 3864,
+      "offered_per_second": 999.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 778,
+        "p50": 471787039,
+        "p95": 514004597,
+        "p99": 524638682,
+        "p999": 526599977
+      },
+      "record_bytes": 197154,
+      "round": 1,
+      "scheduled": 4908,
+      "shed": 3086,
+      "withdrawn": 1044
+    },
+    {
+      "admitted": 304,
+      "apply_per_batch_ns": {
+        "n": 270,
+        "p50": 4625,
+        "p95": 9292,
+        "p99": 11500,
+        "p999": 16917
+      },
+      "batch_size": {
+        "n": 270,
+        "p50": 1,
+        "p95": 2,
+        "p99": 4,
+        "p999": 4
+      },
+      "batches": 270,
+      "business_rejections": 114,
+      "closed_backlog": 88,
+      "closed_deadline": 182,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 270,
+        "p50": 7902333,
+        "p95": 9493250,
+        "p99": 22741958,
+        "p999": 43635041
+      },
+      "completed": 304,
+      "completed_per_second": 60,
+      "finished_ns": 4997900750,
+      "late_start_ns": {
+        "n": 270,
+        "p50": 125,
+        "p95": 2998,
+        "p99": 34427,
+        "p999": 81138
+      },
+      "latency_ns": {
+        "n": 304,
+        "p50": 9287692,
+        "p95": 15334470,
+        "p99": 48083578,
+        "p999": 79493531
+      },
+      "limit": 8,
+      "load": 0.5,
+      "max_wait_ns": 1000000,
+      "offered": 304,
+      "offered_per_second": 62.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 304,
+        "p50": 1000161,
+        "p95": 7156386,
+        "p99": 21956636,
+        "p999": 40212781
+      },
+      "record_bytes": 67244,
+      "round": 2,
+      "scheduled": 304,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 304,
+      "apply_per_batch_ns": {
+        "n": 304,
+        "p50": 4166,
+        "p95": 7958,
+        "p99": 8792,
+        "p999": 10334
+      },
+      "batch_size": {
+        "n": 304,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 304,
+      "business_rejections": 114,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 304,
+      "commit_per_batch_ns": {
+        "n": 304,
+        "p50": 7627000,
+        "p95": 8127709,
+        "p99": 8466584,
+        "p999": 9405208
+      },
+      "completed": 304,
+      "completed_per_second": 60,
+      "finished_ns": 4997058750,
+      "late_start_ns": {
+        "n": 304,
+        "p50": 135,
+        "p95": 1250,
+        "p99": 8052,
+        "p999": 93782
+      },
+      "latency_ns": {
+        "n": 304,
+        "p50": 7886965,
+        "p95": 18655658,
+        "p99": 26516403,
+        "p999": 34477586
+      },
+      "limit": 1,
+      "load": 0.5,
+      "max_wait_ns": 0,
+      "offered": 304,
+      "offered_per_second": 62.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 304,
+        "p50": 222,
+        "p95": 11115898,
+        "p99": 19396555,
+        "p999": 26436878
+      },
+      "record_bytes": 68366,
+      "round": 2,
+      "scheduled": 304,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 304,
+      "apply_per_batch_ns": {
+        "n": 282,
+        "p50": 4958,
+        "p95": 9250,
+        "p99": 15833,
+        "p999": 29959
+      },
+      "batch_size": {
+        "n": 282,
+        "p50": 1,
+        "p95": 2,
+        "p99": 2,
+        "p999": 3
+      },
+      "batches": 282,
+      "business_rejections": 114,
+      "closed_backlog": 95,
+      "closed_deadline": 187,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 282,
+        "p50": 7651125,
+        "p95": 8505833,
+        "p99": 9110583,
+        "p999": 10523166
+      },
+      "completed": 304,
+      "completed_per_second": 60,
+      "finished_ns": 4996951208,
+      "late_start_ns": {
+        "n": 282,
+        "p50": 125,
+        "p95": 5187,
+        "p99": 29490,
+        "p999": 151477
+      },
+      "latency_ns": {
+        "n": 304,
+        "p50": 8029352,
+        "p95": 14471028,
+        "p99": 15490186,
+        "p999": 18158886
+      },
+      "limit": 8,
+      "load": 0.5,
+      "max_wait_ns": 0,
+      "offered": 304,
+      "offered_per_second": 62.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 304,
+        "p50": 180,
+        "p95": 6374461,
+        "p99": 7512686,
+        "p999": 10187595
+      },
+      "record_bytes": 67640,
+      "round": 2,
+      "scheduled": 304,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 1215,
+      "apply_per_batch_ns": {
+        "n": 585,
+        "p50": 5416,
+        "p95": 10958,
+        "p99": 17125,
+        "p999": 36333
+      },
+      "batch_size": {
+        "n": 585,
+        "p50": 2,
+        "p95": 4,
+        "p99": 5,
+        "p999": 7
+      },
+      "batches": 585,
+      "business_rejections": 456,
+      "closed_backlog": 468,
+      "closed_deadline": 117,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 585,
+        "p50": 7939000,
+        "p95": 8290042,
+        "p99": 10044833,
+        "p999": 12004875
+      },
+      "completed": 1215,
+      "completed_per_second": 242,
+      "finished_ns": 5007021500,
+      "late_start_ns": {
+        "n": 585,
+        "p50": 166,
+        "p95": 375,
+        "p99": 1375,
+        "p999": 31145
+      },
+      "latency_ns": {
+        "n": 1215,
+        "p50": 10980476,
+        "p95": 15349115,
+        "p99": 16316875,
+        "p999": 18136860
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 1000000,
+      "offered": 1215,
+      "offered_per_second": 250.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 1215,
+        "p50": 3237563,
+        "p95": 7407019,
+        "p99": 7962667,
+        "p999": 10019777
+      },
+      "record_bytes": 254851,
+      "round": 2,
+      "scheduled": 1215,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 716,
+      "apply_per_batch_ns": {
+        "n": 716,
+        "p50": 2958,
+        "p95": 6459,
+        "p99": 8291,
+        "p999": 12334
+      },
+      "batch_size": {
+        "n": 716,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 716,
+      "business_rejections": 522,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 716,
+      "commit_per_batch_ns": {
+        "n": 716,
+        "p50": 7896667,
+        "p95": 9065125,
+        "p99": 12117000,
+        "p999": 16074833
+      },
+      "completed": 716,
+      "completed_per_second": 130,
+      "finished_ns": 5475061750,
+      "late_start_ns": {
+        "n": 716,
+        "p50": 167,
+        "p95": 458,
+        "p99": 708,
+        "p999": 1375
+      },
+      "latency_ns": {
+        "n": 716,
+        "p50": 488124653,
+        "p95": 523260212,
+        "p99": 535224687,
+        "p999": 540197066
+      },
+      "limit": 1,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1099,
+      "offered_per_second": 250.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 716,
+        "p50": 480084060,
+        "p95": 515863273,
+        "p99": 527554577,
+        "p999": 533461234
+      },
+      "record_bytes": 169227,
+      "round": 2,
+      "scheduled": 1215,
+      "shed": 383,
+      "withdrawn": 116
+    },
+    {
+      "admitted": 1215,
+      "apply_per_batch_ns": {
+        "n": 600,
+        "p50": 4958,
+        "p95": 10167,
+        "p99": 13959,
+        "p999": 38458
+      },
+      "batch_size": {
+        "n": 600,
+        "p50": 2,
+        "p95": 4,
+        "p99": 5,
+        "p999": 7
+      },
+      "batches": 600,
+      "business_rejections": 456,
+      "closed_backlog": 504,
+      "closed_deadline": 96,
+      "closed_full": 0,
+      "commit_per_batch_ns": {
+        "n": 600,
+        "p50": 7935625,
+        "p95": 8141458,
+        "p99": 9364958,
+        "p999": 13879125
+      },
+      "completed": 1215,
+      "completed_per_second": 242,
+      "finished_ns": 5008226917,
+      "late_start_ns": {
+        "n": 600,
+        "p50": 163,
+        "p95": 417,
+        "p99": 1208,
+        "p999": 97566
+      },
+      "latency_ns": {
+        "n": 1215,
+        "p50": 11093591,
+        "p95": 15313035,
+        "p99": 15932059,
+        "p999": 18041920
+      },
+      "limit": 8,
+      "load": 2.0,
+      "max_wait_ns": 0,
+      "offered": 1215,
+      "offered_per_second": 250.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 1215,
+        "p50": 3306602,
+        "p95": 7457464,
+        "p99": 7880026,
+        "p999": 9782622
+      },
+      "record_bytes": 255346,
+      "round": 2,
+      "scheduled": 1215,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 2497,
+      "apply_per_batch_ns": {
+        "n": 643,
+        "p50": 7459,
+        "p95": 12958,
+        "p99": 19083,
+        "p999": 37291
+      },
+      "batch_size": {
+        "n": 643,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 643,
+      "business_rejections": 936,
+      "closed_backlog": 573,
+      "closed_deadline": 32,
+      "closed_full": 38,
+      "commit_per_batch_ns": {
+        "n": 643,
+        "p50": 7930458,
+        "p95": 8212084,
+        "p99": 9952042,
+        "p999": 12236375
+      },
+      "completed": 2497,
+      "completed_per_second": 498,
+      "finished_ns": 5007683375,
+      "late_start_ns": {
+        "n": 643,
+        "p50": 208,
+        "p95": 458,
+        "p99": 917,
+        "p999": 11209
+      },
+      "latency_ns": {
+        "n": 2497,
+        "p50": 11522312,
+        "p95": 15607587,
+        "p99": 16836739,
+        "p999": 18830483
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 1000000,
+      "offered": 2497,
+      "offered_per_second": 500.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 2497,
+        "p50": 3838342,
+        "p95": 7637918,
+        "p99": 8462696,
+        "p999": 10414171
+      },
+      "record_bytes": 509893,
+      "round": 2,
+      "scheduled": 2497,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 725,
+      "apply_per_batch_ns": {
+        "n": 725,
+        "p50": 3417,
+        "p95": 7917,
+        "p99": 12000,
+        "p999": 48542
+      },
+      "batch_size": {
+        "n": 725,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 725,
+      "business_rejections": 532,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 725,
+      "commit_per_batch_ns": {
+        "n": 725,
+        "p50": 7801125,
+        "p95": 8221000,
+        "p99": 10103042,
+        "p999": 11965000
+      },
+      "completed": 725,
+      "completed_per_second": 132,
+      "finished_ns": 5483625334,
+      "late_start_ns": {
+        "n": 725,
+        "p50": 250,
+        "p95": 458,
+        "p99": 875,
+        "p999": 2208
+      },
+      "latency_ns": {
+        "n": 725,
+        "p50": 484082710,
+        "p95": 516682128,
+        "p99": 521082717,
+        "p999": 522842294
+      },
+      "limit": 1,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2073,
+      "offered_per_second": 500.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 725,
+        "p50": 476114812,
+        "p95": 509362510,
+        "p99": 513232123,
+        "p999": 514956211
+      },
+      "record_bytes": 174760,
+      "round": 2,
+      "scheduled": 2497,
+      "shed": 1348,
+      "withdrawn": 424
+    },
+    {
+      "admitted": 2497,
+      "apply_per_batch_ns": {
+        "n": 609,
+        "p50": 7708,
+        "p95": 13834,
+        "p99": 25667,
+        "p999": 73417
+      },
+      "batch_size": {
+        "n": 609,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 609,
+      "business_rejections": 936,
+      "closed_backlog": 540,
+      "closed_deadline": 15,
+      "closed_full": 54,
+      "commit_per_batch_ns": {
+        "n": 609,
+        "p50": 7985584,
+        "p95": 9910417,
+        "p99": 11760000,
+        "p999": 37418041
+      },
+      "completed": 2497,
+      "completed_per_second": 498,
+      "finished_ns": 5008469500,
+      "late_start_ns": {
+        "n": 609,
+        "p50": 209,
+        "p95": 500,
+        "p99": 1208,
+        "p999": 7708
+      },
+      "latency_ns": {
+        "n": 2497,
+        "p50": 12210766,
+        "p95": 20213592,
+        "p99": 77015681,
+        "p999": 89444896
+      },
+      "limit": 8,
+      "load": 4.0,
+      "max_wait_ns": 0,
+      "offered": 2497,
+      "offered_per_second": 500.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 2497,
+        "p50": 4117723,
+        "p95": 11051926,
+        "p99": 61006019,
+        "p999": 77135699
+      },
+      "record_bytes": 508771,
+      "round": 2,
+      "scheduled": 2497,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 5031,
+      "apply_per_batch_ns": {
+        "n": 663,
+        "p50": 11584,
+        "p95": 19125,
+        "p99": 41250,
+        "p999": 62209
+      },
+      "batch_size": {
+        "n": 663,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 663,
+      "business_rejections": 1887,
+      "closed_backlog": 95,
+      "closed_deadline": 1,
+      "closed_full": 567,
+      "commit_per_batch_ns": {
+        "n": 663,
+        "p50": 7951833,
+        "p95": 8132708,
+        "p99": 8682709,
+        "p999": 13009500
+      },
+      "completed": 5031,
+      "completed_per_second": 998,
+      "finished_ns": 5039815083,
+      "late_start_ns": {
+        "n": 663,
+        "p50": 292,
+        "p95": 542,
+        "p99": 958,
+        "p999": 4541
+      },
+      "latency_ns": {
+        "n": 5031,
+        "p50": 19122815,
+        "p95": 43284697,
+        "p99": 48683509,
+        "p999": 53451857
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 1000000,
+      "offered": 5031,
+      "offered_per_second": 999.0,
+      "order": 0,
+      "queue_ns": {
+        "n": 5031,
+        "p50": 11400689,
+        "p95": 35608184,
+        "p99": 40697389,
+        "p999": 45465232
+      },
+      "record_bytes": 1011085,
+      "round": 2,
+      "scheduled": 5031,
+      "shed": 0,
+      "withdrawn": 0
+    },
+    {
+      "admitted": 715,
+      "apply_per_batch_ns": {
+        "n": 715,
+        "p50": 3584,
+        "p95": 7791,
+        "p99": 11375,
+        "p999": 32875
+      },
+      "batch_size": {
+        "n": 715,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "p999": 1
+      },
+      "batches": 715,
+      "business_rejections": 515,
+      "closed_backlog": 0,
+      "closed_deadline": 0,
+      "closed_full": 715,
+      "commit_per_batch_ns": {
+        "n": 715,
+        "p50": 7970209,
+        "p95": 8116375,
+        "p99": 8940584,
+        "p999": 12050583
+      },
+      "completed": 715,
+      "completed_per_second": 129,
+      "finished_ns": 5501988333,
+      "late_start_ns": {
+        "n": 715,
+        "p50": 250,
+        "p95": 500,
+        "p99": 792,
+        "p999": 3583
+      },
+      "latency_ns": {
+        "n": 715,
+        "p50": 497794535,
+        "p95": 512498884,
+        "p99": 513993635,
+        "p999": 515877208
+      },
+      "limit": 1,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 3953,
+      "offered_per_second": 999.0,
+      "order": 1,
+      "queue_ns": {
+        "n": 715,
+        "p50": 490012868,
+        "p95": 504557538,
+        "p99": 505946750,
+        "p999": 507952250
+      },
+      "record_bytes": 180713,
+      "round": 2,
+      "scheduled": 5031,
+      "shed": 3238,
+      "withdrawn": 1078
+    },
+    {
+      "admitted": 5031,
+      "apply_per_batch_ns": {
+        "n": 654,
+        "p50": 8625,
+        "p95": 14125,
+        "p99": 20042,
+        "p999": 33375
+      },
+      "batch_size": {
+        "n": 654,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "p999": 8
+      },
+      "batches": 654,
+      "business_rejections": 1887,
+      "closed_backlog": 87,
+      "closed_deadline": 1,
+      "closed_full": 566,
+      "commit_per_batch_ns": {
+        "n": 654,
+        "p50": 7953084,
+        "p95": 8228917,
+        "p99": 10498250,
+        "p999": 12946875
+      },
+      "completed": 5031,
+      "completed_per_second": 998,
+      "finished_ns": 5036145167,
+      "late_start_ns": {
+        "n": 654,
+        "p50": 291,
+        "p95": 500,
+        "p99": 833,
+        "p999": 2500
+      },
+      "latency_ns": {
+        "n": 5031,
+        "p50": 19045429,
+        "p95": 52776123,
+        "p99": 60997418,
+        "p999": 66040815
+      },
+      "limit": 8,
+      "load": 8.0,
+      "max_wait_ns": 0,
+      "offered": 5031,
+      "offered_per_second": 999.0,
+      "order": 2,
+      "queue_ns": {
+        "n": 5031,
+        "p50": 11389284,
+        "p95": 44877057,
+        "p99": 53453638,
+        "p999": 58091857
+      },
+      "record_bytes": 1010788,
+      "round": 2,
+      "scheduled": 5031,
+      "shed": 0,
+      "withdrawn": 0
+    }
+  ],
+  "seconds": 5.0,
+  "seed": 5567946988945228110,
+  "single_capacity_per_second": 125.0,
+  "single_commit_ns": {
+    "n": 200,
+    "p50": 8005084,
+    "p95": 12899583,
+    "p99": 14506958,
+    "p999": 14991459
+  },
+  "storage": "local",
+  "version": 1
+}

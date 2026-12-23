@@ -51,6 +51,47 @@ mkdir -p runs
 taskset -c 0-5 target/release/quorum load runs/commit-01 > runs/commit-01.json
 ```
 
+## Does group commit hold under continuous demand?
+
+**On a local synced journal, groups of up to eight kept up with four times the single-record rate and shed nothing.** Committing one command per record shed 35–82% of offered commands once demand exceeded about 125 per second. The [continuous trials](evidence/group-commit.json) and [decision 0010](decisions/0010-group-commit.md) answer the open question from the wave tests above.
+
+`quorum group` first times 200 single-command records on the target storage. It then offers seeded Poisson arrivals at 0.5, 2, 4 and 8 times that rate for five seconds each. Arrivals never wait for replies. One committer drains a 64-command queue into synced records through the same `Store` as the P7 host. A command that arrives when the queue is full is shed. A release whose hold was shed is withdrawn rather than offered. Latency runs from the scheduled arrival until the record is durable and applied, so a stalled committer cannot hide delay. Three rounds rotate the policy order on identical arrivals:
+
+- **Single commit.** One command per record.
+- **Group ≤8, no wait.** Take up to eight queued commands as soon as the committer is free.
+- **Group ≤8, 1 ms wait.** When idle, wait up to 1 ms for a full batch.
+
+| Offered | Policy | Shed | Completed/s | Batch p50 | p50 ms | p99 ms |
+|---|---|---:|---:|---:|---:|---:|
+| 0.5× · 62/s | Single commit | 0% | 58–65 | 1 | 7.9–11.1 | 26.5–44.7 |
+| | Group ≤8, no wait | 0% | 58–65 | 1 | 8.0–9.8 | 15.5–20.8 |
+| | Group ≤8, 1 ms wait | 0% | 58–65 | 1 | 9.0–9.3 | 16.2–48.1 |
+| 2× · 250/s | Single commit | 35–40% | 124–130 | 1 | 488–511 | 535–585 |
+| | Group ≤8, no wait | 0% | 242–258 | 2 | 11.0–11.7 | 15.8–18.8 |
+| | Group ≤8, 1 ms wait | 0% | 242–258 | 2 | 11.0–11.6 | 16.3–24.2 |
+| 4× · 500/s | Single commit | 65–69% | 119–132 | 1 | 484–513 | 521–699 |
+| | Group ≤8, no wait | 0% | 496–510 | 4 | 11.5–12.2 | 18.8–77.0 |
+| | Group ≤8, 1 ms wait | 0% | 496–510 | 4 | 11.0–11.7 | 16.8–23.0 |
+| 8× · 999/s | Single commit | 80–82% | 126–140 | 1 | 479–511 | 514–535 |
+| | Group ≤8, no wait | 0–2.5% | 962–998 | 8 | 14.2–55.6 | 46.9–80.3 |
+| | Group ≤8, 1 ms wait | 0–1.7% | 958–998 | 8 | 15.1–31.4 | 48.7–101.0 |
+
+- **Commit cost did not grow with the batch.** Records took 7.1–8.3 ms at the median from one command to eight, at 201–257 bytes per command. The limit therefore sets the ceiling, about eight times the single-record rate on this disk. At 8×, 453–595 of 621–698 batches were full and queue p99 reached 40–90 ms.
+- **The 1 ms wait did not form larger batches.** Commands that arrived during the previous sync did. At the lowest load the wait raised median latency by 0.7 and 1.3 ms in two rounds. In the contended round, the no-wait trial was slower.
+- **Grouping helped even below capacity.** Clustered arrivals queued behind a sync, and grouping cut p99 at 0.5× from 26.5–44.7 ms to 15.5–20.8 ms.
+- **Decisions matched.** In all 36 trials the journal read back from disk equaled the acknowledged log, and online decisions from the indexed writer equaled a scanning replay. In 10 pairings where two or more policies admitted every arrival, their journals and decisions were identical. These covered 23 runs and 17,262 scheduled commands. After any shedding, logs differ by design. A withdrawn release leaves its seat held, so business rejections are not comparable between policies. At 8× the group trials recorded 1,841 to 3,106.
+- **The committer met its deadlines.** At p99, batches started within 50 µs of their deadline in 33 of 36 trials. Three trials in one round started 0.4–9.9 ms late during host contention. The harness sleeps half the remaining time and yields for the last 400 µs. Plain sleeps on this Mac overshot by about a quarter of the requested time, which inflated the low-load latency of every policy in a discarded first run.
+
+Apple M5 Max, 18 logical CPUs, 64 GiB, macOS 27.3, internal APFS SSD at 95% use, Rust 1.90.0 release. `Store` syncs each record and its directory, which uses `F_FULLFSYNC` on macOS. A single-command record took 8.01 ms at p50 and 14.51 ms at p99. The machine was shared: load average 7.1–8.8, three booted simulators and 27 of 28 GiB swap in use. Peak RSS was 20 MiB. The trials exclude network, HTTP and JSON responses, feed publication, provider effects, the owner's projection and idempotency history, and replication. Quorum remains untested under continuous demand, because the voters install the full prefix on every commit. There is no Linux run yet.
+
+```sh
+cargo build --locked --release -p meridian-runtime --bin quorum
+mkdir -p runs
+target/release/quorum group runs/group-01 > runs/group-01.json
+```
+
+Two optional arguments after the directory set the seconds of arrivals per trial and the number of rounds. The defaults are 5 and 3.
+
 ## Operational triage
 
 * If demand outruns service, compare admission losses, business reasons and time waiting with per-batch commit and application times. Preserve checkout lookups and effect reconciliation. Stop increasing traffic when the queue or launch lag grows.
