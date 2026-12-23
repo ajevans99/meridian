@@ -2,7 +2,7 @@ name: MeridianBooking
 packages:
   ComposableArchitecture:
     url: https://github.com/pointfreeco/swift-composable-architecture.git
-    exactVersion: 1.22.3
+    exactVersion: 1.27.1
 targets:
   MeridianBooking:
     type: application
