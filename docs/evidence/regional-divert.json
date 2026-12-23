@@ -1,0 +1,4020 @@
+{
+  "trials": [
+    {
+      "policy": "suppress",
+      "divert_after_s": null,
+      "duration_seconds": 60,
+      "count_admitted": 15720,
+      "count_completed": 15403,
+      "count_offered": 15720,
+      "elapsed_with_drain_s": 60.5653,
+      "warmup_s": 0.2371,
+      "rates": {
+        "search": 250,
+        "hold": 10,
+        "checkout": 2
+      },
+      "scale": "1:1000",
+      "writer_queue_capacity": 64,
+      "sampled_queue_depth": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "p99.9": 1,
+        "max": 1
+      },
+      "peak_inflight": 11,
+      "launch_lag_ms": {
+        "p50": 0.324,
+        "p95": 0.921,
+        "p99": 1.567,
+        "p99.9": 5.384,
+        "max": 6.628
+      },
+      "http_requests": {
+        "writer": 2303,
+        "replica": 15006
+      },
+      "request_limit": 23000,
+      "origins": {
+        "DTW": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 4.99,
+              "p95": 5.387,
+              "p99": 8.61,
+              "p99.9": 10.788,
+              "max": 12.038
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.209,
+              "p95": 0.306,
+              "p99": 0.44,
+              "p99.9": 2.105,
+              "max": 7.22
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 118.434,
+              "p99": 170.679,
+              "p99.9": 197.696,
+              "max": 206.841
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "200": 48,
+              "422": 152
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 12.935,
+              "p95": 20.492,
+              "p99": 21.442,
+              "p99.9": 26.042,
+              "max": 26.042
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.286,
+              "p95": 15.862,
+              "p99": 16.514,
+              "p99.9": 21.565,
+              "max": 21.565
+            },
+            "injected_rtt_ms": {
+              "4": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 38,
+            "status": {
+              "200": 2,
+              "422": 38
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 20.364,
+              "p95": 23.68,
+              "p99": 24.521,
+              "p99.9": 24.521,
+              "max": 24.521
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 15.327,
+              "p95": 16.621,
+              "p99": 18.86,
+              "p99.9": 18.86,
+              "max": 18.86
+            },
+            "injected_rtt_ms": {
+              "4": 40
+            },
+            "reasons": {
+              "InvalidState": 38
+            }
+          }
+        },
+        "SEA": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.156,
+              "p95": 70.719,
+              "p99": 71.709,
+              "p99.9": 77.399,
+              "max": 81.814
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.204,
+              "p95": 0.291,
+              "p99": 0.461,
+              "p99.9": 1.849,
+              "max": 6.313
+            },
+            "injected_rtt_ms": {
+              "4": 3327,
+              "70": 1673
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 185.582,
+              "p99": 253.316,
+              "p99.9": 289.281,
+              "max": 305.296
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.989,
+              "p95": 81.911,
+              "p99": 83.746,
+              "p99.9": 84.55,
+              "max": 84.55
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.339,
+              "p95": 9.305,
+              "p99": 12.209,
+              "p99.9": 13.265,
+              "max": 13.265
+            },
+            "injected_rtt_ms": {
+              "70": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.976,
+              "p95": 80.884,
+              "p99": 84.905,
+              "p99.9": 84.905,
+              "max": 84.905
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.244,
+              "p95": 9.523,
+              "p99": 10.305,
+              "p99.9": 10.305,
+              "max": 10.305
+            },
+            "injected_rtt_ms": {
+              "70": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        },
+        "LHR": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 4683,
+            "completed_per_second": 78.05,
+            "business_rejections": 0,
+            "status": {
+              "200": 4683,
+              "503": 317
+            },
+            "errors": 317,
+            "error_pct": 6.34,
+            "error_gate": false,
+            "latency_ms": {
+              "p50": 5.147,
+              "p95": 6.245,
+              "p99": 8.61,
+              "p99.9": 11.187,
+              "max": 12.268
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.22,
+              "p95": 0.327,
+              "p99": 0.441,
+              "p99.9": 0.97,
+              "max": 4.912
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 240.275,
+              "p95": 26762.881,
+              "p99": 29258.951,
+              "p99.9": 29822.478,
+              "max": 29882.77
+            },
+            "suppressed": 317,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 104.285,
+              "p95": 107.291,
+              "p99": 109.91,
+              "p99.9": 110.539,
+              "max": 110.539
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.329,
+              "p95": 10.324,
+              "p99": 12.997,
+              "p99.9": 14.863,
+              "max": 14.863
+            },
+            "injected_rtt_ms": {
+              "95": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 107.1,
+              "p95": 110.368,
+              "p99": 111.159,
+              "p99.9": 111.159,
+              "max": 111.159
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 11.395,
+              "p95": 14.769,
+              "p99": 15.698,
+              "p99.9": 15.698,
+              "max": 15.698
+            },
+            "injected_rtt_ms": {
+              "95": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        }
+      },
+      "timeline": {
+        "sea_offline_s": 15.0006,
+        "sea_restart_s": 35.0009,
+        "sea_ready_s": 35.0726,
+        "first_recovered_sea_response_s": 35.0854
+      },
+      "sea_windows": {
+        "baseline": {
+          "offered": 1250,
+          "admitted": 1250,
+          "completed": 1250,
+          "completed_per_second": 83.333,
+          "business_rejections": 0,
+          "status": {
+            "200": 1250
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.053,
+            "p95": 5.417,
+            "p99": 8.74,
+            "p99.9": 11.125,
+            "max": 11.563
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.333,
+          "fallback_requests": 0
+        },
+        "outage": {
+          "offered": 1667,
+          "admitted": 1667,
+          "completed": 1667,
+          "completed_per_second": 83.35,
+          "business_rejections": 0,
+          "status": {
+            "200": 1667
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 70.605,
+            "p95": 70.952,
+            "p99": 75.569,
+            "p99.9": 81.301,
+            "max": 81.814
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.05,
+          "fallback_requests": 1667
+        },
+        "recovery": {
+          "offered": 2083,
+          "admitted": 2083,
+          "completed": 2083,
+          "completed_per_second": 83.32,
+          "business_rejections": 0,
+          "status": {
+            "200": 2083
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.055,
+            "p95": 5.412,
+            "p99": 9.087,
+            "p99.9": 70.829,
+            "max": 70.95
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.56,
+          "fallback_requests": 6
+        }
+      },
+      "route_impact": {
+        "DTW-SEA": {
+          "searches": 13500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 21086.83,
+            "p99": 28129.822,
+            "p99.9": 29701.411,
+            "max": 29882.77
+          },
+          "lag_gate": false,
+          "p99_ms": 70.791,
+          "false_offer": 3126,
+          "false_sellout": 1293,
+          "stale_revision": 5667,
+          "suppressed": 317,
+          "diverted": 0,
+          "hold_attempts": 540,
+          "granted": 84,
+          "stale_offer_attempts": 139,
+          "stale_offer_conflicts": 125,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 387,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 120.013,
+                "p99": 170.874,
+                "p99.9": 197.696,
+                "max": 206.841
+              },
+              "lag_gate": true,
+              "p99_ms": 8.625,
+              "false_offer": 437,
+              "false_sellout": 448,
+              "stale_revision": 1098,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 18,
+              "stale_offer_conflicts": 18,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 154,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 189.009,
+                "p99": 253.754,
+                "p99.9": 289.281,
+                "max": 305.296
+              },
+              "lag_gate": true,
+              "p99_ms": 71.847,
+              "false_offer": 518,
+              "false_sellout": 574,
+              "stale_revision": 1524,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 19,
+              "stale_offer_conflicts": 19,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 155,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 1993.784,
+                "p95": 27086.897,
+                "p99": 29330.699,
+                "p99.9": 29822.478,
+                "max": 29882.77
+              },
+              "lag_gate": false,
+              "p99_ms": 8.78,
+              "false_offer": 2171,
+              "false_sellout": 271,
+              "stale_revision": 3045,
+              "suppressed": 317,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 102,
+              "stale_offer_conflicts": 88,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 78,
+              "timeouts": 0
+            }
+          }
+        },
+        "DTW-MSP": {
+          "searches": 1500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 170.452,
+            "p99": 276.125,
+            "p99.9": 329.271,
+            "max": 329.384
+          },
+          "lag_gate": true,
+          "p99_ms": 70.728,
+          "false_offer": 241,
+          "false_sellout": 221,
+          "stale_revision": 462,
+          "suppressed": 0,
+          "diverted": 0,
+          "hold_attempts": 60,
+          "granted": 60,
+          "stale_offer_attempts": 0,
+          "stale_offer_conflicts": 0,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 0,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 89.99,
+                "p99": 137.333,
+                "p99.9": 202.496,
+                "max": 202.496
+              },
+              "lag_gate": true,
+              "p99_ms": 5.553,
+              "false_offer": 52,
+              "false_sellout": 56,
+              "stale_revision": 108,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 176.988,
+                "p99": 236.536,
+                "p99.9": 297.27,
+                "max": 297.27
+              },
+              "lag_gate": true,
+              "p99_ms": 70.836,
+              "false_offer": 94,
+              "false_sellout": 63,
+              "stale_revision": 157,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.16,
+                "p99": 290.436,
+                "p99.9": 329.384,
+                "max": 329.384
+              },
+              "lag_gate": true,
+              "p99_ms": 6.308,
+              "false_offer": 95,
+              "false_sellout": 102,
+              "stale_revision": 197,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      },
+      "lhr_frozen_seconds": 34,
+      "releases": 144,
+      "four_confirmations_local_observation_ms": {
+        "p50": 60.216,
+        "p95": 98.104,
+        "p99": 98.104,
+        "p99.9": 98.104,
+        "max": 98.104
+      },
+      "disk_bytes": 307948,
+      "runtime_peak_kib": 7520,
+      "round": 0
+    },
+    {
+      "policy": "divert",
+      "divert_after_s": 1.0,
+      "duration_seconds": 60,
+      "count_admitted": 15720,
+      "count_completed": 15720,
+      "count_offered": 15720,
+      "elapsed_with_drain_s": 60.5682,
+      "warmup_s": 0.2323,
+      "rates": {
+        "search": 250,
+        "hold": 10,
+        "checkout": 2
+      },
+      "scale": "1:1000",
+      "writer_queue_capacity": 64,
+      "sampled_queue_depth": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "p99.9": 1,
+        "max": 1
+      },
+      "peak_inflight": 18,
+      "launch_lag_ms": {
+        "p50": 0.327,
+        "p95": 0.906,
+        "p99": 1.708,
+        "p99.9": 5.483,
+        "max": 6.775
+      },
+      "http_requests": {
+        "writer": 2303,
+        "replica": 15006
+      },
+      "request_limit": 23000,
+      "origins": {
+        "DTW": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.214,
+              "p95": 6.166,
+              "p99": 9.126,
+              "p99.9": 11.145,
+              "max": 11.969
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.219,
+              "p95": 0.336,
+              "p99": 0.514,
+              "p99.9": 3.126,
+              "max": 6.826
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 120.751,
+              "p99": 173.776,
+              "p99.9": 200.508,
+              "max": 206.11
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "200": 48,
+              "422": 152
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 13.348,
+              "p95": 20.858,
+              "p99": 23.001,
+              "p99.9": 23.632,
+              "max": 23.632
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.368,
+              "p95": 16.079,
+              "p99": 16.93,
+              "p99.9": 18.054,
+              "max": 18.054
+            },
+            "injected_rtt_ms": {
+              "4": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 38,
+            "status": {
+              "200": 2,
+              "422": 38
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 20.512,
+              "p95": 22.222,
+              "p99": 22.762,
+              "p99.9": 22.762,
+              "max": 22.762
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 15.81,
+              "p95": 16.61,
+              "p99": 17.641,
+              "p99.9": 17.641,
+              "max": 17.641
+            },
+            "injected_rtt_ms": {
+              "4": 40
+            },
+            "reasons": {
+              "InvalidState": 38
+            }
+          }
+        },
+        "SEA": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.136,
+              "p95": 71.004,
+              "p99": 71.379,
+              "p99.9": 76.983,
+              "max": 77.755
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.2,
+              "p95": 0.305,
+              "p99": 0.475,
+              "p99.9": 1.173,
+              "max": 4.878
+            },
+            "injected_rtt_ms": {
+              "4": 3327,
+              "70": 1673
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 182.66,
+              "p99": 248.882,
+              "p99.9": 280.89,
+              "max": 301.364
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.958,
+              "p95": 80.401,
+              "p99": 85.706,
+              "p99.9": 87.576,
+              "max": 87.576
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.348,
+              "p95": 9.189,
+              "p99": 12.262,
+              "p99.9": 12.893,
+              "max": 12.893
+            },
+            "injected_rtt_ms": {
+              "70": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.983,
+              "p95": 80.026,
+              "p99": 80.898,
+              "p99.9": 80.898,
+              "max": 80.898
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.273,
+              "p95": 8.493,
+              "p99": 9.326,
+              "p99.9": 9.326,
+              "max": 9.326
+            },
+            "injected_rtt_ms": {
+              "70": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        },
+        "LHR": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 10.525,
+              "p95": 96.831,
+              "p99": 98.546,
+              "p99.9": 102.18,
+              "max": 102.787
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.207,
+              "p95": 0.318,
+              "p99": 0.481,
+              "p99.9": 0.997,
+              "max": 5.492
+            },
+            "injected_rtt_ms": {
+              "4": 2507,
+              "95": 2493
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 217.322,
+              "p99": 317.435,
+              "p99.9": 817.071,
+              "max": 888.56
+            },
+            "suppressed": 0,
+            "diverted": 2493,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 104.189,
+              "p95": 106.532,
+              "p99": 108.937,
+              "p99.9": 109.985,
+              "max": 109.985
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.316,
+              "p95": 9.204,
+              "p99": 9.943,
+              "p99.9": 11.373,
+              "max": 11.373
+            },
+            "injected_rtt_ms": {
+              "95": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 106.737,
+              "p95": 108.013,
+              "p99": 113.224,
+              "p99.9": 113.224,
+              "max": 113.224
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 10.811,
+              "p95": 12.669,
+              "p99": 17.847,
+              "p99.9": 17.847,
+              "max": 17.847
+            },
+            "injected_rtt_ms": {
+              "95": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        }
+      },
+      "timeline": {
+        "sea_offline_s": 15.0007,
+        "sea_restart_s": 35.0008,
+        "sea_ready_s": 35.0728,
+        "first_recovered_sea_response_s": 35.0849
+      },
+      "sea_windows": {
+        "baseline": {
+          "offered": 1250,
+          "admitted": 1250,
+          "completed": 1250,
+          "completed_per_second": 83.333,
+          "business_rejections": 0,
+          "status": {
+            "200": 1250
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 4.673,
+            "p95": 5.366,
+            "p99": 8.519,
+            "p99.9": 10.944,
+            "max": 12.153
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.333,
+          "fallback_requests": 0
+        },
+        "outage": {
+          "offered": 1667,
+          "admitted": 1667,
+          "completed": 1667,
+          "completed_per_second": 83.35,
+          "business_rejections": 0,
+          "status": {
+            "200": 1667
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 70.852,
+            "p95": 71.138,
+            "p99": 74.325,
+            "p99.9": 77.705,
+            "max": 77.755
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.05,
+          "fallback_requests": 1667
+        },
+        "recovery": {
+          "offered": 2083,
+          "admitted": 2083,
+          "completed": 2083,
+          "completed_per_second": 83.32,
+          "business_rejections": 0,
+          "status": {
+            "200": 2083
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.057,
+            "p95": 5.449,
+            "p99": 9.224,
+            "p99.9": 70.712,
+            "max": 70.791
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.56,
+          "fallback_requests": 6
+        }
+      },
+      "route_impact": {
+        "DTW-SEA": {
+          "searches": 13500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 178.202,
+            "p99": 261.902,
+            "p99.9": 720.634,
+            "max": 888.56
+          },
+          "lag_gate": true,
+          "p99_ms": 96.944,
+          "false_offer": 1655,
+          "false_sellout": 1643,
+          "stale_revision": 4423,
+          "suppressed": 0,
+          "diverted": 2493,
+          "hold_attempts": 540,
+          "granted": 84,
+          "stale_offer_attempts": 62,
+          "stale_offer_conflicts": 62,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 459,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 121.455,
+                "p99": 173.897,
+                "p99.9": 200.508,
+                "max": 205.057
+              },
+              "lag_gate": true,
+              "p99_ms": 9.083,
+              "false_offer": 456,
+              "false_sellout": 460,
+              "stale_revision": 1137,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 20,
+              "stale_offer_conflicts": 20,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 153,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 186.496,
+                "p99": 252.155,
+                "p99.9": 281.073,
+                "max": 301.364
+              },
+              "lag_gate": true,
+              "p99_ms": 71.379,
+              "false_offer": 568,
+              "false_sellout": 580,
+              "stale_revision": 1552,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 20,
+              "stale_offer_conflicts": 20,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 154,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.322,
+                "p99": 326.386,
+                "p99.9": 840.194,
+                "max": 888.56
+              },
+              "lag_gate": true,
+              "p99_ms": 99.146,
+              "false_offer": 631,
+              "false_sellout": 603,
+              "stale_revision": 1734,
+              "suppressed": 0,
+              "diverted": 2493,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 22,
+              "stale_offer_conflicts": 22,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 152,
+              "timeouts": 0
+            }
+          }
+        },
+        "DTW-MSP": {
+          "searches": 1500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 169.985,
+            "p99": 275.367,
+            "p99.9": 290.537,
+            "max": 329.911
+          },
+          "lag_gate": true,
+          "p99_ms": 70.977,
+          "false_offer": 247,
+          "false_sellout": 222,
+          "stale_revision": 469,
+          "suppressed": 0,
+          "diverted": 0,
+          "hold_attempts": 60,
+          "granted": 60,
+          "stale_offer_attempts": 0,
+          "stale_offer_conflicts": 0,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 0,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 89.985,
+                "p99": 137.28,
+                "p99.9": 206.11,
+                "max": 206.11
+              },
+              "lag_gate": true,
+              "p99_ms": 9.149,
+              "false_offer": 50,
+              "false_sellout": 54,
+              "stale_revision": 104,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 177.234,
+                "p99": 240.793,
+                "p99.9": 249.383,
+                "max": 249.383
+              },
+              "lag_gate": true,
+              "p99_ms": 71.123,
+              "false_offer": 99,
+              "false_sellout": 68,
+              "stale_revision": 167,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.272,
+                "p99": 288.506,
+                "p99.9": 329.911,
+                "max": 329.911
+              },
+              "lag_gate": true,
+              "p99_ms": 8.604,
+              "false_offer": 98,
+              "false_sellout": 100,
+              "stale_revision": 198,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      },
+      "lhr_frozen_seconds": 34,
+      "releases": 144,
+      "four_confirmations_local_observation_ms": {
+        "p50": 61.24,
+        "p95": 97.381,
+        "p99": 97.381,
+        "p99.9": 97.381,
+        "max": 97.381
+      },
+      "disk_bytes": 307948,
+      "runtime_peak_kib": 7664,
+      "round": 0
+    },
+    {
+      "policy": "divert",
+      "divert_after_s": 1.0,
+      "duration_seconds": 60,
+      "count_admitted": 15720,
+      "count_completed": 15720,
+      "count_offered": 15720,
+      "elapsed_with_drain_s": 60.5678,
+      "warmup_s": 0.2352,
+      "rates": {
+        "search": 250,
+        "hold": 10,
+        "checkout": 2
+      },
+      "scale": "1:1000",
+      "writer_queue_capacity": 64,
+      "sampled_queue_depth": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "p99.9": 1,
+        "max": 1
+      },
+      "peak_inflight": 18,
+      "launch_lag_ms": {
+        "p50": 0.319,
+        "p95": 0.92,
+        "p99": 1.693,
+        "p99.9": 5.613,
+        "max": 6.719
+      },
+      "http_requests": {
+        "writer": 2303,
+        "replica": 15006
+      },
+      "request_limit": 23000,
+      "origins": {
+        "DTW": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.208,
+              "p95": 6.165,
+              "p99": 9.157,
+              "p99.9": 11.245,
+              "max": 12.48
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.22,
+              "p95": 0.33,
+              "p99": 0.463,
+              "p99.9": 1.274,
+              "max": 4.98
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 125.136,
+              "p99": 173.859,
+              "p99.9": 198.114,
+              "max": 204.576
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "200": 48,
+              "422": 152
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 13.305,
+              "p95": 20.948,
+              "p99": 21.887,
+              "p99.9": 22.364,
+              "max": 22.364
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.331,
+              "p95": 16.121,
+              "p99": 16.695,
+              "p99.9": 16.886,
+              "max": 16.886
+            },
+            "injected_rtt_ms": {
+              "4": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 38,
+            "status": {
+              "200": 2,
+              "422": 38
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 20.495,
+              "p95": 22.208,
+              "p99": 26.504,
+              "p99.9": 26.504,
+              "max": 26.504
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 15.673,
+              "p95": 16.578,
+              "p99": 20.472,
+              "p99.9": 20.472,
+              "max": 20.472
+            },
+            "injected_rtt_ms": {
+              "4": 40
+            },
+            "reasons": {
+              "InvalidState": 38
+            }
+          }
+        },
+        "SEA": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.132,
+              "p95": 70.995,
+              "p99": 72.192,
+              "p99.9": 76.968,
+              "max": 78.916
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.2,
+              "p95": 0.293,
+              "p99": 0.458,
+              "p99.9": 1.418,
+              "max": 5.223
+            },
+            "injected_rtt_ms": {
+              "4": 3327,
+              "70": 1673
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 188.536,
+              "p99": 253.257,
+              "p99.9": 296.52,
+              "max": 304.333
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.987,
+              "p95": 80.542,
+              "p99": 84.172,
+              "p99.9": 87.512,
+              "max": 87.512
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.33,
+              "p95": 9.349,
+              "p99": 11.222,
+              "p99.9": 14.276,
+              "max": 14.276
+            },
+            "injected_rtt_ms": {
+              "70": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 79.007,
+              "p95": 80.159,
+              "p99": 81.147,
+              "p99.9": 81.147,
+              "max": 81.147
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.233,
+              "p95": 9.244,
+              "p99": 9.412,
+              "p99.9": 9.412,
+              "max": 9.412
+            },
+            "injected_rtt_ms": {
+              "70": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        },
+        "LHR": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 10.326,
+              "p95": 96.823,
+              "p99": 98.121,
+              "p99.9": 101.88,
+              "max": 102.779
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.208,
+              "p95": 0.317,
+              "p99": 0.49,
+              "p99.9": 4.618,
+              "max": 5.844
+            },
+            "injected_rtt_ms": {
+              "4": 2508,
+              "95": 2492
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 216.402,
+              "p99": 320.591,
+              "p99.9": 817.574,
+              "max": 889.747
+            },
+            "suppressed": 0,
+            "diverted": 2492,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 104.216,
+              "p95": 106.223,
+              "p99": 109.071,
+              "p99.9": 111.554,
+              "max": 111.554
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.287,
+              "p95": 9.332,
+              "p99": 12.565,
+              "p99.9": 16.027,
+              "max": 16.027
+            },
+            "injected_rtt_ms": {
+              "95": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 106.759,
+              "p95": 108.305,
+              "p99": 114.166,
+              "p99.9": 114.166,
+              "max": 114.166
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 10.734,
+              "p95": 12.781,
+              "p99": 15.142,
+              "p99.9": 15.142,
+              "max": 15.142
+            },
+            "injected_rtt_ms": {
+              "95": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        }
+      },
+      "timeline": {
+        "sea_offline_s": 15.0006,
+        "sea_restart_s": 35.0005,
+        "sea_ready_s": 35.0728,
+        "first_recovered_sea_response_s": 35.0854
+      },
+      "sea_windows": {
+        "baseline": {
+          "offered": 1250,
+          "admitted": 1250,
+          "completed": 1250,
+          "completed_per_second": 83.333,
+          "business_rejections": 0,
+          "status": {
+            "200": 1250
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 4.696,
+            "p95": 5.349,
+            "p99": 8.533,
+            "p99.9": 10.63,
+            "max": 10.663
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.333,
+          "fallback_requests": 0
+        },
+        "outage": {
+          "offered": 1667,
+          "admitted": 1667,
+          "completed": 1667,
+          "completed_per_second": 83.35,
+          "business_rejections": 0,
+          "status": {
+            "200": 1667
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 70.844,
+            "p95": 71.165,
+            "p99": 75.026,
+            "p99.9": 78.818,
+            "max": 78.916
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.05,
+          "fallback_requests": 1667
+        },
+        "recovery": {
+          "offered": 2083,
+          "admitted": 2083,
+          "completed": 2083,
+          "completed_per_second": 83.32,
+          "business_rejections": 0,
+          "status": {
+            "200": 2083
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.057,
+            "p95": 5.432,
+            "p99": 9.5,
+            "p99.9": 70.803,
+            "max": 70.962
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.56,
+          "fallback_requests": 6
+        }
+      },
+      "route_impact": {
+        "DTW-SEA": {
+          "searches": 13500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 180.366,
+            "p99": 264.578,
+            "p99.9": 721.999,
+            "max": 889.747
+          },
+          "lag_gate": true,
+          "p99_ms": 96.926,
+          "false_offer": 1594,
+          "false_sellout": 1660,
+          "stale_revision": 4438,
+          "suppressed": 0,
+          "diverted": 2492,
+          "hold_attempts": 540,
+          "granted": 84,
+          "stale_offer_attempts": 61,
+          "stale_offer_conflicts": 61,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 461,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 125.638,
+                "p99": 173.83,
+                "p99.9": 197.987,
+                "max": 204.328
+              },
+              "lag_gate": true,
+              "p99_ms": 9.07,
+              "false_offer": 499,
+              "false_sellout": 469,
+              "stale_revision": 1178,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 21,
+              "stale_offer_conflicts": 21,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 151,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 190.471,
+                "p99": 254.041,
+                "p99.9": 296.52,
+                "max": 304.333
+              },
+              "lag_gate": true,
+              "p99_ms": 72.557,
+              "false_offer": 487,
+              "false_sellout": 590,
+              "stale_revision": 1542,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 19,
+              "stale_offer_conflicts": 19,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 158,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 213.671,
+                "p99": 325.894,
+                "p99.9": 841.413,
+                "max": 889.747
+              },
+              "lag_gate": true,
+              "p99_ms": 98.256,
+              "false_offer": 608,
+              "false_sellout": 601,
+              "stale_revision": 1718,
+              "suppressed": 0,
+              "diverted": 2492,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 21,
+              "stale_offer_conflicts": 21,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 152,
+              "timeouts": 0
+            }
+          }
+        },
+        "DTW-MSP": {
+          "searches": 1500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 171.117,
+            "p99": 274.896,
+            "p99.9": 329.477,
+            "max": 337.483
+          },
+          "lag_gate": true,
+          "p99_ms": 70.956,
+          "false_offer": 246,
+          "false_sellout": 228,
+          "stale_revision": 474,
+          "suppressed": 0,
+          "diverted": 0,
+          "hold_attempts": 60,
+          "granted": 60,
+          "stale_offer_attempts": 0,
+          "stale_offer_conflicts": 0,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 0,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 90.733,
+                "p99": 190.924,
+                "p99.9": 204.576,
+                "max": 204.576
+              },
+              "lag_gate": true,
+              "p99_ms": 9.712,
+              "false_offer": 48,
+              "false_sellout": 60,
+              "stale_revision": 108,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 177.756,
+                "p99": 244.41,
+                "p99.9": 297.405,
+                "max": 297.405
+              },
+              "lag_gate": true,
+              "p99_ms": 71.186,
+              "false_offer": 99,
+              "false_sellout": 67,
+              "stale_revision": 166,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.301,
+                "p99": 289.585,
+                "p99.9": 337.483,
+                "max": 337.483
+              },
+              "lag_gate": true,
+              "p99_ms": 9.325,
+              "false_offer": 99,
+              "false_sellout": 101,
+              "stale_revision": 200,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      },
+      "lhr_frozen_seconds": 34,
+      "releases": 144,
+      "four_confirmations_local_observation_ms": {
+        "p50": 60.33,
+        "p95": 96.601,
+        "p99": 96.601,
+        "p99.9": 96.601,
+        "max": 96.601
+      },
+      "disk_bytes": 307948,
+      "runtime_peak_kib": 7664,
+      "round": 1
+    },
+    {
+      "policy": "suppress",
+      "divert_after_s": null,
+      "duration_seconds": 60,
+      "count_admitted": 15720,
+      "count_completed": 15401,
+      "count_offered": 15720,
+      "elapsed_with_drain_s": 60.5691,
+      "warmup_s": 0.2299,
+      "rates": {
+        "search": 250,
+        "hold": 10,
+        "checkout": 2
+      },
+      "scale": "1:1000",
+      "writer_queue_capacity": 64,
+      "sampled_queue_depth": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "p99.9": 0,
+        "max": 0
+      },
+      "peak_inflight": 11,
+      "launch_lag_ms": {
+        "p50": 0.323,
+        "p95": 0.922,
+        "p99": 1.623,
+        "p99.9": 5.781,
+        "max": 7.28
+      },
+      "http_requests": {
+        "writer": 2303,
+        "replica": 15006
+      },
+      "request_limit": 23000,
+      "origins": {
+        "DTW": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 4.996,
+              "p95": 5.361,
+              "p99": 8.635,
+              "p99.9": 11.101,
+              "max": 12.157
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.21,
+              "p95": 0.306,
+              "p99": 0.447,
+              "p99.9": 2.337,
+              "max": 6.192
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 120.591,
+              "p99": 174.231,
+              "p99.9": 198.369,
+              "max": 204.185
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "200": 48,
+              "422": 152
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 13.054,
+              "p95": 20.626,
+              "p99": 21.796,
+              "p99.9": 24.416,
+              "max": 24.416
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.337,
+              "p95": 15.859,
+              "p99": 16.845,
+              "p99.9": 19.546,
+              "max": 19.546
+            },
+            "injected_rtt_ms": {
+              "4": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 38,
+            "status": {
+              "200": 2,
+              "422": 38
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 17.344,
+              "p95": 21.442,
+              "p99": 23.413,
+              "p99.9": 23.413,
+              "max": 23.413
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 12.594,
+              "p95": 16.673,
+              "p99": 18.437,
+              "p99.9": 18.437,
+              "max": 18.437
+            },
+            "injected_rtt_ms": {
+              "4": 40
+            },
+            "reasons": {
+              "InvalidState": 38
+            }
+          }
+        },
+        "SEA": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.162,
+              "p95": 70.721,
+              "p99": 71.207,
+              "p99.9": 77.473,
+              "max": 78.875
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.204,
+              "p95": 0.301,
+              "p99": 0.419,
+              "p99.9": 1.277,
+              "max": 7.148
+            },
+            "injected_rtt_ms": {
+              "4": 3327,
+              "70": 1673
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 187.931,
+              "p99": 253.306,
+              "p99.9": 292.201,
+              "max": 304.104
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.957,
+              "p95": 80.326,
+              "p99": 85.72,
+              "p99.9": 86.111,
+              "max": 86.111
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.332,
+              "p95": 9.184,
+              "p99": 12.476,
+              "p99.9": 13.429,
+              "max": 13.429
+            },
+            "injected_rtt_ms": {
+              "70": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.891,
+              "p95": 80.758,
+              "p99": 84.95,
+              "p99.9": 84.95,
+              "max": 84.95
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.271,
+              "p95": 10.228,
+              "p99": 13.209,
+              "p99.9": 13.209,
+              "max": 13.209
+            },
+            "injected_rtt_ms": {
+              "70": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        },
+        "LHR": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 4681,
+            "completed_per_second": 78.017,
+            "business_rejections": 0,
+            "status": {
+              "200": 4681,
+              "503": 319
+            },
+            "errors": 319,
+            "error_pct": 6.38,
+            "error_gate": false,
+            "latency_ms": {
+              "p50": 5.153,
+              "p95": 6.235,
+              "p99": 9.003,
+              "p99.9": 11.244,
+              "max": 13.486
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.221,
+              "p95": 0.332,
+              "p99": 0.456,
+              "p99.9": 1.906,
+              "max": 7.793
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 243.867,
+              "p95": 26763.035,
+              "p99": 29259.133,
+              "p99.9": 29823.038,
+              "max": 29883.035
+            },
+            "suppressed": 319,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 104.282,
+              "p95": 106.672,
+              "p99": 109.682,
+              "p99.9": 113.746,
+              "max": 113.746
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.316,
+              "p95": 9.351,
+              "p99": 12.459,
+              "p99.9": 17.977,
+              "max": 17.977
+            },
+            "injected_rtt_ms": {
+              "95": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 106.949,
+              "p95": 107.926,
+              "p99": 110.472,
+              "p99.9": 110.472,
+              "max": 110.472
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 11.288,
+              "p95": 12.427,
+              "p99": 14.989,
+              "p99.9": 14.989,
+              "max": 14.989
+            },
+            "injected_rtt_ms": {
+              "95": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        }
+      },
+      "timeline": {
+        "sea_offline_s": 15.0006,
+        "sea_restart_s": 35.0009,
+        "sea_ready_s": 35.0728,
+        "first_recovered_sea_response_s": 35.0851
+      },
+      "sea_windows": {
+        "baseline": {
+          "offered": 1250,
+          "admitted": 1250,
+          "completed": 1250,
+          "completed_per_second": 83.333,
+          "business_rejections": 0,
+          "status": {
+            "200": 1250
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.05,
+            "p95": 5.4,
+            "p99": 9.26,
+            "p99.9": 10.756,
+            "max": 11.812
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.333,
+          "fallback_requests": 0
+        },
+        "outage": {
+          "offered": 1667,
+          "admitted": 1667,
+          "completed": 1667,
+          "completed_per_second": 83.35,
+          "business_rejections": 0,
+          "status": {
+            "200": 1667
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 70.605,
+            "p95": 70.949,
+            "p99": 75.162,
+            "p99.9": 78.309,
+            "max": 78.875
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.05,
+          "fallback_requests": 1667
+        },
+        "recovery": {
+          "offered": 2083,
+          "admitted": 2083,
+          "completed": 2083,
+          "completed_per_second": 83.32,
+          "business_rejections": 0,
+          "status": {
+            "200": 2083
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.058,
+            "p95": 5.416,
+            "p99": 9.752,
+            "p99.9": 70.744,
+            "max": 70.935
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.56,
+          "fallback_requests": 6
+        }
+      },
+      "route_impact": {
+        "DTW-SEA": {
+          "searches": 13500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 21087.173,
+            "p99": 28130.552,
+            "p99.9": 29702.29,
+            "max": 29883.035
+          },
+          "lag_gate": false,
+          "p99_ms": 70.796,
+          "false_offer": 3224,
+          "false_sellout": 1303,
+          "stale_revision": 5772,
+          "suppressed": 319,
+          "diverted": 0,
+          "hold_attempts": 540,
+          "granted": 84,
+          "stale_offer_attempts": 145,
+          "stale_offer_conflicts": 131,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 382,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 122.217,
+                "p99": 174.256,
+                "p99.9": 198.428,
+                "max": 204.185
+              },
+              "lag_gate": true,
+              "p99_ms": 8.747,
+              "false_offer": 486,
+              "false_sellout": 458,
+              "stale_revision": 1149,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 22,
+              "stale_offer_conflicts": 22,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 150,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 189.224,
+                "p99": 253.91,
+                "p99.9": 292.201,
+                "max": 304.104
+              },
+              "lag_gate": true,
+              "p99_ms": 71.156,
+              "false_offer": 541,
+              "false_sellout": 568,
+              "stale_revision": 1547,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 21,
+              "stale_offer_conflicts": 21,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 154,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 2005.822,
+                "p95": 27087.075,
+                "p99": 29331.098,
+                "p99.9": 29823.038,
+                "max": 29883.035
+              },
+              "lag_gate": false,
+              "p99_ms": 9.025,
+              "false_offer": 2197,
+              "false_sellout": 277,
+              "stale_revision": 3076,
+              "suppressed": 319,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 102,
+              "stale_offer_conflicts": 88,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 78,
+              "timeouts": 0
+            }
+          }
+        },
+        "DTW-MSP": {
+          "searches": 1500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 170.773,
+            "p99": 276.328,
+            "p99.9": 328.054,
+            "max": 329.16
+          },
+          "lag_gate": true,
+          "p99_ms": 70.774,
+          "false_offer": 240,
+          "false_sellout": 228,
+          "stale_revision": 468,
+          "suppressed": 0,
+          "diverted": 0,
+          "hold_attempts": 60,
+          "granted": 60,
+          "stale_offer_attempts": 0,
+          "stale_offer_conflicts": 0,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 0,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 89.983,
+                "p99": 137.36,
+                "p99.9": 198.369,
+                "max": 198.369
+              },
+              "lag_gate": true,
+              "p99_ms": 6.66,
+              "false_offer": 49,
+              "false_sellout": 55,
+              "stale_revision": 104,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 177.25,
+                "p99": 236.496,
+                "p99.9": 296.497,
+                "max": 296.497
+              },
+              "lag_gate": true,
+              "p99_ms": 71.436,
+              "false_offer": 94,
+              "false_sellout": 69,
+              "stale_revision": 163,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.21,
+                "p99": 289.823,
+                "p99.9": 329.16,
+                "max": 329.16
+              },
+              "lag_gate": true,
+              "p99_ms": 8.5,
+              "false_offer": 97,
+              "false_sellout": 104,
+              "stale_revision": 201,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      },
+      "lhr_frozen_seconds": 34,
+      "releases": 144,
+      "four_confirmations_local_observation_ms": {
+        "p50": 59.004,
+        "p95": 97.567,
+        "p99": 97.567,
+        "p99.9": 97.567,
+        "max": 97.567
+      },
+      "disk_bytes": 307948,
+      "runtime_peak_kib": 7664,
+      "round": 1
+    },
+    {
+      "policy": "suppress",
+      "divert_after_s": null,
+      "duration_seconds": 60,
+      "count_admitted": 15720,
+      "count_completed": 15403,
+      "count_offered": 15720,
+      "elapsed_with_drain_s": 60.5676,
+      "warmup_s": 0.2331,
+      "rates": {
+        "search": 250,
+        "hold": 10,
+        "checkout": 2
+      },
+      "scale": "1:1000",
+      "writer_queue_capacity": 64,
+      "sampled_queue_depth": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "p99.9": 1,
+        "max": 1
+      },
+      "peak_inflight": 11,
+      "launch_lag_ms": {
+        "p50": 0.318,
+        "p95": 0.924,
+        "p99": 1.588,
+        "p99.9": 5.387,
+        "max": 6.861
+      },
+      "http_requests": {
+        "writer": 2303,
+        "replica": 15006
+      },
+      "request_limit": 23000,
+      "origins": {
+        "DTW": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 4.989,
+              "p95": 5.397,
+              "p99": 8.785,
+              "p99.9": 11.229,
+              "max": 11.67
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.209,
+              "p95": 0.326,
+              "p99": 0.463,
+              "p99.9": 1.305,
+              "max": 5.88
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 120.734,
+              "p99": 173.341,
+              "p99.9": 196.559,
+              "max": 204.179
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "200": 48,
+              "422": 152
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 13.03,
+              "p95": 20.941,
+              "p99": 21.263,
+              "p99.9": 24.463,
+              "max": 24.463
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.364,
+              "p95": 16.252,
+              "p99": 16.636,
+              "p99.9": 19.61,
+              "max": 19.61
+            },
+            "injected_rtt_ms": {
+              "4": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 38,
+            "status": {
+              "200": 2,
+              "422": 38
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 13.121,
+              "p95": 21.604,
+              "p99": 22.003,
+              "p99.9": 22.003,
+              "max": 22.003
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.599,
+              "p95": 16.568,
+              "p99": 16.664,
+              "p99.9": 16.664,
+              "max": 16.664
+            },
+            "injected_rtt_ms": {
+              "4": 40
+            },
+            "reasons": {
+              "InvalidState": 38
+            }
+          }
+        },
+        "SEA": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.16,
+              "p95": 70.72,
+              "p99": 71.442,
+              "p99.9": 76.92,
+              "max": 79.318
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.202,
+              "p95": 0.316,
+              "p99": 0.474,
+              "p99.9": 1.168,
+              "max": 5.106
+            },
+            "injected_rtt_ms": {
+              "4": 3327,
+              "70": 1673
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 185.817,
+              "p99": 247.949,
+              "p99.9": 289.261,
+              "max": 304.295
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.911,
+              "p95": 80.597,
+              "p99": 87.52,
+              "p99.9": 88.447,
+              "max": 88.447
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.328,
+              "p95": 9.439,
+              "p99": 12.884,
+              "p99.9": 17.273,
+              "max": 17.273
+            },
+            "injected_rtt_ms": {
+              "70": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 78.952,
+              "p95": 81.42,
+              "p99": 87.055,
+              "p99.9": 87.055,
+              "max": 87.055
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.224,
+              "p95": 9.98,
+              "p99": 15.176,
+              "p99.9": 15.176,
+              "max": 15.176
+            },
+            "injected_rtt_ms": {
+              "70": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        },
+        "LHR": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 4683,
+            "completed_per_second": 78.05,
+            "business_rejections": 0,
+            "status": {
+              "200": 4683,
+              "503": 317
+            },
+            "errors": 317,
+            "error_pct": 6.34,
+            "error_gate": false,
+            "latency_ms": {
+              "p50": 5.145,
+              "p95": 6.23,
+              "p99": 9.158,
+              "p99.9": 11.269,
+              "max": 12.762
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.22,
+              "p95": 0.347,
+              "p99": 0.486,
+              "p99.9": 1.952,
+              "max": 6.959
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 245.418,
+              "p95": 26763.013,
+              "p99": 29258.766,
+              "p99.9": 29822.735,
+              "max": 29882.088
+            },
+            "suppressed": 317,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 104.24,
+              "p95": 106.457,
+              "p99": 108.288,
+              "p99.9": 110.817,
+              "max": 110.817
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.304,
+              "p95": 9.295,
+              "p99": 11.656,
+              "p99.9": 14.652,
+              "max": 14.652
+            },
+            "injected_rtt_ms": {
+              "95": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 106.716,
+              "p95": 110.49,
+              "p99": 111.358,
+              "p99.9": 111.358,
+              "max": 111.358
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 10.946,
+              "p95": 12.959,
+              "p99": 15.764,
+              "p99.9": 15.764,
+              "max": 15.764
+            },
+            "injected_rtt_ms": {
+              "95": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        }
+      },
+      "timeline": {
+        "sea_offline_s": 15.0006,
+        "sea_restart_s": 35.0008,
+        "sea_ready_s": 35.0727,
+        "first_recovered_sea_response_s": 35.0854
+      },
+      "sea_windows": {
+        "baseline": {
+          "offered": 1250,
+          "admitted": 1250,
+          "completed": 1250,
+          "completed_per_second": 83.333,
+          "business_rejections": 0,
+          "status": {
+            "200": 1250
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.053,
+            "p95": 5.381,
+            "p99": 9.36,
+            "p99.9": 10.664,
+            "max": 11.406
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.333,
+          "fallback_requests": 0
+        },
+        "outage": {
+          "offered": 1667,
+          "admitted": 1667,
+          "completed": 1667,
+          "completed_per_second": 83.35,
+          "business_rejections": 0,
+          "status": {
+            "200": 1667
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 70.607,
+            "p95": 70.933,
+            "p99": 74.594,
+            "p99.9": 79.079,
+            "max": 79.318
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.05,
+          "fallback_requests": 1667
+        },
+        "recovery": {
+          "offered": 2083,
+          "admitted": 2083,
+          "completed": 2083,
+          "completed_per_second": 83.32,
+          "business_rejections": 0,
+          "status": {
+            "200": 2083
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.053,
+            "p95": 5.438,
+            "p99": 9.147,
+            "p99.9": 70.942,
+            "max": 76.953
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.56,
+          "fallback_requests": 6
+        }
+      },
+      "route_impact": {
+        "DTW-SEA": {
+          "searches": 13500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 21086.658,
+            "p99": 28130.606,
+            "p99.9": 29702.241,
+            "max": 29882.088
+          },
+          "lag_gate": false,
+          "p99_ms": 70.794,
+          "false_offer": 3170,
+          "false_sellout": 1305,
+          "stale_revision": 5727,
+          "suppressed": 317,
+          "diverted": 0,
+          "hold_attempts": 540,
+          "granted": 84,
+          "stale_offer_attempts": 139,
+          "stale_offer_conflicts": 125,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 387,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 121.745,
+                "p99": 173.341,
+                "p99.9": 196.452,
+                "max": 202.436
+              },
+              "lag_gate": true,
+              "p99_ms": 8.816,
+              "false_offer": 474,
+              "false_sellout": 453,
+              "stale_revision": 1131,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 18,
+              "stale_offer_conflicts": 18,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 153,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 188.219,
+                "p99": 252.775,
+                "p99.9": 292.62,
+                "max": 304.295
+              },
+              "lag_gate": true,
+              "p99_ms": 71.442,
+              "false_offer": 535,
+              "false_sellout": 573,
+              "stale_revision": 1531,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 20,
+              "stale_offer_conflicts": 20,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 155,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 1993.863,
+                "p95": 27086.731,
+                "p99": 29330.862,
+                "p99.9": 29822.735,
+                "max": 29882.088
+              },
+              "lag_gate": false,
+              "p99_ms": 9.195,
+              "false_offer": 2161,
+              "false_sellout": 279,
+              "stale_revision": 3065,
+              "suppressed": 317,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 101,
+              "stale_offer_conflicts": 87,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 79,
+              "timeouts": 0
+            }
+          }
+        },
+        "DTW-MSP": {
+          "searches": 1500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 170.611,
+            "p99": 275.475,
+            "p99.9": 291.186,
+            "max": 337.532
+          },
+          "lag_gate": true,
+          "p99_ms": 70.768,
+          "false_offer": 246,
+          "false_sellout": 221,
+          "stale_revision": 467,
+          "suppressed": 0,
+          "diverted": 0,
+          "hold_attempts": 60,
+          "granted": 60,
+          "stale_offer_attempts": 0,
+          "stale_offer_conflicts": 0,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 0,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 90.35,
+                "p99": 137.7,
+                "p99.9": 204.179,
+                "max": 204.179
+              },
+              "lag_gate": true,
+              "p99_ms": 7.107,
+              "false_offer": 53,
+              "false_sellout": 57,
+              "stale_revision": 110,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 177.282,
+                "p99": 236.505,
+                "p99.9": 245.336,
+                "max": 245.336
+              },
+              "lag_gate": true,
+              "p99_ms": 71.165,
+              "false_offer": 94,
+              "false_sellout": 65,
+              "stale_revision": 159,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.323,
+                "p99": 290.102,
+                "p99.9": 337.532,
+                "max": 337.532
+              },
+              "lag_gate": true,
+              "p99_ms": 8.447,
+              "false_offer": 99,
+              "false_sellout": 99,
+              "stale_revision": 198,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      },
+      "lhr_frozen_seconds": 34,
+      "releases": 144,
+      "four_confirmations_local_observation_ms": {
+        "p50": 60.508,
+        "p95": 96.773,
+        "p99": 96.773,
+        "p99.9": 96.773,
+        "max": 96.773
+      },
+      "disk_bytes": 307948,
+      "runtime_peak_kib": 7664,
+      "round": 2
+    },
+    {
+      "policy": "divert",
+      "divert_after_s": 1.0,
+      "duration_seconds": 60,
+      "count_admitted": 15720,
+      "count_completed": 15720,
+      "count_offered": 15720,
+      "elapsed_with_drain_s": 60.5669,
+      "warmup_s": 0.2342,
+      "rates": {
+        "search": 250,
+        "hold": 10,
+        "checkout": 2
+      },
+      "scale": "1:1000",
+      "writer_queue_capacity": 64,
+      "sampled_queue_depth": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "p99.9": 0,
+        "max": 0
+      },
+      "peak_inflight": 18,
+      "launch_lag_ms": {
+        "p50": 0.326,
+        "p95": 0.91,
+        "p99": 1.823,
+        "p99.9": 5.873,
+        "max": 7.062
+      },
+      "http_requests": {
+        "writer": 2303,
+        "replica": 15006
+      },
+      "request_limit": 23000,
+      "origins": {
+        "DTW": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.216,
+              "p95": 6.142,
+              "p99": 9.201,
+              "p99.9": 11.679,
+              "max": 12.402
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.215,
+              "p95": 0.328,
+              "p99": 0.443,
+              "p99.9": 1.51,
+              "max": 6.515
+            },
+            "injected_rtt_ms": {
+              "4": 5000
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 120.824,
+              "p99": 172.804,
+              "p99.9": 197.579,
+              "max": 204.23
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "200": 48,
+              "422": 152
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 13.158,
+              "p95": 20.503,
+              "p99": 21.482,
+              "p99.9": 24.465,
+              "max": 24.465
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.233,
+              "p95": 15.54,
+              "p99": 16.389,
+              "p99.9": 19.46,
+              "max": 19.46
+            },
+            "injected_rtt_ms": {
+              "4": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 38,
+            "status": {
+              "200": 2,
+              "422": 38
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 20.496,
+              "p95": 21.804,
+              "p99": 24.324,
+              "p99.9": 24.324,
+              "max": 24.324
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 15.608,
+              "p95": 16.571,
+              "p99": 16.738,
+              "p99.9": 16.738,
+              "max": 16.738
+            },
+            "injected_rtt_ms": {
+              "4": 40
+            },
+            "reasons": {
+              "InvalidState": 38
+            }
+          }
+        },
+        "SEA": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 5.118,
+              "p95": 71.001,
+              "p99": 71.391,
+              "p99.9": 77.801,
+              "max": 79.898
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.197,
+              "p95": 0.306,
+              "p99": 0.465,
+              "p99.9": 3.061,
+              "max": 6.78
+            },
+            "injected_rtt_ms": {
+              "4": 3327,
+              "70": 1673
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 187.692,
+              "p99": 249.939,
+              "p99.9": 292.63,
+              "max": 300.695
+            },
+            "suppressed": 0,
+            "diverted": 0,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 79.035,
+              "p95": 80.818,
+              "p99": 82.93,
+              "p99.9": 84.924,
+              "max": 84.924
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.363,
+              "p95": 9.677,
+              "p99": 11.051,
+              "p99.9": 14.118,
+              "max": 14.118
+            },
+            "injected_rtt_ms": {
+              "70": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 79.026,
+              "p95": 79.82,
+              "p99": 80.05,
+              "p99.9": 80.05,
+              "max": 80.05
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.233,
+              "p95": 8.531,
+              "p99": 8.742,
+              "p99.9": 8.742,
+              "max": 8.742
+            },
+            "injected_rtt_ms": {
+              "70": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        },
+        "LHR": {
+          "search": {
+            "offered": 5000,
+            "admitted": 5000,
+            "completed": 5000,
+            "completed_per_second": 83.333,
+            "business_rejections": 0,
+            "status": {
+              "200": 5000
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 10.619,
+              "p95": 96.828,
+              "p99": 98.35,
+              "p99.9": 102.119,
+              "max": 103.083
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 0.204,
+              "p95": 0.321,
+              "p99": 0.502,
+              "p99.9": 2.647,
+              "max": 6.675
+            },
+            "injected_rtt_ms": {
+              "4": 2507,
+              "95": 2493
+            },
+            "lag_ms": {
+              "p50": 0,
+              "p95": 216.764,
+              "p99": 317.181,
+              "p99.9": 821.533,
+              "max": 889.528
+            },
+            "suppressed": 0,
+            "diverted": 2493,
+            "reasons": {}
+          },
+          "hold": {
+            "offered": 200,
+            "admitted": 200,
+            "completed": 200,
+            "completed_per_second": 3.333,
+            "business_rejections": 152,
+            "status": {
+              "422": 152,
+              "200": 48
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 104.279,
+              "p95": 107.546,
+              "p99": 110.187,
+              "p99.9": 111.536,
+              "max": 111.536
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 8.354,
+              "p95": 9.785,
+              "p99": 14.369,
+              "p99.9": 15.3,
+              "max": 15.3
+            },
+            "injected_rtt_ms": {
+              "95": 200
+            },
+            "reasons": {
+              "SeatTaken": 152
+            }
+          },
+          "checkout": {
+            "offered": 40,
+            "admitted": 40,
+            "completed": 40,
+            "completed_per_second": 0.667,
+            "business_rejections": 39,
+            "status": {
+              "200": 1,
+              "422": 39
+            },
+            "errors": 0,
+            "error_pct": 0.0,
+            "error_gate": true,
+            "latency_ms": {
+              "p50": 106.674,
+              "p95": 112.023,
+              "p99": 112.81,
+              "p99.9": 112.81,
+              "max": 112.81
+            },
+            "p99_gate": true,
+            "trip_ms": {
+              "p50": 10.89,
+              "p95": 16.244,
+              "p99": 17.413,
+              "p99.9": 17.413,
+              "max": 17.413
+            },
+            "injected_rtt_ms": {
+              "95": 40
+            },
+            "reasons": {
+              "InvalidState": 39
+            }
+          }
+        }
+      },
+      "timeline": {
+        "sea_offline_s": 15.0006,
+        "sea_restart_s": 35.0007,
+        "sea_ready_s": 35.0729,
+        "first_recovered_sea_response_s": 35.0854
+      },
+      "sea_windows": {
+        "baseline": {
+          "offered": 1250,
+          "admitted": 1250,
+          "completed": 1250,
+          "completed_per_second": 83.333,
+          "business_rejections": 0,
+          "status": {
+            "200": 1250
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 4.668,
+            "p95": 5.372,
+            "p99": 9.402,
+            "p99.9": 10.982,
+            "max": 11.247
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.333,
+          "fallback_requests": 0
+        },
+        "outage": {
+          "offered": 1667,
+          "admitted": 1667,
+          "completed": 1667,
+          "completed_per_second": 83.35,
+          "business_rejections": 0,
+          "status": {
+            "200": 1667
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 70.84,
+            "p95": 71.143,
+            "p99": 74.44,
+            "p99.9": 79.844,
+            "max": 79.898
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.05,
+          "fallback_requests": 1667
+        },
+        "recovery": {
+          "offered": 2083,
+          "admitted": 2083,
+          "completed": 2083,
+          "completed_per_second": 83.32,
+          "business_rejections": 0,
+          "status": {
+            "200": 2083
+          },
+          "errors": 0,
+          "error_pct": 0.0,
+          "error_gate": true,
+          "latency_ms": {
+            "p50": 5.046,
+            "p95": 5.434,
+            "p99": 9.94,
+            "p99.9": 70.75,
+            "max": 70.818
+          },
+          "p99_gate": true,
+          "delivered_per_s": 83.52,
+          "fallback_requests": 6
+        }
+      },
+      "route_impact": {
+        "DTW-SEA": {
+          "searches": 13500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 177.909,
+            "p99": 264.112,
+            "p99.9": 721.504,
+            "max": 889.528
+          },
+          "lag_gate": true,
+          "p99_ms": 96.923,
+          "false_offer": 1842,
+          "false_sellout": 1585,
+          "stale_revision": 4473,
+          "suppressed": 0,
+          "diverted": 2493,
+          "hold_attempts": 540,
+          "granted": 84,
+          "stale_offer_attempts": 69,
+          "stale_offer_conflicts": 69,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 446,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 122.433,
+                "p99": 173.506,
+                "p99.9": 197.579,
+                "max": 204.23
+              },
+              "lag_gate": true,
+              "p99_ms": 9.108,
+              "false_offer": 502,
+              "false_sellout": 447,
+              "stale_revision": 1142,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 21,
+              "stale_offer_conflicts": 21,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 152,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 189.046,
+                "p99": 253.183,
+                "p99.9": 293.13,
+                "max": 300.695
+              },
+              "lag_gate": true,
+              "p99_ms": 71.306,
+              "false_offer": 674,
+              "false_sellout": 553,
+              "stale_revision": 1603,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 25,
+              "stale_offer_conflicts": 25,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 145,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 4500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 213.642,
+                "p99": 325.158,
+                "p99.9": 841.158,
+                "max": 889.528
+              },
+              "lag_gate": true,
+              "p99_ms": 98.513,
+              "false_offer": 666,
+              "false_sellout": 585,
+              "stale_revision": 1728,
+              "suppressed": 0,
+              "diverted": 2493,
+              "hold_attempts": 180,
+              "granted": 28,
+              "stale_offer_attempts": 23,
+              "stale_offer_conflicts": 23,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 149,
+              "timeouts": 0
+            }
+          }
+        },
+        "DTW-MSP": {
+          "searches": 1500,
+          "lag_ms": {
+            "p50": 0,
+            "p95": 170.329,
+            "p99": 275.823,
+            "p99.9": 328.218,
+            "max": 335.562
+          },
+          "lag_gate": true,
+          "p99_ms": 71.107,
+          "false_offer": 242,
+          "false_sellout": 230,
+          "stale_revision": 472,
+          "suppressed": 0,
+          "diverted": 0,
+          "hold_attempts": 60,
+          "granted": 60,
+          "stale_offer_attempts": 0,
+          "stale_offer_conflicts": 0,
+          "fresh_offer_conflicts": 0,
+          "blind_attempts": 0,
+          "timeouts": 0,
+          "by_origin": {
+            "DTW": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 89.707,
+                "p99": 137.686,
+                "p99.9": 198.297,
+                "max": 198.297
+              },
+              "lag_gate": true,
+              "p99_ms": 9.24,
+              "false_offer": 46,
+              "false_sellout": 55,
+              "stale_revision": 101,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "SEA": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 177.295,
+                "p99": 237.343,
+                "p99.9": 250.479,
+                "max": 250.479
+              },
+              "lag_gate": true,
+              "p99_ms": 74.143,
+              "false_offer": 97,
+              "false_sellout": 72,
+              "stale_revision": 169,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            },
+            "LHR": {
+              "searches": 500,
+              "lag_ms": {
+                "p50": 0,
+                "p95": 217.731,
+                "p99": 288.837,
+                "p99.9": 335.562,
+                "max": 335.562
+              },
+              "lag_gate": true,
+              "p99_ms": 9.221,
+              "false_offer": 99,
+              "false_sellout": 103,
+              "stale_revision": 202,
+              "suppressed": 0,
+              "diverted": 0,
+              "hold_attempts": 20,
+              "granted": 20,
+              "stale_offer_attempts": 0,
+              "stale_offer_conflicts": 0,
+              "fresh_offer_conflicts": 0,
+              "blind_attempts": 0,
+              "timeouts": 0
+            }
+          }
+        }
+      },
+      "lhr_frozen_seconds": 34,
+      "releases": 144,
+      "four_confirmations_local_observation_ms": {
+        "p50": 60.551,
+        "p95": 96.924,
+        "p99": 96.924,
+        "p99.9": 96.924,
+        "max": 96.924
+      },
+      "disk_bytes": 307948,
+      "runtime_peak_kib": 7664,
+      "round": 2
+    }
+  ],
+  "host": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "profile": "release",
+    "binary_sha256": "20af6a6bb1aa96aad80c196b8018c4bf239b13e9dbf29af0ae56235532252f73",
+    "cpu": "Apple M5 Max",
+    "affinity": 18,
+    "cpu_quota": "unavailable",
+    "physical_kib": 67108864,
+    "load_driver_peak_kib": 56576,
+    "python": "3.15.3",
+    "aiohttp": "3.14.5",
+    "rust": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+  }
+}
